@@ -51,6 +51,8 @@ The form posts to the existing Worker URL configured in `src/data/booking.js`. T
 
 Customer uploads are limited to 6 photos, 10 MB each and 25 MB total. JPG, PNG, WebP and HEIC/HEIF are supported, including an original-file fallback when the browser cannot show a preview. Files and details stay in the page after a failed request.
 
+The shared quote form includes an optional pickup calendar and one-hour choices in Central Time. The owner-confirmed weekly schedule is Monday/Tuesday/Thursday booked; Wednesday/Saturday/Sunday 8 AM–9 PM; Friday 6 PM–9 PM. The last appointment starts at 8 PM. `src/lib/pickup-schedule.js` is shared by the browser and Worker; elapsed hours are excluded using America/Chicago, including daylight-saving changes. A selected hour is a preference sent with the quote, not an automatic reservation or a live inventory of confirmed jobs. The crew approves the price and confirms the appointment by text. Update the shared schedule when capacity changes; its Worker deployment runs on schedule edits.
+
 ## Customer navigation and verification
 
 The shared mobile menu links to `/services/`, `/pricing/`, `/service-areas/`, `/reviews/`, `/faq/` and `/quote/`. Service-area search uses local city/ZIP hints in `src/data/serviceAreaZips.js`; these locate city pages, not guaranteed pickup boundaries.
@@ -93,3 +95,4 @@ The website now consistently describes paid staged pickup, written photo quotes,
 The homepage, city galleries and service heroes use authentic job photographs supplied by the business. The homepage's six-photo gallery replaces the illustrated before/after sliders; these uploads do not establish matched before/after pairs. Photo descriptions state what is visible without assigning unverified city locations or job dates. `src/data/photos.js` controls photo selection, intrinsic dimensions and captions, and the image sitemap lists the actual homepage, city and service images. See `public/PHOTO-SHOT-LIST.md` when adding future photos.
 
 In [GitHub Pages settings](https://github.com/600589mbm-beep/DakotaValleyHaul-Rebuild/settings/pages), enable **Enforce HTTPS** to redirect HTTP traffic. Canonical URLs already use HTTPS; the hosting switch requires repository administration access and cannot be implemented as a static-site response header.
+

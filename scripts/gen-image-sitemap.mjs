@@ -3,16 +3,16 @@
 // Images can discover the photographs actually displayed on each page.
 // Runs as a prebuild step when the photo registry changes.
 import { writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 const SITE = 'https://dakotavalleyjunkremovalservice.com';
 
-const { getCitySlugs } = await import(join(root, 'src/data/cities.js'));
-const { services } = await import(join(root, 'src/data/services.js'));
-const { homepagePhotos, pickPhotos, describePhoto } = await import(join(root, 'src/data/photos.js'));
+const { getCitySlugs } = await import(pathToFileURL(join(root, 'src/data/cities.js')));
+const { services } = await import(pathToFileURL(join(root, 'src/data/services.js')));
+const { homepagePhotos, pickPhotos, describePhoto } = await import(pathToFileURL(join(root, 'src/data/photos.js')));
 
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -44,3 +44,4 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 
 writeFileSync(join(root, 'public', 'image-sitemap.xml'), xml);
 console.log(`[image-sitemap] wrote ${entries.length} urls with images`);
+

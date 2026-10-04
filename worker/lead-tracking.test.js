@@ -29,15 +29,35 @@ function fixture(t, options = {}) {
     return new Response(JSON.stringify({ ok, result: { message_id: 55 } }), { status: 200 });
   };
   t.after(() => { globalThis.fetch = previousFetch; });
-  const quote = () => {
+  const quote = (schedule = {}) => {
     const form = new FormData();
     for (const [key, value] of Object.entries({ name: 'Private Test Person', phone: '(952) 555-0123', address: '123 Private Street', city: 'Eagan', details: 'Private sofa details', leadId: ID, attribution: JSON.stringify({ source: 'google', medium: 'organic', campaign: 'google_business_profile', session_id: SESSION, landing_path: '/cities/eagan/?secret=Private' }) })) form.set(key, value);
     form.set('photos', new Blob(['test bytes'], { type: 'image/jpeg' }), 'private-test.jpg');
+    for (const [key, value] of Object.entries(schedule)) form.set(key, value);
     return new Request('https://worker.invalid/', { method: 'POST', headers: { Origin: origin }, body: form });
   };
   const webhook = (data, secret = 'mock-secret') => new Request('https://worker.invalid/telegram-webhook', { method: 'POST', headers: { 'content-type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret }, body: JSON.stringify(data) });
   return { env, calls, quote, webhook };
 }
+
+test('Worker rejects unavailable calendar choices before sending a lead, including native forms', async t => {
+  const f = fixture(t);
+  for (const schedule of [
+    {date:'2099-10-08',pickupTime:'13:00'},
+    {date:'2099-10-09',pickupTime:'17:00'},
+    {date:'2099-10-09',pickupTime:'21:00'},
+    {date:'2099-10-09',pickupTime:''},
+    {date:'2099-10-08',pickupScheduleVersion:'1'},
+  ]) {
+    const response = await worker.fetch(f.quote(schedule),f.env);
+    assert.equal(response.status,400); assert.equal((await response.json()).success,false);
+  }
+  assert.equal(f.calls.length,0);
+  const response = await worker.fetch(f.quote({date:'2099-10-09',pickupTime:'18:00',preferredWindow:'forged'}),f.env);
+  assert.equal(response.status,200);
+  assert.match(JSON.parse(f.calls[0].body).text,/6 PM–7 PM Central/);
+  assert.doesNotMatch(JSON.parse(f.calls[0].body).text,/forged/);
+});
 
 test('acknowledged quote stores no customer information and sequential retries do not send duplicate leads', async (t) => {
   const f = fixture(t);
@@ -168,3 +188,4 @@ test('a replayed callback repairs a failed keyboard edit without rewriting statu
   assert.equal(editedKeyboards.length, 3);
   assert.equal(writes, 2);
 });
+

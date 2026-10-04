@@ -1,4 +1,6 @@
 import { attributionDetails, captureAttribution, cleanAttribution, clearPendingLead, hasPartialPendingLead, markPendingLeadPartial, pendingLeadId } from './lead-attribution.js';
+import { initPickupCalendar } from './pickup-calendar.js';
+import { slotLabel } from './pickup-schedule.js';
 
 // Customer upload limits keep a photo quote practical on a mobile connection.
 // The existing Worker accepts the same repeated `photos` multipart field.
@@ -69,6 +71,7 @@ export function quoteFailureMessage(httpStatus, error = '') {
     return 'There have been too many requests. Your details and photos are still here. Wait a minute before trying again, or text us at (952) 232-5107.';
   }
   if (httpStatus === 400) {
+    if (/^(This date has no available hours|This hour is unavailable|Choose a pickup date|Choose an available one-hour pickup time)/.test(error)) return `${error} Your details and photos are still here.`;
     return 'The request could not be accepted. Your details and photos are still here. Check the required fields and attach at least one photo, then try again. If it still fails, text us at (952) 232-5107.';
   }
   return 'We could not confirm that your quote request arrived. Your details and photos are still here. Check with us by text at (952) 232-5107 before trying again so your request is not sent twice.';
@@ -91,6 +94,7 @@ export function initQuoteForm(root = document) {
   // Custom validation replaces native bubbles only after the form is enhanced.
   // Required attributes still provide a native fallback without JavaScript.
   form.noValidate = true;
+  const pickupCalendar = initPickupCalendar(form);
   let started = false;
   let sending = false;
   let photos = [];
@@ -220,9 +224,10 @@ export function initQuoteForm(root = document) {
     event.preventDefault();
     if (sending || field('botcheck').checked) return;
     const invalid = fieldNames.filter((name) => !validateField(name));
-    if (invalid.length) {
-      setStatus('error', `Please check ${invalid.length === 1 ? 'the highlighted field' : `the ${invalid.length} highlighted fields`} before sending your quote request.`);
-      field(invalid[0]).focus();
+    const invalidPickup = pickupCalendar?.validate();
+    if (invalid.length || invalidPickup) {
+      setStatus('error', 'Please check the highlighted fields before sending your quote request.');
+      (invalid.length ? field(invalid[0]) : invalidPickup).focus();
       return;
     }
 
@@ -230,16 +235,21 @@ export function initQuoteForm(root = document) {
     data.delete('photos');
     photos.forEach((file) => data.append('photos', file, file.name));
     fieldNames.filter((name) => name !== 'photos').forEach((name) => data.set(name, field(name).value.trim()));
+    const pickupDate = field('date')?.value || '';
+    const pickupTime = field('pickupTime')?.value || '';
+    const preferredWindow = pickupDate && pickupTime ? slotLabel(Number(pickupTime.slice(0,2))) : '';
+    data.set('preferredWindow', preferredWindow);
     const attribution = cleanAttribution(captureAttribution(view));
     const leadId = pendingLeadId(view);
     data.set('leadId', leadId);
     data.set('attribution', JSON.stringify(attribution));
     // Older deployed bridges forward details unchanged, so source/reference
     // remain useful even before the upgraded Worker reaches production.
-    data.set('details', `${field('details').value.trim()}\n\n${attributionDetails(attribution, leadId)}`);
+    data.set('details', `${field('details').value.trim()}${preferredWindow ? `\n\nPreferred pickup: ${pickupDate}, ${preferredWindow} (subject to crew confirmation).` : ''}\n\n${attributionDetails(attribution, leadId)}`);
     sending = true;
     form.setAttribute('aria-busy', 'true');
-    const controls = Array.from(form.querySelectorAll('input, textarea, button'));
+    const controls = Array.from(form.querySelectorAll('input, textarea, select, button'));
+    const disabledStates = controls.map(control => control.disabled);
     controls.forEach((control) => { control.disabled = true; });
     submitLabel.textContent = 'Sending your request…';
     setStatus('sending', 'Sending your details and photos. This can take a moment on a mobile connection.');
@@ -271,7 +281,8 @@ export function initQuoteForm(root = document) {
       view.clearTimeout(timeout);
       sending = false;
       form.removeAttribute('aria-busy');
-      controls.forEach((control) => { control.disabled = false; });
+      controls.forEach((control, index) => { control.disabled = disabledStates[index]; });
+      pickupCalendar?.refresh();
       updateStartAnother();
       submitLabel.textContent = 'Request my written quote';
       status.focus();
@@ -280,3 +291,4 @@ export function initQuoteForm(root = document) {
   view.addEventListener('pagehide', clearPreviews);
   view.addEventListener('pageshow', (event) => { if (event.persisted) renderPhotos(); });
 }
+

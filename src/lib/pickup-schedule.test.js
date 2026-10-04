@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { availablePickupSlots, centralNow, pickupSelectionError } from './pickup-schedule.js';
+const now = new Date('2026-10-04T15:00:00Z');
+test('weekly capacity, Friday boundary and one-hour closing boundary', () => {
+  for (const date of ['2026-10-05','2026-10-06','2026-10-08']) assert.deepEqual(availablePickupSlots(date,now),[]);
+  for (const date of ['2026-10-07','2026-10-10','2026-10-11']) {
+    const slots = availablePickupSlots(date,now);
+    assert.equal(slots.length,13); assert.equal(slots[0].value,'08:00');
+    assert.equal(slots.at(-1).label,'8 PM–9 PM Central');
+  }
+  assert.deepEqual(availablePickupSlots('2026-10-09',now).map(slot=>slot.value),['18:00','19:00','20:00']);
+  assert.ok(pickupSelectionError('2026-10-09','17:00',now));
+  assert.equal(pickupSelectionError('2026-10-09','18:00',now),'');
+  assert.ok(pickupSelectionError('2026-10-07','21:00',now));
+});
+test('Central Time boundaries, daylight saving, malformed dates and elapsed slots', () => {
+  assert.equal(centralNow(new Date('2026-10-05T02:00:00Z')).date,'2026-10-04');
+  assert.equal(centralNow(new Date('2026-11-01T07:00:00Z')).minutes,60);
+  assert.deepEqual(availablePickupSlots('2026-10-03',now),[]);
+  assert.deepEqual(availablePickupSlots('2026-02-30',now),[]);
+  assert.deepEqual(availablePickupSlots('invalid',now),[]);
+  assert.equal(availablePickupSlots('2026-10-04',now)[0].value,'11:00');
+  assert.equal(pickupSelectionError('','',now),'');
+  assert.ok(pickupSelectionError('','18:00',now));
+  assert.ok(pickupSelectionError('2026-10-07','',now));
+});
+

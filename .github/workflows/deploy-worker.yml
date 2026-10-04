@@ -7,6 +7,7 @@ on:
       - telegram-worker.js
       - worker/**
       - src/lib/lead-attribution.js
+      - src/lib/pickup-schedule.js
       - scripts/configure-lead-tracking.mjs
       - wrangler.toml
       - .github/workflows/deploy-worker.yml
@@ -70,3 +71,4 @@ jobs:
         run: node scripts/configure-lead-tracking.mjs register
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+
