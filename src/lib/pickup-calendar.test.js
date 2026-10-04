@@ -17,6 +17,15 @@ test('calendar blocks booked weekdays, updates hourly choices, clears stale time
   const f = fixture(t);
   const calendar = initPickupCalendar(f.form,()=>new Date('2026-10-04T15:00:00Z'));
   for (const date of ['2026-10-05','2026-10-06','2026-10-08']) assert.equal(f.form.querySelector(`[data-date="${date}"]`).disabled,true);
+  assert.equal(f.form.querySelector('[data-date="2026-10-03"] small').textContent,'Closed');
+  f.form.querySelector('[data-month-prev]').click();
+  assert.match(f.form.querySelector('[data-month-title]').textContent,/September 2026/);
+  for (const button of f.form.querySelectorAll('[data-calendar-days] button')) {assert.equal(button.disabled,true);assert.equal(button.querySelector('small').textContent,'Closed');}
+  f.form.querySelector('[data-month-next]').click();
+  assert.equal(f.form.querySelector('[data-date="2026-10-26"]').disabled,false);
+  f.form.querySelector('[data-date="2026-10-30"]').click();
+  assert.equal(f.field('pickupTime').options.length,14);
+  assert.equal(f.form.querySelector('[data-date="2026-10-30"] small').textContent,'Open');
   f.form.querySelector('[data-date="2026-10-07"]').click();
   assert.equal(f.field('date').value,'2026-10-07');
   assert.equal(f.field('pickupTime').options.length,14);
@@ -50,7 +59,7 @@ test('one-hour preference is submitted with details and unavailable days cannot 
   assert.equal(requests[0].body.get('preferredWindow'),'6 PM–7 PM Central');
   assert.match(requests[0].body.get('details'),/Preferred pickup: 2099-10-09, 6 PM–7 PM Central/);
   assert.equal(f.field('date').value,future); assert.equal(f.field('pickupTime').value,'18:00');
-  f.field('date').value='2099-10-08'; f.change('date');
+  f.field('date').value='2000-10-08'; f.change('date');
   f.form.dispatchEvent(new f.window.Event('submit',{bubbles:true,cancelable:true}));
   await new Promise(resolve=>setImmediate(resolve)); assert.equal(requests.length,1);
 });

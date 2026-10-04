@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../telegram-worker.js';
 import { leadReport, saveLead } from './lead-tracking.js';
+import { centralNow, dateObject } from '../src/lib/pickup-schedule.js';
 
 const ID = '11111111-1111-4111-8111-111111111111';
 const SESSION = '22222222-2222-4222-8222-222222222222';
@@ -42,12 +43,18 @@ function fixture(t, options = {}) {
 
 test('Worker rejects unavailable calendar choices before sending a lead, including native forms', async t => {
   const f = fixture(t);
+  const nextWeekday = weekday => {
+    const date = dateObject(centralNow().date);
+    do {date.setUTCDate(date.getUTCDate()+1);} while(date.getUTCDay() !== weekday);
+    return date.toISOString().slice(0,10);
+  };
+  const monday = nextWeekday(1); const friday = nextWeekday(5);
   for (const schedule of [
-    {date:'2099-10-08',pickupTime:'13:00'},
-    {date:'2099-10-09',pickupTime:'17:00'},
-    {date:'2099-10-09',pickupTime:'21:00'},
-    {date:'2099-10-09',pickupTime:''},
-    {date:'2099-10-08',pickupScheduleVersion:'1'},
+    {date:monday,pickupTime:'13:00'},
+    {date:friday,pickupTime:'17:00'},
+    {date:friday,pickupTime:'21:00'},
+    {date:friday,pickupTime:''},
+    {date:monday,pickupScheduleVersion:'1'},
   ]) {
     const response = await worker.fetch(f.quote(schedule),f.env);
     assert.equal(response.status,400); assert.equal((await response.json()).success,false);
@@ -57,6 +64,13 @@ test('Worker rejects unavailable calendar choices before sending a lead, includi
   assert.equal(response.status,200);
   assert.match(JSON.parse(f.calls[0].body).text,/6 PM–7 PM Central/);
   assert.doesNotMatch(JSON.parse(f.calls[0].body).text,/forged/);
+});
+
+test('Worker accepts weekday and morning preferences beyond the structured window',async t => {
+  const f = fixture(t);
+  const response = await worker.fetch(f.quote({date:'2099-10-08',pickupTime:'08:00'}),f.env);
+  assert.equal(response.status,200);
+  assert.match(JSON.parse(f.calls[0].body).text,/8 AM–9 AM Central/);
 });
 
 test('acknowledged quote stores no customer information and sequential retries do not send duplicate leads', async (t) => {

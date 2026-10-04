@@ -1,4 +1,5 @@
 export const PICKUP_TIME_ZONE = 'America/Chicago';
+export const STRUCTURED_SCHEDULE_WEEKS = 3;
 // One-hour appointments must finish by the existing 9 PM closing time.
 export const WEEKLY_PICKUP_HOURS = Object.freeze({ 0: [8, 21], 1: null, 2: null, 3: [8, 21], 4: null, 5: [18, 21], 6: [8, 21] });
 
@@ -17,11 +18,17 @@ export function dateObject(date) {
 export function hourLabel(hour) { return `${hour % 12 || 12} ${hour < 12 ? 'AM' : 'PM'}`; }
 export function slotLabel(hour) { return `${hourLabel(hour)}–${hourLabel(hour + 1)} Central`; }
 
+export function structuredScheduleEnd(now = new Date()) {
+  const day = dateObject(centralNow(now).date);
+  day.setUTCDate(day.getUTCDate() + STRUCTURED_SCHEDULE_WEEKS * 7);
+  return day.toISOString().slice(0, 10);
+}
+
 export function availablePickupSlots(date, now = new Date()) {
   const day = dateObject(date);
   const current = centralNow(now);
   if (!day || date < current.date) return [];
-  const hours = WEEKLY_PICKUP_HOURS[day.getUTCDay()];
+  const hours = date < structuredScheduleEnd(now) ? WEEKLY_PICKUP_HOURS[day.getUTCDay()] : [8, 21];
   if (!hours) return [];
   return Array.from({ length: hours[1] - hours[0] }, (_, index) => hours[0] + index)
     .filter(hour => date !== current.date || hour * 60 > current.minutes)
@@ -32,7 +39,7 @@ export function pickupSelectionError(date, time, now = new Date()) {
   if (!date && !time) return '';
   if (!date) return 'Choose a pickup date, or clear the time to arrange it by text.';
   const slots = availablePickupSlots(date, now);
-  if (!slots.length) return 'This date has no available hours. Choose Wednesday, Friday after 6 PM, Saturday or Sunday.';
+  if (!slots.length) return 'This date has no available hours. Choose an open date on the calendar.';
   if (!time) return 'Choose an available one-hour pickup time.';
   return slots.some(slot => slot.value === time) ? '' : 'This hour is unavailable. Choose an available one-hour pickup time.';
 }

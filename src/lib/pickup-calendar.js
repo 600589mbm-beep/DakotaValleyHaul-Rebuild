@@ -18,7 +18,6 @@ export function initPickupCalendar(form, now = () => new Date()) {
   function renderMonth() {
     const first = dateObject(`${month}-01`);
     title.textContent = first.toLocaleDateString('en-US', {timeZone:'UTC',month:'long',year:'numeric'});
-    prev.disabled = month <= centralNow(now()).date.slice(0, 7);
     days.replaceChildren();
     for (let i = 0; i < first.getUTCDay(); i++) days.append(document.createElement('span'));
     const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
@@ -29,8 +28,8 @@ export function initPickupCalendar(form, now = () => new Date()) {
       button.type = 'button'; button.disabled = !slots.length; button.dataset.date = value;
       button.setAttribute('aria-pressed', String(date.value === value));
       const past = value < centralNow(now()).date;
-      const state = past ? 'Past' : slots.length ? (dateObject(value).getUTCDay() === 5 ? '6 PM+' : 'Open') : 'Booked';
-      button.setAttribute('aria-label', `${labelDate(value)}: ${past ? 'past date' : slots.length ? `${slots.length} available one-hour appointments` : 'no available hours'}`);
+      const state = past ? 'Closed' : slots.length ? (slots[0].value === '18:00' ? '6 PM+' : 'Open') : 'Booked';
+      button.setAttribute('aria-label', `${labelDate(value)}: ${past ? 'unavailable, past date' : slots.length ? `${slots.length} available one-hour appointments` : 'no available hours'}`);
       button.append(String(day));
       const small = document.createElement('small'); small.textContent = state; button.append(small);
       button.addEventListener('click', () => { date.value = value; date.dispatchEvent(new document.defaultView.Event('change', {bubbles:true})); });
