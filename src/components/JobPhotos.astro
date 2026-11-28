@@ -1,5 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import { homepagePhotos, describePhoto } from '../data/photos.js';
+
+const images = import.meta.glob('../assets/job-photos/*.jpg', { eager: true, import: 'default' });
+const thumbnails = homepagePhotos.map((photo) => {
+  const src = images[`../assets/job-photos/${photo.id}.jpg`];
+  return { ...photo, thumbnail: src, widths: [...new Set([320, Math.min(600, src.width)])] };
+});
 ---
 <section class="section job-photos" id="job-photos" aria-labelledby="job-photos-heading" data-authentic-photos>
   <div class="section-head">
@@ -11,13 +18,15 @@ import { homepagePhotos, describePhoto } from '../data/photos.js';
   </div>
 
   <div class="job-photo-grid">
-    {homepagePhotos.map((photo) => (
+    {thumbnails.map((photo) => (
       <figure class="job-photo-card">
         <a class="job-photo-link" href={photo.src} aria-label={`View full photo: ${describePhoto(photo)}`}>
-          <img
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
+          <Image
+            src={photo.thumbnail}
+            width={Math.min(600, photo.thumbnail.width)}
+            widths={photo.widths}
+            sizes="(max-width: 600px) calc(100vw - 36px), (max-width: 980px) calc((100vw - 56px) / 2), 370px"
+            format="webp"
             alt={describePhoto(photo)}
             loading="lazy"
             decoding="async"
