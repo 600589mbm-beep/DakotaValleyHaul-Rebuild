@@ -55,6 +55,9 @@ test('Worker rejects unavailable calendar choices before sending a lead, includi
     {date:friday,pickupTime:'21:00'},
     {date:friday,pickupTime:''},
     {date:monday,pickupScheduleVersion:'1'},
+    {date:'2099-12-25',pickupTime:'evening'},
+    {date:'2099-12-25',preferredWindow:'evening'},
+    {date:'2099-12-24',pickupTime:'18:00'},
   ]) {
     const response = await worker.fetch(f.quote(schedule),f.env);
     assert.equal(response.status,400); assert.equal((await response.json()).success,false);
@@ -62,15 +65,15 @@ test('Worker rejects unavailable calendar choices before sending a lead, includi
   assert.equal(f.calls.length,0);
   const response = await worker.fetch(f.quote({date:'2099-10-09',pickupTime:'18:00',preferredWindow:'forged'}),f.env);
   assert.equal(response.status,200);
-  assert.match(JSON.parse(f.calls[0].body).text,/6 PM–7 PM Central/);
+  assert.match(JSON.parse(f.calls[0].body).text,/Evening Central \(pending route confirmation\)/);
   assert.doesNotMatch(JSON.parse(f.calls[0].body).text,/forged/);
 });
 
 test('Worker accepts weekday and morning preferences beyond the structured window',async t => {
   const f = fixture(t);
-  const response = await worker.fetch(f.quote({date:'2099-10-08',pickupTime:'08:00'}),f.env);
+  const response = await worker.fetch(f.quote({date:'2099-10-08',pickupTime:'morning'}),f.env);
   assert.equal(response.status,200);
-  assert.match(JSON.parse(f.calls[0].body).text,/8 AM–9 AM Central/);
+  assert.match(JSON.parse(f.calls[0].body).text,/Morning Central \(pending route confirmation\)/);
 });
 
 test('acknowledged quote stores no customer information and sequential retries do not send duplicate leads', async (t) => {

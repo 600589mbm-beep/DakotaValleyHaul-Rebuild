@@ -2,7 +2,7 @@
 // Deploy this file as a Cloudflare Worker and set these Worker secrets:
 // TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, optional TELEGRAM_THREAD_ID.
 import { cleanAttribution, ID_PATTERN } from './src/lib/lead-attribution.js';
-import { pickupSelectionError, slotLabel } from './src/lib/pickup-schedule.js';
+import { closedHoliday, pickupRequestLabel, pickupSelectionError } from './src/lib/pickup-schedule.js';
 import { handleTelegramWebhook, leadButtons, readLead, recordVisit, saveLead, trackingEnabled } from './worker/lead-tracking.js';
 
 const ALLOWED_ORIGINS = new Set([
@@ -334,10 +334,12 @@ export default {
       const missing = ['name', 'phone', 'address', 'city', 'details'].filter((field) => !payload[field]);
       // Validate the new calendar choices even when JavaScript is disabled.
       // Legacy quote clients without this field retain their existing behavior.
-      if (formData.has('pickupTime') || formData.has('pickupScheduleVersion')) {
-        const schedulingError = pickupSelectionError(payload.date, payload.pickupTime);
+      if (formData.has('pickupTime') || formData.has('pickupScheduleVersion') || closedHoliday(payload.date)) {
+        const schedulingTime = new Date();
+        const options = { compatible: true };
+        const schedulingError = pickupSelectionError(payload.date, payload.pickupTime, schedulingTime, options);
         if (schedulingError) return json(request, { success: false, error: schedulingError }, 400);
-        payload.preferredWindow = payload.pickupTime ? slotLabel(Number(payload.pickupTime.slice(0, 2))) : '';
+        payload.preferredWindow = pickupRequestLabel(payload.date, payload.pickupTime, schedulingTime, options);
       }
       if (missing.length) {
         return json(request, { success: false, error: `Missing ${missing.join(', ')}.` }, 400);

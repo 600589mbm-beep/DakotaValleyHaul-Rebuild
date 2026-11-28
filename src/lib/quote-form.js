@@ -1,6 +1,6 @@
 import { attributionDetails, captureAttribution, cleanAttribution, clearPendingLead, hasPartialPendingLead, markPendingLeadPartial, pendingLeadId } from './lead-attribution.js';
 import { initPickupCalendar } from './pickup-calendar.js';
-import { slotLabel } from './pickup-schedule.js';
+import { pickupRequestLabel } from './pickup-schedule.js';
 
 // Customer upload limits keep a photo quote practical on a mobile connection.
 // The existing Worker accepts the same repeated `photos` multipart field.
@@ -71,7 +71,7 @@ export function quoteFailureMessage(httpStatus, error = '') {
     return 'There have been too many requests. Your details and photos are still here. Wait a minute before trying again, or text us at (952) 232-5107.';
   }
   if (httpStatus === 400) {
-    if (/^(This date has no available hours|This hour is unavailable|Choose a pickup date|Choose an available one-hour pickup time)/.test(error)) return `${error} Your details and photos are still here.`;
+    if (/^(This date has no available hours|This hour is unavailable|Choose a pickup date|Choose an available one-hour pickup time|Pickup is closed for|Choose a morning, afternoon, or evening preference)/.test(error)) return `${error} Your details and photos are still here.`;
     return 'The request could not be accepted. Your details and photos are still here. Check the required fields and attach at least one photo, then try again. If it still fails, text us at (952) 232-5107.';
   }
   return 'We could not confirm that your quote request arrived. Your details and photos are still here. Check with us by text at (952) 232-5107 before trying again so your request is not sent twice.';
@@ -237,7 +237,7 @@ export function initQuoteForm(root = document) {
     fieldNames.filter((name) => name !== 'photos').forEach((name) => data.set(name, field(name).value.trim()));
     const pickupDate = field('date')?.value || '';
     const pickupTime = field('pickupTime')?.value || '';
-    const preferredWindow = pickupDate && pickupTime ? slotLabel(Number(pickupTime.slice(0,2))) : '';
+    const preferredWindow = pickupRequestLabel(pickupDate, pickupTime);
     data.set('preferredWindow', preferredWindow);
     const attribution = cleanAttribution(captureAttribution(view));
     const leadId = pendingLeadId(view);

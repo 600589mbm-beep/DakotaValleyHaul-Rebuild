@@ -24,8 +24,9 @@ test('calendar blocks booked weekdays, updates hourly choices, clears stale time
   f.form.querySelector('[data-month-next]').click();
   assert.equal(f.form.querySelector('[data-date="2026-10-26"]').disabled,false);
   f.form.querySelector('[data-date="2026-10-30"]').click();
-  assert.equal(f.field('pickupTime').options.length,14);
-  assert.equal(f.form.querySelector('[data-date="2026-10-30"] small').textContent,'Open');
+  assert.equal(f.field('pickupTime').options.length,4);
+  assert.equal(f.form.querySelector('[data-date="2026-10-30"] small').textContent,'Request');
+  assert.match(f.form.querySelector('[data-pickup-status]').textContent,/pending route confirmation/);
   f.form.querySelector('[data-date="2026-10-07"]').click();
   assert.equal(f.field('date').value,'2026-10-07');
   assert.equal(f.field('pickupTime').options.length,14);
@@ -39,10 +40,13 @@ test('calendar blocks booked weekdays, updates hourly choices, clears stale time
   f.form.querySelector('[data-month-next]').click();
   assert.match(f.form.querySelector('[data-month-title]').textContent,/November 2026/);
   assert.equal(f.form.querySelectorAll('[data-calendar-days] button').length,30);
+  const thanksgiving=f.form.querySelector('[data-date="2026-11-26"]');
+  assert.equal(thanksgiving.disabled,true);
+  assert.match(thanksgiving.getAttribute('aria-label'),/closed for Thanksgiving/);
   f.form.querySelector('[data-pickup-clear]').click(); assert.equal(calendar.validate(),null);
   assert.equal(f.field('date').value,''); assert.equal(f.field('pickupTime').value,'');
 });
-test('one-hour preference is submitted with details and unavailable days cannot send', async t => {
+test('a future daypart is submitted with details and unavailable days cannot send', async t => {
   const f = fixture(t);
   f.window.URL.createObjectURL=()=> 'blob:test'; f.window.URL.revokeObjectURL=()=>{};
   const requests=[];
@@ -51,14 +55,14 @@ test('one-hour preference is submitted with details and unavailable days cannot 
   for (const [name,value] of Object.entries({name:'Test Person',phone:'9525550123',address:'100 Test St',city:'Eagan',details:'Test sofa'})) f.field(name).value=value;
   Object.defineProperty(f.field('photos'),'files',{value:[new f.window.File(['test'],'test.jpg',{type:'image/jpeg'})]}); f.change('photos');
   const future='2099-10-09'; // Friday, well beyond the current date.
-  f.field('date').value=future; f.change('date'); f.field('pickupTime').value='18:00';
+  f.field('date').value=future; f.change('date'); f.field('pickupTime').value='evening';
   f.form.dispatchEvent(new f.window.Event('submit',{bubbles:true,cancelable:true}));
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(requests.length,1); assert.equal(requests[0].body.get('date'),future);
-  assert.equal(requests[0].body.get('pickupTime'),'18:00');
-  assert.equal(requests[0].body.get('preferredWindow'),'6 PM–7 PM Central');
-  assert.match(requests[0].body.get('details'),/Preferred pickup: 2099-10-09, 6 PM–7 PM Central/);
-  assert.equal(f.field('date').value,future); assert.equal(f.field('pickupTime').value,'18:00');
+  assert.equal(requests[0].body.get('pickupTime'),'evening');
+  assert.equal(requests[0].body.get('preferredWindow'),'Evening Central (pending route confirmation)');
+  assert.match(requests[0].body.get('details'),/Preferred pickup: 2099-10-09, Evening Central/);
+  assert.equal(f.field('date').value,future); assert.equal(f.field('pickupTime').value,'evening');
   f.field('date').value='2000-10-08'; f.change('date');
   f.form.dispatchEvent(new f.window.Event('submit',{bubbles:true,cancelable:true}));
   await new Promise(resolve=>setImmediate(resolve)); assert.equal(requests.length,1);
