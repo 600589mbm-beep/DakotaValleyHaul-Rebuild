@@ -2,8 +2,38 @@
 // Deploy this file as a Cloudflare Worker and set these Worker secrets:
 // TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, optional TELEGRAM_THREAD_ID.
 import { cleanAttribution, ID_PATTERN } from './src/lib/lead-attribution.js';
-import { pickupSelectionError, slotLabel } from './src/lib/pickup-schedule.js';
+import { closedHoliday, pickupRequestLabel, pickupSelectionError } from './src/lib/pickup-schedule.js';
+import { MAX_PHOTOS, MAX_PHOTO_BYTES, MAX_PHOTOS_BYTES, quotePhotoFormat, readQuoteForm } from './worker/quote-upload.js';
 import { handleTelegramWebhook, leadButtons, readLead, recordVisit, saveLead, trackingEnabled } from './worker/lead-tracking.js';
+
+const inFlightQuotes = new Set();
+const partialQuoteError = 'The request was received, but not every photo reached Telegram. Please text the photos as a backup.';
+
+async function warnCrewPartial(apiBase, env, lead, message, photoCount, controls) {
+  const warning = `<b>⚠ Photos incomplete:</b> ${photoCount - lead.photos} of ${photoCount} photos failed to arrive. Manually text the customer to request the missing photos before quoting.`;
+  const headers = { 'content-type': 'application/json; charset=utf-8' };
+  try {
+    const response = await fetch(`${apiBase}/editMessageText`, {
+      method: 'POST', headers, body: JSON.stringify({
+        chat_id: env.TELEGRAM_CHAT_ID, message_id: lead.message_id,
+        text: `${message}\n\n${warning}`, parse_mode: 'HTML', disable_web_page_preview: true,
+        ...(controls ? { reply_markup: controls } : {}),
+      }),
+    });
+    if (response.ok && (await response.json().catch(() => ({}))).ok === true) return 'edited';
+  } catch { /* Fall back to a reply on the existing crew lead. */ }
+  try {
+    const response = await fetch(`${apiBase}/sendMessage`, {
+      method: 'POST', headers, body: JSON.stringify(telegramBody(env, {
+        text: `Lead ${lead.id}\n${warning}`, parse_mode: 'HTML',
+        reply_parameters: { message_id: lead.message_id, allow_sending_without_reply: true },
+      })),
+    });
+    if (response.ok && (await response.json().catch(() => ({}))).ok === true) return 'replied';
+  } catch { /* Preserve the accurate customer acknowledgment if Telegram is unavailable. */ }
+  console.warn('Dakota Valley quote photo warning could not be delivered to the crew chat.');
+  return 'failed';
+}
 
 const ALLOWED_ORIGINS = new Set([
   'https://dakotavalleyjunkremovalservice.com',
@@ -136,16 +166,18 @@ function telegramForm(env) {
   return form;
 }
 
-async function sendTelegramFile(apiBase, env, file, index, total, customerName) {
-  const fileName = file.name || `job-photo-${index + 1}.jpg`;
+async function sendTelegramFile(apiBase, env, file, format, index, total, customerName) {
+  const fileName = `job-photo-${index + 1}.${format === 'jpeg' ? 'jpg' : format}`;
   const caption = `Photo ${index + 1} of ${total} - ${customerName}`.slice(0, 1024);
 
-  const photoForm = telegramForm(env);
-  photoForm.append('caption', caption);
-  photoForm.append('photo', file, fileName);
-  const photoResponse = await fetch(`${apiBase}/sendPhoto`, { method: 'POST', body: photoForm });
-  const photoResult = await photoResponse.json().catch(() => ({}));
-  if (photoResponse.ok && photoResult.ok === true) return true;
+  if (format !== 'heic' && format !== 'heif') {
+    const photoForm = telegramForm(env);
+    photoForm.append('caption', caption);
+    photoForm.append('photo', file, fileName);
+    const photoResponse = await fetch(`${apiBase}/sendPhoto`, { method: 'POST', body: photoForm });
+    const photoResult = await photoResponse.json().catch(() => ({}));
+    if (photoResponse.ok && photoResult.ok === true) return true;
+  }
 
   const documentForm = telegramForm(env);
   documentForm.append('caption', caption);
@@ -309,11 +341,12 @@ export default {
       catch { return json(request, { success: false, error: 'Could not send the JSM request.' }, 500); }
     }
 
+    let lockedLeadId;
     try {
-      const formData = await request.formData();
-      const photos = formData
-        .getAll('photos')
-        .filter((file) => file && typeof file.arrayBuffer === 'function' && file.size > 0);
+      const parsed = await readQuoteForm(request);
+      if (!parsed.formData) return json(request, { success: false, error: parsed.error }, parsed.status);
+      const formData = parsed.formData;
+      const photos = formData.getAll('photos');
 
       const payload = {
         name: clean(formData.get('name')),
@@ -334,10 +367,12 @@ export default {
       const missing = ['name', 'phone', 'address', 'city', 'details'].filter((field) => !payload[field]);
       // Validate the new calendar choices even when JavaScript is disabled.
       // Legacy quote clients without this field retain their existing behavior.
-      if (formData.has('pickupTime') || formData.has('pickupScheduleVersion')) {
-        const schedulingError = pickupSelectionError(payload.date, payload.pickupTime);
+      if (formData.has('pickupTime') || formData.has('pickupScheduleVersion') || closedHoliday(payload.date)) {
+        const schedulingTime = new Date();
+        const options = { compatible: true };
+        const schedulingError = pickupSelectionError(payload.date, payload.pickupTime, schedulingTime, options);
         if (schedulingError) return json(request, { success: false, error: schedulingError }, 400);
-        payload.preferredWindow = payload.pickupTime ? slotLabel(Number(payload.pickupTime.slice(0, 2))) : '';
+        payload.preferredWindow = pickupRequestLabel(payload.date, payload.pickupTime, schedulingTime, options);
       }
       if (missing.length) {
         return json(request, { success: false, error: `Missing ${missing.join(', ')}.` }, 400);
@@ -347,19 +382,35 @@ export default {
         return json(request, { success: false, error: 'Please upload at least one photo.' }, 400);
       }
 
-      if (photos.length > 6 || photos.some((photo) => photo.size > 10 * 1024 * 1024) || photos.reduce((sum, photo) => sum + photo.size, 0) > 25 * 1024 * 1024) {
+      if (photos.length > MAX_PHOTOS || photos.some((photo) => photo.size > MAX_PHOTO_BYTES) || photos.reduce((sum, photo) => sum + (photo.size || 0), 0) > MAX_PHOTOS_BYTES) {
         return json(request, { success: false, error: 'Use up to 6 photos, 10 MB each and 25 MB total.' }, 413);
       }
+      const photoFormats = await Promise.all(photos.map(quotePhotoFormat));
+      if (photoFormats.some(format => !format)) {
+        return json(request, { success: false, error: 'Each photo must be a nonempty JPG, PNG, WebP or HEIC/HEIF image.' }, 400);
+      }
+
       const suppliedId = clean(formData.get('leadId'));
-      const leadId = ID_PATTERN.test(suppliedId) ? suppliedId : crypto.randomUUID();
+      const leadId = ID_PATTERN.test(suppliedId) ? suppliedId.toLowerCase() : crypto.randomUUID();
+      // Claim synchronously before reading KV. Do not await another request's
+      // I/O: Workers cannot share I/O across invocation contexts. KV reads
+      // and writes are not an atomic cross-isolate lock.
+      if (inFlightQuotes.has(leadId)) {
+        return json(request, { success: false, error: 'This quote is still being processed. Please wait before retrying.' }, 429);
+      }
+      inFlightQuotes.add(leadId);
+      lockedLeadId = leadId;
       let attribution = cleanAttribution();
       try { attribution = cleanAttribution(JSON.parse(clean(formData.get('attribution')) || '{}')); } catch { /* optional attribution never blocks a quote */ }
       let existing = null;
-      try { existing = await readLead(env, leadId); } catch { /* Telegram remains available if reporting storage is down */ }
+      try {
+        existing = await readLead(env, leadId);
+        if (!existing && ID_PATTERN.test(suppliedId) && suppliedId !== leadId) existing = await readLead(env, suppliedId);
+      } catch { /* Telegram remains available if reporting storage is down */ }
       if (existing) {
         return json(request, existing.delivery === 'received'
-          ? { success: true, received: true, leadId, photos: existing.photos, duplicate: true }
-          : { success: false, received: true, leadId, error: 'The request was received, but not every photo reached Telegram. Please text the photos as a backup.' }, existing.delivery === 'received' ? 200 : 502);
+          ? { success: true, received: true, leadId: existing.id || leadId, photos: existing.photos, duplicate: true }
+          : { success: false, received: true, leadId: existing.id || leadId, error: partialQuoteError }, existing.delivery === 'received' ? 200 : 502);
       }
 
       const estimate = payload.estimateMin && payload.estimateMax
@@ -412,7 +463,7 @@ export default {
       let sentPhotos = 0;
       for (const [index, photo] of photos.entries()) {
         try {
-          const sent = await sendTelegramFile(apiBase, env, photo, index, photos.length, payload.name);
+          const sent = await sendTelegramFile(apiBase, env, photo, photoFormats[index], index, photos.length, payload.name);
           if (sent) sentPhotos += 1;
         } catch { /* details were received; preserve the partial-delivery acknowledgement */ }
       }
@@ -423,22 +474,27 @@ export default {
       try { trackingSaved = await saveLead(env, lead); } catch { /* Telegram message retains the lead reference */ }
       // Show crew status controls only after delivery finishes, so a crew tap
       // cannot be overwritten by the in-flight photo-delivery update.
-      if (trackingEnabled(env) && trackingSaved) {
+      const controls = trackingEnabled(env) && trackingSaved ? leadButtons(leadId) : null;
+      const incomplete = sentPhotos !== photos.length;
+      const warningIncludesControls = incomplete && (await warnCrewPartial(apiBase, env, lead, message, photos.length, controls)) === 'edited';
+      if (controls && !warningIncludesControls) {
         try {
           await fetch(`${apiBase}/editMessageReplyMarkup`, {
             method: 'POST', headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, message_id: lead.message_id, reply_markup: leadButtons(leadId) }),
+            body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, message_id: lead.message_id, reply_markup: controls }),
           });
         } catch { /* quote delivery is already acknowledged independently */ }
       }
 
-      if (sentPhotos !== photos.length) {
-        return json(request, { success: false, received: true, leadId, error: 'The request was received, but not every photo reached Telegram. Please text the photos as a backup.' }, 502);
+      if (incomplete) {
+        return json(request, { success: false, received: true, leadId, error: partialQuoteError }, 502);
       }
 
       return json(request, { success: true, received: true, leadId, photos: sentPhotos, trackingSaved });
-    } catch (error) {
+    } catch {
       return json(request, { success: false, error: 'Could not send the quote request.' }, 500);
+    } finally {
+      if (lockedLeadId) inFlightQuotes.delete(lockedLeadId);
     }
   },
 };

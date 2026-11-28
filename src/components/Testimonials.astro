@@ -13,17 +13,20 @@ const googleReviews = all.filter((review) =>
 const step = Math.max(1, Math.floor(googleReviews.length / count));
 const shown = [];
 for (let i = 0; i < googleReviews.length && shown.length < count; i += step) shown.push(googleReviews[i]);
-const agg = reviewsData.aggregate || { ratingValue: 5.0, reviewCount: googleReviews.length };
-const totalVerified = agg.totalVerifiedReviewCount || agg.reviewCount || all.length;
+const agg = reviewsData.aggregate || {
+  ratingValue: googleReviews.reduce((total, review) => total + review.rating, 0) / googleReviews.length,
+  reviewCount: googleReviews.length,
+};
+const yelpReviews = all.filter((review) => review.platform === "yelp");
 ---
 <section class="section testimonials" id="reviews" aria-label="Customer reviews">
   {verified && googleReviews.length ? (
     <Fragment>
       <div class="section-head"><div>
         <p class="section-kicker">Verified customer reviews</p>
-        <h2>{agg.ratingValue.toFixed(1)}★ from {agg.reviewCount} Google reviews.</h2>
+        <h2>{agg.ratingValue.toFixed(1)}★ from {agg.reviewCount} Google {agg.reviewCount === 1 ? "review" : "reviews"}{yelpReviews.length ? ` + ${yelpReviews.length} Yelp ${yelpReviews.length === 1 ? "review" : "reviews"}` : ""}.</h2>
       </div>
-        <p class="section-copy">Customers consistently mention fair pricing, fast service, clear communication, and easy scheduling. Dakota Valley is also reviewed on Yelp.</p>
+        <p class="section-copy">Customers consistently mention fair pricing, fast service, clear communication, and easy scheduling.</p>
       </div>
 
       <div class="testimonial-track" role="list">
@@ -38,7 +41,7 @@ const totalVerified = agg.totalVerifiedReviewCount || agg.reviewCount || all.len
           </article>
         ))}
       </div>
-      <p class="testimonials-all"><a href="/reviews/" data-track="reviews_click">Read all {totalVerified} verified reviews →</a></p>
+      <p class="testimonials-all"><a href="/reviews/" data-track="reviews_click">{yelpReviews.length ? "Read the Google and Yelp reviews →" : "Read the Google reviews →"}</a></p>
     </Fragment>
   ) : (
     <div class="section-head"><div>

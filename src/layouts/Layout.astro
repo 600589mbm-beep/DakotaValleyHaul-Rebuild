@@ -11,6 +11,7 @@ export interface Props {
   ogImage?: string;
   schema?: object | object[];
   noindex?: boolean;
+  hasLocalQuoteForm?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   ogImage = 'https://dakotavalleyjunkremovalservice.com/og-card.png',
   schema,
   noindex = false,
+  hasLocalQuoteForm = false,
 } = Astro.props;
 const nodes = Array.isArray(schema) ? schema : (schema as any)?.['@graph'] || [schema];
 const article = nodes.find((node: any) => node?.['@type'] === 'Article');
@@ -141,6 +143,7 @@ const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3232938629505810" crossorigin="anonymous"></script>
 </head>
   <body id="top">
+    <a class="skip-to-quote" href={hasLocalQuoteForm ? "#quote" : "/quote/#quote"}>Skip to quote form</a>
     <slot />
 
     <LeadTracking />

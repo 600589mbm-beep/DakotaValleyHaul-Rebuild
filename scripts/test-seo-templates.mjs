@@ -67,8 +67,34 @@ assert.equal(homepagePhotos.length, 6, 'Homepage has six selected job photos');
 assert.match(homepage, /id="job-photos"/, 'Homepage job photos have a direct section link');
 assert.match(homepage, /data-authentic-photos/, 'Homepage identifies the real job photo collection');
 assert.doesNotMatch(homepage, /data-ba-target|ba-range|real job photos coming soon/i, 'Homepage has no placeholder before/after slider or stale photo promise');
-checkPhotos(homepage, '/', homepagePhotos, true);
-for (const photo of homepagePhotos) assert.ok(homepage.includes(`href="${photo.src}"`), 'Homepage photos link to the full photograph');
+const galleryLinks = [...homepage.matchAll(/<a\b[^>]*class="job-photo-link"[^>]*>[\s\S]*?<\/a>/g)].map(([tag]) => tag);
+assert.equal(galleryLinks.length, homepagePhotos.length, 'Homepage renders each selected photo in the gallery');
+for (const [i, link] of galleryLinks.entries()) {
+  const photo = homepagePhotos[i];
+  const tag = link.match(/<img\b[^>]*>/)?.[0] || '';
+  assert.equal(attribute(link.match(/^<a\b[^>]*>/)?.[0] || '', 'href'), photo.src, 'Homepage opens the original JPEG');
+  const thumb = attribute(tag, 'src');
+  assert.match(thumb, new RegExp(`^/_astro/${photo.id}[^/]*\.webp$`), 'Homepage serves a WebP thumbnail of the linked JPEG');
+  assert.equal(Number(attribute(tag, 'width')), Math.min(600, photo.width), 'Homepage thumbnail is capped at 600px without enlarging small photos');
+  assert.equal(attribute(tag, 'alt'), describePhoto(photo), 'Homepage photo alt remains factual');
+  assert.equal(attribute(tag, 'loading'), 'lazy');
+  assert.ok(attribute(tag, 'srcset').includes('320w') && attribute(tag, 'sizes'), 'Homepage offers a responsive small preview');
+  assert.ok((await readFile(`dist${thumb}`)).length < (await readFile(`dist${photo.src}`)).length, 'Thumbnail is smaller than the JPEG original');
+}
+assert.deepEqual(sitemapImages.get(SITE + '/'), homepagePhotos.map((photo) => ({ src: SITE + photo.src, title: describePhoto(photo) })), 'Homepage sitemap retains original photo URLs');
+for (const route of ['/', '/quote/']) {
+  const html = await page(route);
+  assert.match(html, /class="skip-to-quote" href="#quote">Skip to quote form/);
+  assert.match(html, /id="quote" tabindex="-1"/);
+  assert.match(html, /Photos are used solely to calculate your written quote and are not shared publicly\./);
+}
+assert.match(homepage, /href="#quote">Get a Web Quote/);
+for (const citySlug of ['eagan', 'apple-valley', 'edina']) {
+  const html = await page(`/cities/${citySlug}/`);
+  assert.match(html, /class="skip-to-quote" href="\/quote\/#quote">Skip to quote form/);
+  assert.match(html, /id="city-disposal-heading"/, `${citySlug}: has city-specific disposal options`);
+}
+assert.doesNotMatch(await page('/cities/minneapolis/'), /id="city-disposal-heading"/, 'No invented disposal notes for other cities');
 for (const [citySlug, city] of Object.entries(cities)) {
   const route = `/cities/${citySlug}/`;
   const html = await page(route);

@@ -116,6 +116,7 @@ const homepageSchema = {
   title="Minnesota Junk Removal & Photo Quotes | Dakota Valley"
   description="Get a written quote for curbside, driveway or garage junk pickup in Minnesota. Eligible pickups have an $85 minimum. Approve the price before confirming pickup."
   canonical="https://dakotavalleyjunkremovalservice.com/"
+  hasLocalQuoteForm
   schema={homepageSchema}
 >
   <main>
@@ -124,13 +125,13 @@ const homepageSchema = {
 
       <div class="dv-hero-grid">
         <div class="dv-hero-copy">
-          <span class="dv-eyebrow"><span class="dv-dot"></span> Locally owned Twin Cities junk removal</span>
-          <h1 class="dv-h1">Clear the clutter.<br><span class="amber">Keep your day.</span></h1>
+          <span class="dv-eyebrow"><span class="dv-dot"></span> Clear the clutter. Keep your day.</span>
+          <h1 class="dv-h1">Twin Cities Junk Removal <span class="amber dv-h1-detail">— Text Photos for a Written Price</span></h1>
           <p class="dv-sub"><strong>Text photos and get the total in writing before you book.</strong> Curbside, driveway and accessible-garage pickup only. No inside-home pickup.</p>
 
           <div class="dv-actions">
             <a class="dv-btn dv-btn-amber" href={smsLink} data-track="sms_click"><Icon name="lucide:camera" size={19} /> Text photos for a quote</a>
-            <a class="dv-btn dv-btn-ghost" href="#how">See how it works</a>
+            <a class="dv-btn dv-btn-ghost" href="#quote">Get a Web Quote</a>
             <span class="dv-price-flag"><Icon name="lucide:tag" size={14} /> Pickup minimum <strong>$85</strong></span>
           </div>
 
@@ -222,7 +223,7 @@ const homepageSchema = {
 
     <PricingPreview />
 
-    <section class="section booking" id="quote">
+    <section class="section booking" id="quote" tabindex="-1">
       <div class="booking-grid">
         <div class="booking-intro">
           <p class="section-kicker" id="pricing">Get your quote</p>
@@ -295,7 +296,7 @@ const homepageSchema = {
           <p>The team lives in the same communities it serves—from Edina and Eagan to Minneapolis and St. Paul. Every job gets the same attention, whether it is one bulky item or a full property cleanout.</p>
         </div>
         <div class="about-stats">
-          <div class="about-stat"><div class="about-stat-number">7 days</div><div class="about-stat-label">Open every week, 8 AM – 9 PM</div></div>
+          <div class="about-stat"><div class="about-stat-number">7 days</div><div class="about-stat-label">Text &amp; Quote Response Hours: 8 AM–9 PM Central. Pickup hours are separate.</div></div>
           <div class="about-stat"><div class="about-stat-number">Written</div><div class="about-stat-label">Quote reviewed before booking</div></div>
           <div class="about-stat"><div class="about-stat-number">Local</div><div class="about-stat-label">Owned and operated since 2023</div></div>
         </div>

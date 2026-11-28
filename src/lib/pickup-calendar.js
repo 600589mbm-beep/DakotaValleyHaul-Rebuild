@@ -1,4 +1,4 @@
-import { availablePickupSlots, centralNow, dateObject, pickupSelectionError } from './pickup-schedule.js';
+import { availablePickupSlots, centralNow, closedHoliday, dateObject, isFuturePreferenceDate, pickupSelectionError } from './pickup-schedule.js';
 
 export function initPickupCalendar(form, now = () => new Date()) {
   const root = form.querySelector('[data-pickup-calendar]');
@@ -23,13 +23,16 @@ export function initPickupCalendar(form, now = () => new Date()) {
     const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
     for (let day = 1; day <= count; day++) {
       const value = `${month}-${String(day).padStart(2,'0')}`;
-      const slots = availablePickupSlots(value, now());
+      const current = now();
+      const slots = availablePickupSlots(value, current);
+      const holiday = closedHoliday(value);
+      const future = isFuturePreferenceDate(value, current);
       const button = document.createElement('button');
       button.type = 'button'; button.disabled = !slots.length; button.dataset.date = value;
       button.setAttribute('aria-pressed', String(date.value === value));
-      const past = value < centralNow(now()).date;
-      const state = past ? 'Closed' : slots.length ? (slots[0].value === '18:00' ? '6 PM+' : 'Open') : 'Booked';
-      button.setAttribute('aria-label', `${labelDate(value)}: ${past ? 'unavailable, past date' : slots.length ? `${slots.length} available one-hour appointments` : 'no available hours'}`);
+      const past = value < centralNow(current).date;
+      const state = past || holiday ? 'Closed' : future ? 'Request' : slots.length ? (slots[0].value === '18:00' ? '6 PM+' : 'Open') : 'Booked';
+      button.setAttribute('aria-label', `${labelDate(value)}: ${past ? 'unavailable, past date' : holiday ? `closed for ${holiday}` : future ? 'request a window, pending route confirmation' : slots.length ? `${slots.length} one-hour preferences` : 'no available hours'}`);
       button.append(String(day));
       const small = document.createElement('small'); small.textContent = state; button.append(small);
       button.addEventListener('click', () => { date.value = value; date.dispatchEvent(new document.defaultView.Event('change', {bubbles:true})); });
@@ -37,16 +40,19 @@ export function initPickupCalendar(form, now = () => new Date()) {
     }
   }
   function refresh() {
-    date.min = centralNow(now()).date;
+    const current = now();
+    date.min = centralNow(current).date;
     const selected = time.value;
-    const slots = availablePickupSlots(date.value, now());
-    time.replaceChildren(new document.defaultView.Option(date.value ? 'Choose a one-hour time' : 'Choose a date first', ''));
+    const slots = availablePickupSlots(date.value, current);
+    const holiday = closedHoliday(date.value);
+    const future = isFuturePreferenceDate(date.value, current);
+    time.replaceChildren(new document.defaultView.Option(date.value ? (future ? 'Choose a preferred window' : 'Choose a one-hour time') : 'Choose a date first', ''));
     for (const slot of slots) time.add(new document.defaultView.Option(slot.label, slot.value));
     time.value = slots.some(slot => slot.value === selected) ? selected : '';
     time.disabled = !slots.length;
     time.required = !!date.value;
     clear.hidden = !date.value && !time.value;
-    status.textContent = !date.value ? 'Choose an open date to see its available hours.' : slots.length ? `${labelDate(date.value)}: ${slots.length} one-hour appointments available.` : 'No available hours on this date. Choose an open date on the calendar.';
+    status.textContent = !date.value ? 'Choose a date to see its pickup preferences.' : holiday ? `Pickup is closed for ${holiday}. Choose another date.` : future ? `${labelDate(date.value)}: choose a requested window, pending route confirmation.` : slots.length ? `${labelDate(date.value)}: ${slots.length} one-hour preferences. The crew confirms the pickup after quote approval.` : 'No available hours on this date. Choose an open date on the calendar.';
     if (dateObject(date.value)) month = date.value.slice(0,7);
     error.hidden = true; date.removeAttribute('aria-invalid'); time.removeAttribute('aria-invalid');
     renderMonth();

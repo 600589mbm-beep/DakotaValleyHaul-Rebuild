@@ -66,8 +66,8 @@ export const seoGuides = {
     metaTitle: 'Mattress Disposal Eagan MN | Dakota County Pickup and Recycling Options',
     metaDescription: 'Need mattress disposal in Eagan or Dakota County? Compare retailer take-back, county-listed drop-off options and convenient mattress pickup with a written photo quote.',
     datePublished: '2026-07-24',
-    dateModified: '2026-07-24',
-    intro: 'An old mattress is difficult to move, rarely fits in a car and is not accepted at every recycling or trash facility. Eagan and Dakota County residents generally have three practical choices: retailer take-back, a county-listed drop-off location or full-service pickup. The right option depends on whether you have transportation, how quickly it must leave and whether a box spring or bed frame is included.',
+    dateModified: '2026-11-28',
+    intro: 'An old mattress is difficult to move, rarely fits in a car and is not accepted at every recycling or trash facility. Eagan and Dakota County residents generally have three practical choices: retailer take-back, a county-listed drop-off location or paid pickup of staged items. The right option depends on whether you have transportation, how quickly it must leave and whether a box spring or bed frame is included.',
     sections: [
       {
         h2: 'Important: the Eagan Recycling Zone does not accept mattresses',
@@ -80,19 +80,20 @@ export const seoGuides = {
         h2: 'Your three realistic mattress disposal options',
         body: [
           'When a new mattress is being delivered, ask the retailer whether it offers take-back of the old mattress. This is often the easiest self-service option because the delivery truck is already at the home. Confirm the rules before delivery day, especially for stained, damaged or infested mattresses.',
-          'A county-listed drop-off can work when you have a truck or trailer and can secure the mattress safely. For Dakota Valley pickup, the mattress and any approved box spring or frame must first be safely staged curbside, in the driveway or in an accessible garage; no upstairs carry-out is provided.',
+          'Self-hauling can work if you have a vehicle that can carry the mattress safely. Certified Recycling in Burnsville lists separate fees by mattress size and for box springs. Dakota Area Transfer in Rosemount also lists a per-piece fee for mattresses and box springs. Check the provider links below and call ahead to confirm the total, item condition rules and current hours.',
+          'For Dakota Valley pickup, first safely stage the approved mattress, box spring or frame at the curb, in the driveway or in an accessible garage. We do not carry items out of your home.',
         ],
       },
       {
         h2: 'How Dakota Valley mattress pickup works',
         body: [
-          "Stage all approved items safely at the curb, in the driveway or in an accessible garage before the confirmed pickup window. The crew does not enter living areas or carry items out of basements, upstairs rooms or attics. Photograph the staged items and the clear path to legal truck parking. Appliances must be safely disconnected by a qualified person before staging; do not cut refrigerant lines.",
+          "Stage all approved items safely at the curb, in the driveway or in an accessible garage before the confirmed pickup window. The crew does not enter living areas or carry items out of basements, upstairs rooms or attics. Photograph the staged items and the clear path to legal truck parking.",
           'Adding related bedroom items can be more efficient than scheduling separate trips. Include headboards, frames, dressers, nightstands, rugs and bagged household items in the same photo set so the quote covers the complete job.',
         ],
       },
     ],
     faqs: [
-      { q: 'Where can I dispose of a mattress in Eagan?', a: 'The Dakota County Recycling Zone does not accept mattresses. Search the county Recycling Guide for current drop-off options, ask a mattress retailer about take-back or arrange full-service pickup.' },
+      { q: 'Where can I dispose of a mattress in Eagan?', a: 'The Dakota County Recycling Zone does not accept mattresses. Search the county Recycling Guide for current drop-off options, ask a mattress retailer about take-back or arrange paid pickup of staged items.' },
       { q: 'Does Dakota Valley pick up mattresses from inside the home?', a: "No. Dakota Valley does not provide inside-home pickup or carry items through living areas, basements or attics. Items must be safely staged at the curb, in the driveway or in an accessible garage before pickup. Arrange suitable help with staging rather than moving heavy items unsafely." },
       { q: 'Can a box spring and metal bed frame go with the mattress?', a: 'Yes. Photograph all pieces together so the quote includes the mattress, box spring, frame and headboard rather than treating them as separate requests.' },
       { q: 'Is free mattress disposal available in Eagan?', a: 'Free options are limited and change. Retailer take-back or special community programs may occasionally help, but residents should verify current rules. Do not leave a mattress outside a facility or donation center without approval.' },
@@ -100,7 +101,10 @@ export const seoGuides = {
     sources: [
       { label: 'Dakota County Recycling Guide', url: recyclingGuideUrl },
       { label: 'Dakota County Recycling Zone accepted and refused materials', url: recyclingZoneUrl },
+      { label: 'Certified Recycling in Burnsville: mattress and box spring rates', url: 'https://certifiedrecycling.org/pricing/' },
+      { label: 'Dakota Area Transfer in Rosemount: mattress and box spring rates', url: 'https://dakotaareatransfer.com/pricing/' },
     ],
+    cityLink: { label: 'See our Eagan staged pickup service area', url: '/cities/eagan/', quoteUrl: '/quote/?city=Eagan#quote' },
     serviceLink: '/services/mattress-removal/',
     serviceLabel: 'View mattress pickup service',
   },

@@ -5,7 +5,7 @@ import PickupCalendar from './PickupCalendar.astro';
 ---
 <form class="tg-form" id="tg-form" data-worker-url={WORKER_URL} action={WORKER_URL} method="post" enctype="multipart/form-data" aria-label="Get a Quote">
   <p class="tg-form-lede">Send your details and photos for a written quote. Curbside, driveway and accessible-garage pickup only; no inside-home pickup. <strong>You approve the total price before confirming a pickup window.</strong> This request does not reserve an appointment.</p>
-  <p class="tg-required-note">Fields marked * are required. Pickup date and hour are optional.</p>
+  <p class="tg-required-note">Fields marked * are required. Pickup date and window are optional.</p>
 
   <div class="tg-form-row">
     <label>
@@ -35,9 +35,10 @@ import PickupCalendar from './PickupCalendar.astro';
   <div class="tg-form-stack tg-form-photos">
     <label for="tg-photos">
       <span>Photos <em aria-hidden="true">*</em> <small>(2–3 angles help us see the size and amount)</small></span>
-      <input id="tg-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple required aria-describedby="tg-photos-help tg-photos-count tg-photos-error" />
+      <input id="tg-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple required aria-describedby="tg-photos-help tg-photos-privacy tg-photos-count tg-photos-error" />
     </label>
     <p id="tg-photos-help" class="tg-photo-help">JPG, PNG, WebP or HEIC/HEIF. Up to <strong>6 photos, 10 MB each, 25 MB total.</strong> You can add photos in more than one selection.</p>
+    <p id="tg-photos-privacy" class="tg-photo-help">Photos are used solely to calculate your written quote and are not shared publicly. <a href="/privacy/">Privacy policy</a></p>
     <span class="tg-field-error" id="tg-photos-error" hidden></span>
     <p id="tg-photos-count" class="tg-photo-help" aria-live="polite" aria-atomic="true">No photos selected.</p>
     <ul class="tg-photo-list" id="tg-photo-list" aria-label="Selected photos" hidden></ul>

@@ -33,6 +33,7 @@ const schema = {
   title="Get a Junk Removal Quote Minnesota | Dakota Valley"
   description="Send photos and pickup details for a written junk removal quote in Minnesota. Eligible pickups have an $85 minimum. Approve the price before confirming pickup."
   canonical={canonical}
+  hasLocalQuoteForm
   schema={schema}
 >
   <main>
@@ -46,7 +47,7 @@ const schema = {
       </div>
     </section>
 
-    <section class="section quote-page" id="quote" aria-labelledby="quote-form-heading">
+    <section class="section quote-page" id="quote" tabindex="-1" aria-labelledby="quote-form-heading">
       <div class="quote-page-form">
         <p class="section-kicker">Start with your photos</p>
         <h2 id="quote-form-heading">Tell us what needs to go.</h2>
