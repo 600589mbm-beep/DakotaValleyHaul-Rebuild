@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../telegram-worker.js';
 import { leadReport, saveLead } from './lead-tracking.js';
+import { MAX_PHOTO_BYTES, MAX_QUOTE_BYTES, quotePhotoFormat, readQuoteForm } from './quote-upload.js';
 import { centralNow, dateObject } from '../src/lib/pickup-schedule.js';
 
 const ID = '11111111-1111-4111-8111-111111111111';
@@ -25,15 +26,16 @@ function fixture(t, options = {}) {
   globalThis.fetch = async (url, request) => {
     calls.push({ url, body: request.body });
     const fileRequest = /sendPhoto|sendDocument/.test(url);
+    if (/sendMessage$/.test(url) && options.pauseLead && calls.length === 1) await options.pauseLead();
     if (fileRequest && options.photoNetworkError) throw new Error('Mock photo network error');
-    const ok = !(fileRequest && options.photoError) && !options.messageError;
+    const ok = !(fileRequest && options.photoError) && !options.messageError && !(options.editError && /editMessageText$/.test(url));
     return new Response(JSON.stringify({ ok, result: { message_id: 55 } }), { status: 200 });
   };
   t.after(() => { globalThis.fetch = previousFetch; });
-  const quote = (schedule = {}) => {
+  const quote = (schedule = {}, photo = new Blob([new Uint8Array([0xff,0xd8,0xff,0xe0,0,2,0xff,0xd9])], { type: 'image/jpeg' })) => {
     const form = new FormData();
     for (const [key, value] of Object.entries({ name: 'Private Test Person', phone: '(952) 555-0123', address: '123 Private Street', city: 'Eagan', details: 'Private sofa details', leadId: ID, attribution: JSON.stringify({ source: 'google', medium: 'organic', campaign: 'google_business_profile', session_id: SESSION, landing_path: '/cities/eagan/?secret=Private' }) })) form.set(key, value);
-    form.set('photos', new Blob(['test bytes'], { type: 'image/jpeg' }), 'private-test.jpg');
+    form.set('photos', photo, 'private-test.jpg');
     for (const [key, value] of Object.entries(schedule)) form.set(key, value);
     return new Request('https://worker.invalid/', { method: 'POST', headers: { Origin: origin }, body: form });
   };
@@ -101,6 +103,11 @@ test('partial delivery is acknowledged when photo APIs reject or the network fai
   assert.equal(data.received, true);
   assert.equal(data.success, false);
   assert.equal((await f.env.LEAD_STORE.get(`lead:${ID}`, 'json')).delivery, 'partial');
+  const edit = JSON.parse(f.calls.find(call => /editMessageText/.test(call.url)).body);
+  assert.equal(edit.message_id, 55);
+  assert.match(edit.text, /Photos incomplete:.*1 of 1 photos failed to arrive/);
+  assert.match(edit.text, /Manually text the customer/);
+  assert.ok(edit.reply_markup?.inline_keyboard);
   const sentCount = f.calls.length;
   assert.equal((await (await worker.fetch(f.quote(), f.env)).json()).received, true);
   assert.equal(f.calls.length, sentCount);
@@ -203,3 +210,104 @@ test('a replayed callback repairs a failed keyboard edit without rewriting statu
   assert.equal(writes, 2);
 });
 
+
+test('concurrent stable-reference retry in one isolate does not send another lead', async t => {
+  let start, release;
+  const started = new Promise(resolve => { start = resolve; });
+  const hold = new Promise(resolve => { release = resolve; });
+  t.after(release);
+  const f = fixture(t, { pauseLead: async () => { start(); await hold; } });
+  const first = worker.fetch(f.quote(), f.env);
+  await started;
+  const overlapping = await worker.fetch(f.quote(), f.env);
+  assert.equal(overlapping.status,429);
+  assert.equal(f.calls.filter(call => /sendMessage$/.test(call.url)).length,1);
+  release();
+  assert.equal((await first).status,200);
+  const completedRetry = await worker.fetch(f.quote(), f.env);
+  assert.equal((await completedRetry.json()).duplicate,true);
+  assert.equal(f.calls.filter(call => /sendMessage$/.test(call.url)).length,1);
+});
+
+test('partial photo edit failure falls back to a reply to the original crew message', async t => {
+  const f = fixture(t, { photoError: true, editError: true });
+  f.env.TELEGRAM_THREAD_ID = '77';
+  const response = await worker.fetch(f.quote(), f.env);
+  assert.equal(response.status,502);
+  const messages = f.calls.filter(call => /sendMessage$/.test(call.url)).map(call => JSON.parse(call.body));
+  assert.equal(messages.length,2);
+  assert.equal(messages[1].message_thread_id,77);
+  assert.equal(messages[1].reply_parameters.message_id,55);
+  assert.match(messages[1].text,/Photos incomplete/);
+  assert.match(messages[1].text,new RegExp(ID));
+  assert.doesNotMatch(messages[1].text,/Private Test Person/);
+});
+
+function ftyp(major, ...compatible) {
+  const buffer = Buffer.alloc(16 + 4 * compatible.length);
+  buffer.writeUInt32BE(buffer.length,0);
+  buffer.write('ftyp',4);
+  buffer.write(major,8);
+  compatible.forEach((brand,index) => buffer.write(brand,16 + index * 4));
+  return buffer;
+}
+
+test('recognizes supported image headers, rejects malformed and mismatched formats', async () => {
+  const png = Buffer.from('89504e470d0a1a0a0000000d494844520000000100000001','hex');
+  const jpeg = Buffer.from('ffd8ffe00002ffd9','hex');
+  const webp = Buffer.from('524946460c000000574542505650384c00000000','hex');
+  for (const [bytes,type,expected] of [
+    [png,'image/png','png'], [jpeg,'image/jpeg','jpeg'], [webp,'image/webp','webp'],
+    [ftyp('mif1','heic'),'application/octet-stream','heic'],
+    [ftyp('mif1'),'image/heif','heif'],
+    [ftyp('hevc','msf1'),'image/heic-sequence','heic'],
+    [ftyp('avif','mif1'),'image/heic',null],
+    [ftyp('mp42','isom'),'image/heic',null],
+    [ftyp('heic').subarray(0,12),'image/heic',null],
+    [png,'image/jpeg',null], [Buffer.from('not an image'),'image/jpeg',null],
+  ]) assert.equal(await quotePhotoFormat(new Blob([bytes],{type})),expected,type);
+});
+
+test('quote rejects invalid contents before Telegram and delivers HEIC as a document', async t => {
+  const f = fixture(t);
+  const rejected = await worker.fetch(f.quote({},new Blob(['not a JPEG'],{type:'image/jpeg'})),f.env);
+  assert.equal(rejected.status,400);
+  assert.equal(f.calls.length,0);
+  const accepted = await worker.fetch(f.quote({},new Blob([ftyp('heic','mif1')],{type:'image/heic'})),f.env);
+  assert.equal(accepted.status,200);
+  assert.equal(f.calls.filter(call => /sendPhoto$/.test(call.url)).length,0);
+  assert.equal(f.calls.find(call => /sendDocument$/.test(call.url)).body.get('document').name,'job-photo-1.heic');
+});
+
+test('multipart body cap applies to declared length and streaming uploads; malformed forms fail closed', async () => {
+  const contentType = 'multipart/form-data; boundary=test';
+  const header = new Request('https://worker.invalid/',{
+    method:'POST',body:'small',headers:{'content-type':contentType,'content-length':String(MAX_QUOTE_BYTES+1)},
+  });
+  assert.equal((await readQuoteForm(header)).status,413);
+  const body = new ReadableStream({ pull(controller) {
+    for (let remaining=MAX_QUOTE_BYTES+1; remaining>0; remaining-=1024*1024) {
+      controller.enqueue(new Uint8Array(Math.min(remaining,1024*1024)));
+    }
+    controller.close();
+  } });
+  const stream = new Request('https://worker.invalid/',{method:'POST',body,duplex:'half',headers:{'content-type':contentType}});
+  assert.equal((await readQuoteForm(stream)).status,413);
+  const malformed = new Request('https://worker.invalid/',{method:'POST',body:'not multipart',headers:{'content-type':contentType}});
+  assert.equal((await readQuoteForm(malformed)).status,400);
+});
+
+test('per-file, aggregate, and count limits fail before Telegram delivery', async t => {
+  const f = fixture(t);
+  const oversized = new Blob([new Uint8Array(MAX_PHOTO_BYTES+1)],{type:'image/jpeg'});
+  assert.equal((await worker.fetch(f.quote({},oversized),f.env)).status,413);
+  const multiple = new Blob([new Uint8Array(Math.floor(8.5*1024*1024))],{type:'image/jpeg'});
+  const defaultForm = await f.quote().formData();
+  for (let i=0;i<3;i++) defaultForm.append('photos',multiple,`test-${i}.jpg`);
+  const wrap = form => new Request('https://worker.invalid/',{method:'POST',headers:{Origin:origin},body:form});
+  assert.equal((await worker.fetch(wrap(defaultForm),f.env)).status,413);
+  const count = await f.quote().formData();
+  for (let i=0;i<6;i++) count.append('photos',new Blob(['marker'],{type:'image/jpeg'}),`test-${i}.jpg`);
+  assert.equal((await worker.fetch(wrap(count),f.env)).status,413);
+  assert.equal(f.calls.length,0);
+});

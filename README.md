@@ -47,7 +47,7 @@ Use `telegram-worker.js` as a tiny free Telegram bridge. Deploy it as a free Clo
 - `TELEGRAM_CHAT_ID`
 - `TELEGRAM_THREAD_ID` optional, only for Telegram forum topics
 
-The form posts to the existing Worker URL configured in `src/data/booking.js`. The homepage and `/quote/` share the same form; `/quote/?city=Eagan` prefills the city. A request does not reserve a pickup: the customer approves the written total before confirming an available window.
+The form posts to the existing Worker URL configured in `src/data/booking.js`. The Worker caps multipart bodies at 26 MiB (including overhead) and verifies up to six images, 10 MiB each and 25 MiB total, against JPEG, PNG, WebP and HEIC/HEIF headers. Header checks identify the format; they are not full image decoding or malware scanning. HEIC and HEIF are delivered to the crew as documents. The homepage and `/quote/` share the same form; `/quote/?city=Eagan` prefills the city. A request does not reserve a pickup: the customer approves the written total before confirming an available window.
 
 Customer uploads are limited to 6 photos, 10 MB each and 25 MB total. JPG, PNG, WebP and HEIC/HEIF are supported, including an original-file fallback when the browser cannot show a preview. Files and details stay in the page after a failed request.
 
@@ -80,7 +80,7 @@ Use this website URL in the Google Business Profile website field:
 https://dakotavalleyjunkremovalservice.com/?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile
 ```
 
-The site keeps recognized campaign information in session storage across navigation, with a 30-minute inactivity limit. Each quote receives a stable random reference, including during retries. A quote conversion is recorded only after the Telegram API acknowledges receipt; partial photo delivery is reported separately. The quick quote helper does not count as a submitted request.
+The site keeps recognized campaign information in session storage across navigation, with a 30-minute inactivity limit. Each quote receives a stable random reference, including during retries. The Worker suppresses concurrent sends for that reference within one isolate and uses the existing lead record in LEAD_STORE to acknowledge later retries. KV is eventually consistent and does not provide an atomic cross-isolate lock or a guaranteed exactly-once Telegram send; missing reporting storage still does not block quotes. A quote conversion is recorded only after the Telegram API acknowledges receipt. If some photos do not arrive, the Worker tries to add a manual-follow-up warning to the crew message or reply in its thread. It never sends an automatic customer text. The quick quote helper does not count as a submitted request.
 
 The Worker deployment workflow prepares a Cloudflare KV namespace named `dakota-valley-lead-reporting`, binds it as `LEAD_STORE`, and configures a private Telegram webhook. It uses the existing deployment secrets. The Cloudflare token must have Workers KV Storage edit permission in addition to its existing Worker deployment permissions. Setup stops before deployment if the bot already has a different webhook, preserving that integration.
 
