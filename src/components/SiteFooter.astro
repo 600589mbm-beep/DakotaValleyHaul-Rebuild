@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { cities } from '../data/cities.js';
-import { services } from '../data/services.js';
+import { services, cityServicePath } from '../data/services.js';
 import { counties } from '../data/counties.js';
 import { guides } from '../data/allGuides.js';
 import { getPriorityLocalContent } from '../data/priorityLocalContent.js';
@@ -29,6 +29,7 @@ const popularServices = (localContent?.popularServices || [])
     return slug && services[slug] ? { slug, service: services[slug] } : null;
   })
   .filter(Boolean)
+  .filter((item) => cityServicePath(citySlug, item.slug) !== Astro.url.pathname)
   .filter((item, index, list) => list.findIndex((candidate) => candidate.slug === item.slug) === index);
 
 const socialLinks = [
@@ -80,7 +81,7 @@ const year = new Date().getFullYear();
         <h3 class="city-list-title">Priority services for {localCity.name}</h3>
         <div class="city-grid">
           {popularServices.map(({ slug, service }) => (
-            <a href={`/cities/${citySlug}/${slug}/`} class="city-link">{service.name}</a>
+            <a href={cityServicePath(citySlug, slug)} class="city-link">{service.name}</a>
           ))}
         </div>
       </div>

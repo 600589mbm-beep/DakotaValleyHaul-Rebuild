@@ -105,8 +105,8 @@ export const seoGuides = {
       { label: 'Dakota Area Transfer in Rosemount: mattress and box spring rates', url: 'https://dakotaareatransfer.com/pricing/' },
     ],
     cityLink: { label: 'See our Eagan staged pickup service area', url: '/cities/eagan/', quoteUrl: '/quote/?city=Eagan#quote' },
-    serviceLink: '/services/mattress-removal/',
-    serviceLabel: 'View mattress pickup service',
+    serviceLink: '/cities/eagan/mattress-removal/',
+    serviceLabel: 'Get mattress pickup in Eagan',
   },
 
   'recycling-center-near-eagan': {

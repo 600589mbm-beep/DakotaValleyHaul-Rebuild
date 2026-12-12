@@ -28,6 +28,8 @@ function checkIllustrations(html, route) {
 const decode = (text) => text.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attribute = (tag, name) => decode(tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] || '');
 const photoRegistry = new Map(photos.map((photo) => [photo.src, photo]));
+const pageSitemap = await readFile('dist/sitemap-0.xml', 'utf8');
+const sitemapPages = new Set([...pageSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
 const imageSitemap = await readFile('dist/image-sitemap.xml', 'utf8');
 const sitemapImages = new Map([...imageSitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => [
   decode(entry.match(/<loc>([\s\S]*?)<\/loc>/)?.[1] || ''),
@@ -99,6 +101,8 @@ for (const [citySlug, city] of Object.entries(cities)) {
   const route = `/cities/${citySlug}/`;
   const html = await page(route);
   const nodes = checkBusiness(html, route);
+  assert.ok(sitemapPages.has(SITE + route), `${route}: missing city page in sitemap`);
+  assert.ok(html.includes(`rel="canonical" href="${SITE}${route}"`), `${route}: city must be canonical`);
   assert.equal(nodes.find((node) => node['@type'] === 'Service').areaServed.name, city.name, `${route}: city is the service area`);
   assert.equal(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement[1].item, `${SITE}/service-areas/`);
   assert.match(html, new RegExp(`href="/quote/${citySlug}/"`), `${route}: crawlable city quote preparation link`);
@@ -122,6 +126,13 @@ for (const [citySlug, city] of Object.entries(cities)) {
     const comboRoute = `/cities/${citySlug}/${serviceSlug}/`;
     const comboHtml = await page(comboRoute);
     const comboNodes = checkBusiness(comboHtml, comboRoute);
+    const alias = serviceSlug === 'junk-pickup';
+    const destination = SITE + (alias ? route : comboRoute);
+    assert.equal(sitemapPages.has(SITE + comboRoute), !alias, `${comboRoute}: sitemap must contain only preferred paths`);
+    assert.ok(comboHtml.includes(`rel="canonical" href="${destination}"`), `${comboRoute}: wrong canonical`);
+    assert.equal(comboHtml.includes('http-equiv="refresh"'), alias, `${comboRoute}: unexpected redirect behavior`);
+    assert.equal(comboHtml.includes('id="dv-tracking-config"'), !alias, `${comboRoute}: track real pages exactly once`);
+    if (alias) assert.ok(comboHtml.includes(`content="0;url=${destination}"`), `${comboRoute}: forward directly to city`);
     checkPhotos(comboHtml, comboRoute, pickPhotos(serviceSlug, 1));
     checkIllustrations(comboHtml, comboRoute);
     if (isSpecialtyService(serviceSlug)) { checkSpecialty(comboHtml, comboNodes, comboRoute); specialtyCount++; }

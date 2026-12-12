@@ -63,7 +63,7 @@ export const seoGuidesCompletion = {
       { label: 'Dakota County Recycling Zone', url: recyclingZoneUrl },
       { label: 'Dakota County Recycling Guide', url: recyclingGuideUrl },
     ],
-    serviceLink: '/cities/apple-valley/junk-pickup/',
+    serviceLink: '/cities/apple-valley/',
     serviceLabel: 'View Apple Valley junk removal',
   },
 
@@ -111,7 +111,7 @@ export const seoGuidesCompletion = {
       { label: 'Dakota County Recycling Zone Locations', url: recyclingLocationsUrl },
       { label: 'Dakota County Recycling Guide', url: recyclingGuideUrl },
     ],
-    serviceLink: '/cities/lakeville/junk-pickup/',
+    serviceLink: '/cities/lakeville/',
     serviceLabel: 'View Lakeville junk removal',
   },
 
@@ -207,7 +207,7 @@ export const seoGuidesCompletion = {
       { label: 'Dakota County Recycling Guide', url: recyclingGuideUrl },
       { label: 'Dakota County Recycling Zone', url: recyclingZoneUrl },
     ],
-    serviceLink: '/cities/inver-grove-heights/junk-pickup/',
+    serviceLink: '/cities/inver-grove-heights/',
     serviceLabel: 'View Inver Grove Heights junk removal',
   },
 

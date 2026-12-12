@@ -6,8 +6,8 @@ import { PRICE_FLOOR, CITY_TESTIMONIALS_ENABLED } from '../../../data/booking.js
 import Layout from '../../../layouts/Layout.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { cities, getCitySlugs } from '../../../data/cities.js';
-import { services, getServiceSlugs, isSpecialtyService } from '../../../data/services.js';
-import { businessNode } from '../../../data/schemaBusiness.js';
+import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../../data/services.js';
+import { businessNode, SITE } from '../../../data/schemaBusiness.js';
 import { pickPhotos, buildAlt } from '../../../data/photos.js';
 import {
   comboIntro,
@@ -34,7 +34,7 @@ export function getStaticPaths() {
 const { city, service, citySlug, serviceSlug } = Astro.props;
 const phoneDisplay = '(952) 232-5107';
 const smsLink = 'sms:+19522325107';
-const canonical = `https://dakotavalleyjunkremovalservice.com/cities/${citySlug}/${serviceSlug}/`;
+const canonical = SITE + cityServicePath(citySlug, serviceSlug);
 const isJunkRemoval = serviceSlug === 'junk-pickup';
 const isSpecialty = isSpecialtyService(serviceSlug);
 const displayServiceName = isJunkRemoval ? 'Junk removal' : service.name;
@@ -48,7 +48,7 @@ const faqs = comboFaqs(city, service, citySlug, serviceSlug);
 const ctaSms = `${smsLink}?&body=${encodeURIComponent(`${displayServiceName} request for ${city.name}, MN.\nPlease send photos and item details.`)}`;
 const quoteForm = `/quote/?city=${encodeURIComponent(city.name)}`;
 
-const otherServices = Object.entries(services).filter(([slug]) => slug !== serviceSlug);
+const otherServices = Object.entries(services).filter(([slug]) => slug !== serviceSlug && slug !== 'junk-pickup');
 const otherCities = nearestCities(citySlug, 12).map((slug) => [slug, cities[slug]]);
 const heroPhoto = pickPhotos(serviceSlug, 1)[0];
 const serviceLabel = (slug, item) => slug === 'junk-pickup' ? 'Junk removal' : item.name;
@@ -89,7 +89,7 @@ const schema = {
   ],
 };
 ---
-<Layout title={title} description={description} canonical={canonical} schema={schema}>
+<Layout title={title} description={description} canonical={canonical} schema={schema} redirectToCanonical={isJunkRemoval}>
   <main>
     <section class="city-hero">
       <SiteNav />
@@ -115,7 +115,7 @@ const schema = {
           <a class="button secondary" href={quoteForm}><Icon name="lucide:camera" size={18} /> Get a Quote</a>
         </div>
         <p class="hero-meta">
-          <Icon name="lucide:map-pin" size={15} /> {city.county} &middot; {isSpecialty ? 'Subject to project approval' : 'Paid staged pickup'} &middot; Written photo quote
+          <Icon name="lucide:map-pin" size={15} /> {city.county} &middot; {isSpecialty ? 'Subject to project approval' : 'Paid staged pickup'} &middot; <a href="tel:+19522325107" data-track="phone_click" style="color:inherit">Call {phoneDisplay}</a>
         </p>
       </div>
     </section>
@@ -172,7 +172,7 @@ const schema = {
       <div class="section-head">
         <div>
           <p class="section-kicker">{city.name} coverage</p>
-          <h2>Confirm pickup availability at your address.</h2>
+          <h2>What to include in your {city.name} request</h2>
         </div>
       </div>
       <p class="section-copy" style="margin-bottom: 24px">{localNotes}</p>
@@ -230,7 +230,7 @@ const schema = {
       </div>
       <div class="city-grid">
         {otherServices.map(([slug, otherService]) => (
-          <a href={`/cities/${citySlug}/${slug}/`} class="city-link">{serviceLabel(slug, otherService)}</a>
+          <a href={cityServicePath(citySlug, slug)} class="city-link">{serviceLabel(slug, otherService)}</a>
         ))}
         <a href={`/cities/${citySlug}/`} class="city-link">All services in {city.name}</a>
       </div>
@@ -245,7 +245,7 @@ const schema = {
       </div>
       <div class="city-grid">
         {otherCities.map(([slug, otherCity]) => (
-          <a href={`/cities/${slug}/${serviceSlug}/`} class="city-link">{otherCity.name}</a>
+          <a href={cityServicePath(slug, serviceSlug)} class="city-link">{otherCity.name}</a>
         ))}
         <a href={`/services/${serviceSlug}/`} class="city-link">See all cities</a>
       </div>

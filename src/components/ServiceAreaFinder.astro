@@ -16,7 +16,7 @@ const {
   showHeading = true,
   expanded = false,
 } = Astro.props;
-const featuredCitySlugs = ['minneapolis', 'st-paul', 'eagan', 'bloomington', 'edina', 'maple-grove', 'woodbury'];
+const featuredCitySlugs = ['eagan', 'apple-valley', 'burnsville', 'minneapolis', 'st-paul', 'bloomington', 'edina', 'maple-grove', 'woodbury'];
 const cityEntries = Object.entries(cities).sort(([, a], [, b]) => a.name.localeCompare(b.name));
 const inputId = `${id}-search-input`;
 const listId = `${id}-cities-list`;
@@ -44,7 +44,7 @@ const statusId = `${id}-filter-announce`;
 
   <div class="areas-featured" role="group" aria-label="Featured Minnesota cities">
     {featuredCitySlugs.map((slug) => cities[slug] && (
-      <a href={`/quote/${slug}/`} class="areas-pill" data-track="city_click" data-astro-prefetch>{cities[slug].name}</a>
+      <a href={`/cities/${slug}/`} class="areas-pill" data-track="city_click" data-astro-prefetch>{cities[slug].name}</a>
     ))}
     <button type="button" class="areas-pill areas-pill-allmn" id={`${id}-allmn-button`} aria-controls={listId} data-area-reset>All Minnesota</button>
   </div>

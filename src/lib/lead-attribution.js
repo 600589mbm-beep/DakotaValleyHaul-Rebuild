@@ -13,7 +13,7 @@ export function safeSitePath(value) {
 
 export function cleanAttribution(value = {}) {
   const source = ['google', 'bing', 'facebook', 'direct', 'other'].includes(value.source) ? value.source : 'direct';
-  const medium = ['organic', 'referral', 'none'].includes(value.medium) ? value.medium : 'none';
+  const medium = ['organic', 'referral', 'paid', 'none'].includes(value.medium) ? value.medium : 'none';
   return {
     source,
     medium,
@@ -39,33 +39,65 @@ function writeStorage(view, key, value) {
   try { view.sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* private browsing must not block a quote */ }
 }
 
+export function canonicalPath(view) {
+  try {
+    const url = new view.URL(view.document.querySelector('link[rel="canonical"]')?.href);
+    return safeSitePath(url.pathname);
+  } catch { return '/'; }
+}
+
+// Only read recognized campaign markers. Never retain click IDs, search terms or raw UTMs.
+function entryChannel(view) {
+  // A static city redirect changes document.referrer to our own domain.
+  // Carry one recognized search engine through that one hop, never a raw URL.
+  const handoff = readStorage(view, 'dv_city_entry');
+  if (handoff) {
+    try { view.sessionStorage.removeItem('dv_city_entry'); } catch { /* optional */ }
+  }
+  const query = new view.URLSearchParams(view.location.search);
+  const source = (query.get('utm_source') || '').toLowerCase();
+  const medium = (query.get('utm_medium') || '').toLowerCase();
+  const googleAd = ['gclid', 'dclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid'].some(key => query.has(key));
+  const bingAd = query.has('msclkid');
+  const paid = /^(?:cpc|ppc|cpm|cpa|cpv|display|retargeting|paid.*|.*[_ -]paid)$/.test(medium);
+  if (googleAd || bingAd || paid) {
+    return { source: googleAd ? 'google' : bingAd ? 'bing' : ['google', 'bing', 'facebook'].includes(source) ? source : 'other', medium: 'paid' };
+  }
+  if (medium === 'organic' && ['google', 'bing'].includes(source)) {
+    const campaign = source === 'google' && query.get('utm_campaign') === 'google_business_profile' ? 'google_business_profile' : '';
+    return { source, medium, campaign };
+  }
+  if (medium && medium !== 'organic') return { source: 'other', medium: 'referral' };
+  if (handoff && handoff.path === canonicalPath(view) &&
+      ['google', 'bing'].includes(handoff.engine) &&
+      handoff.at <= Date.now() && Date.now() - handoff.at < 60000) {
+    return { source: handoff.engine, medium: 'organic' };
+  }
+  try {
+    const ref = new view.URL(view.document.referrer);
+    if (ref.origin !== view.location.origin) {
+      // Keep mail, docs, maps and Google-like hostnames out of search.
+      if (/^(?:www\.|m\.)?google\.(?:com|ca|co\.uk|com\.mx|com\.au|de|fr|co\.in|co\.jp)$/.test(ref.hostname)) return { source: 'google', medium: 'organic' };
+      if (/^(?:www\.|m\.)?bing\.com$/.test(ref.hostname)) return { source: 'bing', medium: 'organic' };
+      if (/(^|\.)facebook\.com$/.test(ref.hostname)) return { source: 'facebook', medium: 'referral' };
+      return { source: 'other', medium: 'referral' };
+    }
+  } catch { /* empty referrer */ }
+  return { source: 'direct', medium: 'none' };
+}
+
 export function captureAttribution(view, now = Date.now()) {
+  const channel = entryChannel(view);
   const cached = view.__dvAttribution || readStorage(view, ATTRIBUTION_KEY);
-  if (cached && ID_PATTERN.test(cached.session_id || '') && now - cached.last_seen < SESSION_MS) {
+  const newCampaign = (channel.medium === 'paid' && cached?.medium !== 'paid') ||
+    (channel.campaign && cached?.campaign !== channel.campaign);
+  if (!newCampaign && cached && ID_PATTERN.test(cached.session_id || '') && now - cached.last_seen < SESSION_MS) {
     const record = { ...cleanAttribution(cached), last_seen: now, reported: Boolean(cached.reported) };
     view.__dvAttribution = record;
     writeStorage(view, ATTRIBUTION_KEY, record);
     return record;
   }
-  const query = new view.URLSearchParams(view.location.search);
-  const fromProfile = query.get('utm_source') === 'google' && query.get('utm_medium') === 'organic' && query.get('utm_campaign') === 'google_business_profile';
-  let source = fromProfile ? 'google' : 'direct';
-  let medium = fromProfile ? 'organic' : 'none';
-  try {
-    const referrer = new view.URL(view.document.referrer);
-    if (referrer.origin !== view.location.origin && !fromProfile) {
-      if (/(^|\.)google\.[a-z.]+$/.test(referrer.hostname)) { source = 'google'; medium = 'organic'; }
-      else if (/(^|\.)bing\.com$/.test(referrer.hostname)) { source = 'bing'; medium = 'organic'; }
-      else if (/(^|\.)facebook\.com$/.test(referrer.hostname)) { source = 'facebook'; medium = 'referral'; }
-      else { source = 'other'; medium = 'referral'; }
-    }
-  } catch { /* no external referrer */ }
-  let landingPath = '/';
-  try {
-    const canonical = view.document.querySelector('link[rel="canonical"]')?.href;
-    if (canonical) landingPath = new view.URL(canonical).pathname;
-  } catch { /* default to homepage; never fall back to arbitrary user URLs */ }
-  const record = { ...cleanAttribution({ source, medium, campaign: fromProfile ? 'google_business_profile' : '', landing_path: landingPath, session_id: randomId(view) }), last_seen: now, reported: false };
+  const record = { ...cleanAttribution({ ...channel, landing_path: canonicalPath(view), session_id: randomId(view) }), last_seen: now, reported: false };
   view.__dvAttribution = record;
   writeStorage(view, ATTRIBUTION_KEY, record);
   return record;

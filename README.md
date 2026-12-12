@@ -14,6 +14,16 @@ The original full-stack source remains in `600589mbm-beep/DakotaValleyHaul`. Thi
 - Photo quote form with field validation, removable previews, upload limits, and recovery guidance
 - SEO basics: sitemap, robots.txt, metadata, and structured data
 
+## Organic traffic and city pages
+
+Use `/leadreport YYYY-MM` in the existing private operations chat. Months use UTC. The first page counts as both one session and one view. Later page loads and restored pages add views. The browser keeps the channel in the current tab for 30 minutes of inactivity. Filters separate recognized Google and Bing search, tagged Business Profile visits, paid clicks and other sources. Organic landing totals group all views by the page where each session began. Older visits cannot supply pageview counts retroactively. Treat the rollout month as partial.
+
+Use `/?dv_internal=1` in a testing tab to exclude its first-party views. Use `/?dv_internal=0` to resume. This does not disable quote delivery or third-party tools. A busy minute is flagged for review and remains in the totals. A source label alone cannot identify bots. Missing referrers and blocked scripts affect coverage.
+
+For a monthly growth target of 1,500 additional organic views, compare the organic pageviews row across complete, comparable reporting periods. Check quote requests and confirmed pickups as well. Set the Business Profile website link to the tagged URL in the tracking setup below so those visits stay separate from ordinary Google search.
+
+Use `cityServicePath` for new service links. General pickup belongs on the city page. The older junk-pickup paths remain live with an immediate static redirect to the city page, a matching canonical URL and no duplicate tracking. Keep them out of sitemaps. Test all routes with `npm run build && npm test`.
+
 ## Run locally
 
 ```bash
