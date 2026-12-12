@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { cities } from '../src/data/cities.js';
 import { services, SPECIALTY_SERVICE_SLUGS } from '../src/data/services.js';
-import { comboMeta, comboIntro, comboFaqs, quoteContent, serviceAngles } from '../src/data/comboContent.js';
+import { comboMeta, comboLocalNotes, comboIntro, comboFaqs, quoteContent, serviceAngles } from '../src/data/comboContent.js';
 
 const cityEntries = Object.entries(cities);
 const serviceEntries = Object.entries(services);
@@ -76,4 +76,18 @@ test('rental loading and route availability avoid unsupported promises', () => {
   }
   assert.ok(!cities.eagan.neighborhoods.includes('Denmark Township'));
   assert.match(cities.faribault.intro, /Shattuck-St\. Mary's School/);
+});
+
+test('city guidance stays specific to the service and city beyond the city name', () => {
+  const notes = new Set();
+  for (const [citySlug, city] of cityEntries) {
+    for (const [serviceSlug, service] of serviceEntries) {
+      const copy = comboLocalNotes(city, service, citySlug, serviceSlug);
+      assert.doesNotMatch(copy, /undefined|null|Pickup is by appointment after you approve/i);
+      const key = copy.replaceAll(city.name, '').replaceAll(city.county, '').trim();
+      assert.ok(!notes.has(key), `Repeated guidance for ${citySlug}/${serviceSlug}`);
+      notes.add(key);
+    }
+  }
+  assert.equal(notes.size, cityEntries.length * serviceEntries.length);
 });

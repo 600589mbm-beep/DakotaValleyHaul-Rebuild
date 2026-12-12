@@ -359,17 +359,153 @@ export function comboIntro(city, service, citySlug, serviceSlug) {
 
 // --- local notes paragraph ----------------------------------------------
 
+// A service question changes what the customer needs to show in a quote.
+// These notes supplement the pickup scope already shown in the page header.
+// No random wording, inferred service radius or claims of completed work.
+const quoteDetailsByService = {
+  'junk-pickup': 'For a mixed load, take one wide photo and count anything hidden behind the first row. List appliances and electronics separately so the crew can review each item.',
+  'furniture-removal': 'For a sectional, count the pieces and measure the longest one. Flag sleeper mechanisms and recliners. Show every piece together so the crew can judge the full load.',
+  'appliance-recycling': 'List each appliance and say whether a qualified person has already disconnected it. A compact freezer and a full-size refrigerator can look similar in a tight photo, so include the approximate height.',
+  'garage-cleanout': 'On a copy of your garage photo, circle the items that should go. Identify any shelving that stays and show the open path from the approved pile to the driveway.',
+  'yard-debris': 'Estimate the length, width and height of the brush pile. Show any soil, sod, fencing or lumber separately so the crew can tell what is mixed in with the branches.',
+  'dumpster-rental': 'Photograph the proposed container spot and the approach from the street. List heavy materials separately and check the written rental terms for placement, load limits and collection dates before agreeing to a delivery.',
+  'mattress-removal': 'Count mattresses, box springs and frames separately. For a split foundation, mention both halves. Include the bed size and condition so the written quote covers all the pieces you want picked up.',
+  'hot-tub-removal': 'Show the outdoor spa from a distance so the crew can see how it sits against a deck or fence. Identify any surround you want to keep and confirm any dismantling in the written project quote.',
+  'scrap-metal-removal': 'Distinguish loose metal from assembled equipment. For a treadmill or weight set, include the model or approximate weight if known and show any separate plates. Ask which pieces the paid pickup quote covers.',
+  'electronics-removal': 'List screens by size and type, including any deep, heavy tube TVs. Count printers, computer towers and accessories separately so the crew can confirm which devices the quote covers.',
+  'hoarder-cleanout': 'For a large cleanout, choose one manageable group of sorted, nonhazardous items for the first quote. Show only the staged load and the access path. Keep personal documents out of the photos.',
+  'estate-cleanout': 'Have one person confirm the final list with the family. Send numbered photos of the staged pieces and identify anything reserved for relatives before you approve the quote.',
+  'attic-cleanout': 'Count the boxes and show any trunks or long items separately. Arrange help to bring everything down and stage it safely before pickup. The crew does not enter the attic.',
+  'basement-cleanout': 'Describe any water damage or contamination before arranging pickup. The crew reviews only nonhazardous items already staged at the curb, in the driveway or in an accessible garage. Arrange separate help for the stairs.',
+  'fence-removal': 'Show the full fence line and mark the sections that stay. Note whether the panels are already down. Ask which posts, footings and gates the written project quote includes.',
+  'shed-removal': 'Include the approximate shed dimensions, a view of the base and a separate list of any contents. Check the written project quote for exactly what will happen to the floor, slab and stored items.',
+  'single-item-pickup': 'Photograph the whole item and include its widest measurement. If a matching piece or accessory should also go, identify it before approving the price so the written quote covers the complete set.',
+  demolition: 'For an outdoor project, mark the boundary between what stays and what goes on a wide photo. Ask for dismantling, hauling and cleanup to be listed separately in the written scope.',
+};
+
+// Conditional access examples use places already in cities.js and postal
+// hints in serviceAreaZips.js. They describe what to check with the property,
+// not permanent routes, parking rules or guarantees of service.
+const accessByCity = {
+  'apple-valley': 'For a townhouse near Cobblestone Lake in Apple Valley, include the garage number and the street that reaches it if the front door faces a different street.',
+  'albert-lea': 'At an Albert Lea property near Fountain Lake, show which side of the lot a truck can reach from the road, especially if the main entrance faces the water.',
+  'alexandria-mn': 'For a seasonal property near Alexandria, include the street address and a date when someone can provide access. A lake name alone is too broad to check the route.',
+  'austin-mn': 'If a downtown Austin property has a rear loading area, send the cross street for that entrance and any hours set by the building.',
+  bemidji: 'For a move near Bemidji State University, check when the property manager allows loading and share the key return deadline before choosing a window.',
+  bloomington: 'If your Bloomington address uses 55435, include the municipality and street number. That ZIP also appears in Edina, and the crew checks the actual address.',
+  brainerd: 'For an address near the boundary between Brainerd and Baxter, give the municipality on the property address and the nearest cross street so the crew can check the right location.',
+  burnsville: 'For a Burnsville address near Crystal Lake, include the street and ZIP. The lake name also comes up in Lakeville, so it cannot establish the pickup location on its own.',
+  duluth: 'On a sloped East Hillside driveway in Duluth, show whether there is level parking nearby and how far it is from the work area.',
+  eagan: 'If your Eagan property has more than one entrance off the Cliff Road corridor, name the entrance for trucks and show where it leads on the property.',
+  'eden-prairie': 'For a property near Eden Prairie Center, specify the loading entrance and any check-in instructions. A storefront address may lead to customer parking.',
+  edina: 'For an Edina building near Southdale Center, check whether the property manager requires a loading reservation. Share any available times before you arrange one.',
+  faribault: 'If the garage at a downtown Faribault address opens onto a separate lane, share the lane entrance and a photo showing the turn into the property.',
+  farmington: 'If two homes near North Creek in Farmington share a driveway, identify the correct side and show where the truck can stop without blocking the other home.',
+  'fergus-falls': 'At a Fergus Falls property near Lake Alice, show the route from the street to the driveway and mention any separate entrance for vehicles.',
+  hastings: 'If a downtown Hastings business shares a rear entrance with other tenants, give the business name and the hours when that entrance is available.',
+  hopkins: 'For a Hopkins storefront on Mainstreet, check which entrance the building uses for deliveries and whether the same area can be used for loading.',
+  'hutchinson-mn': 'For a Hutchinson property with a detached garage near the Crow River, show the distance between the garage and the nearest permitted truck parking.',
+  'inver-grove-heights': 'For a site near Pine Bend in Inver Grove Heights, include any vehicle check-in hours and share the entrance used for deliveries.',
+  lakeville: 'If the vehicle entrance at a Lakeville property near Orchard Lake is on a different road from the mailing address, include both roads in your message.',
+  mankato: 'For a rental near Minnesota State University in Mankato, include the building number and the time your lease access ends. Confirm the window before handing over keys.',
+  'maple-grove': 'If a building in Maple Grove’s Arbor Lakes area has numbered loading bays, ask which one is available and share the approach from the street.',
+  maplewood: 'For Maplewood addresses with a St. Paul postal name, include the actual city and ZIP. A nearby cross street can help distinguish similar addresses.',
+  'marshall-mn': 'For a move near Southwest Minnesota State University in Marshall, identify the building and the vehicle entrance the property allows you to use.',
+  minneapolis: 'For a Minneapolis property with alley access, say whether the crew should approach from the street or the alley and flag any narrow turns or parking limits.',
+  minnetonka: 'Around Lake Minnetonka, several cities share postal information. Include the municipality, street number and road name so the crew can check the precise address.',
+  moorhead: 'For a Moorhead rental near Concordia College, check whether the driveway is shared and include a contact who can identify the correct unit on the day.',
+  'new-ulm-mn': 'If access near Hermann Heights in New Ulm involves a steep or narrow approach, include a street-level view and note whether the truck has room to turn.',
+  northfield: 'For a Northfield move near Carleton or St. Olaf, give the building address and the last time you can use the loading area. The campus name alone may point to a different entrance.',
+  owatonna: 'At a downtown Owatonna address, mention any delivery vehicles that use the same loading space and when the space is normally clear.',
+  plymouth: 'For a Plymouth address near Medicine Lake, identify any private lane or gate between the public road and the driveway and include an access contact.',
+  'red-wing': 'For a property in Red Wing’s Pottery District, send the name or number on the vehicle entrance if the front of the building uses another address.',
+  richfield: 'If a Richfield property on 66th Street has driveway access from a side street, include that street and a photo of the entrance in your request.',
+  rochester: 'For a Rochester building near the Mayo Clinic campus, identify the property by its street address and check whether the building limits access to particular hours.',
+  rosemount: 'At a Rosemount property with ongoing construction, show which driveway is clear of equipment and share any dates when contractors will need that space.',
+  roseville: 'For a building near Rosedale Center in Roseville, identify the entrance approved for truck access and include any delivery times that would conflict with the work.',
+  shoreview: 'If a Shoreview address near Turtle Lake has a long or curved drive, include a view of the narrowest section and the available turning space.',
+  'st-cloud': 'For a rental near St. Cloud State University, check when the building allows vehicle access and who can meet the crew if you have already moved.',
+  'st-louis-park': 'If a St. Louis Park building near the West End has a covered entrance, send any posted height limit and a photo of the outdoor approach.',
+  'st-paul': 'At a St. Paul property with a garage behind the house, provide the cross street for the alley entrance and identify the garage by number or door color.',
+  'white-bear-lake': 'For a White Bear Lake address near the shoreline, show where the truck can stop on the road side of the property and mention any shared access.',
+  willmar: 'If your Willmar address has several outbuildings, send a wide photo of the approach and identify which building the crew needs to reach.',
+  winona: 'For a Winona State University area move, send the street address, building entrance and check-out deadline. A requested time still needs confirmation.',
+  woodbury: 'If your Woodbury association manages the driveway or parking area, ask about truck access and share any booking or time restrictions before confirming a window.',
+  'brooklyn-park': 'For a Brooklyn Park property near Edinburgh, include any unit or garage number and tell the crew whether the driveway is shared with a neighboring unit.',
+  blaine: 'For a Blaine address using 55014, give the municipality and street number too. The same ZIP can also point to Lino Lakes.',
+  'coon-rapids': 'If a Riverdale property in Coon Rapids has more than one parking lot, name the street that leads to the correct one and show the truck entrance.',
+  shakopee: 'For a Southbridge property in Shakopee with a shared court, show whether the truck can turn around and where other residents need to pass.',
+  'cottage-grove': 'If the approach to an Old Cottage Grove address crosses a long driveway, include the approximate distance from the street and a view of the driveway surface.',
+  andover: 'For an Andover property with a separate garage or shop, show the driveway fork and mark the direction the truck would need to take.',
+  savage: 'For a Savage townhouse, check any association limits on vehicle access or parking and identify the driveway assigned to your unit.',
+  'prior-lake': 'At a Prior Lake property, show the road side of the site and any change in elevation between the work area and truck parking. A lakeside photo alone can hide that distance.',
+  chaska: 'For a property in the Jonathan area of Chaska, identify the vehicle entrance if the front walkway and the garage approach are on opposite sides.',
+  oakdale: 'If an Oakdale property has a shared parking court, give the unit number and identify the space the property manager has approved for truck access.',
+  chanhassen: 'At a Chanhassen property near Lake Susan, identify any gates or low clearances along the driveway and show where the truck could turn.',
+  'elk-river': 'For an Elk River address near Lake Orono, include the street name and the driveway entrance if a navigation app tends to point to the water side of the property.',
+  champlin: 'For a Champlin building near Mississippi Crossings, share any instructions for using the service entrance and the hours when that area is available.',
+  'lino-lakes': 'For Lino Lakes addresses in 55014, include the city and a nearby cross street. The ZIP alone can also lead to Blaine.',
+  'forest-lake': 'For a Forest Lake property on a shared lake road, specify which driveway serves the address and whether other vehicles need the same access.',
+  stillwater: 'For a downtown Stillwater site with access at two elevations, photograph the approach from the street where a truck can actually stop.',
+  anoka: 'For a downtown Anoka address, identify any rear loading entrance by its cross street and share the times when the property can make that area available.',
+};
+
+// Compare a specific local option only where the site's sourced disposal
+// guides cover it. See cityDisposal.js, priorityLocalContent.js and the
+// local guides in seoGuides*.js. Programs and fees must be checked directly.
+// https://dakotacountymn.gov/residents/recycling-waste/recycling-zone-locations/recycling-zone
+// https://applevalleymn.gov/806/Fall-Clean-up-Day
+// https://www.edinamn.gov/222/Recycling
+// https://certifiedrecycling.org/pricing/
+// https://dakotaareatransfer.com/pricing/
+function localAlternative(citySlug, serviceSlug) {
+  const bulky = ['single-item-pickup', 'furniture-removal', 'mattress-removal'].includes(serviceSlug);
+  if (citySlug === 'apple-valley' && (bulky || serviceSlug === 'appliance-recycling')) {
+    return 'If you can transport the item yourself, check the next Apple Valley Fall Clean-up Day for eligible items, fees and proof of residency. For a pickup quote, use the address where the item will be staged.';
+  }
+  if (citySlug === 'eagan' && serviceSlug === 'mattress-removal') {
+    return 'The Recycling Zone in Eagan excludes mattresses and box springs. If you can haul them yourself, check current per-piece rates and acceptance with Certified Recycling in Burnsville or Dakota Area Transfer in Rosemount.';
+  }
+  if (citySlug === 'eagan' && serviceSlug === 'appliance-recycling') {
+    return 'Before driving to the Recycling Zone in Eagan, check the exact appliance on its accepted list. The facility lists microwaves, water heaters and dehumidifiers among the items it excludes.';
+  }
+  if (citySlug === 'eagan' && serviceSlug === 'electronics-removal') {
+    return 'If you can transport the equipment, compare the Recycling Zone in Eagan with pickup. Check whether it takes each device and what it charges for screens before loading your vehicle.';
+  }
+  if (citySlug === 'edina' && serviceSlug === 'electronics-removal') {
+    return 'For a household drop-off near Edina, check the South Hennepin Recycling and Problem Waste Drop-Off Center in Bloomington. Confirm residency requirements and current fees for each TV or monitor before the trip.';
+  }
+  if (citySlug === 'minneapolis' && bulky) {
+    return 'If your building has Minneapolis city collection, check whether your item qualifies for the large item program and when it could be collected. For a private quote, tell us which pieces still need pickup.';
+  }
+  if (citySlug === 'st-paul' && bulky) {
+    return 'Check whether your St. Paul address has any bulky item pickups left through city service. If the building uses a private hauler, ask the property manager about collection options before arranging a separate pickup.';
+  }
+  if (citySlug === 'lakeville' && serviceSlug === 'yard-debris') {
+    return 'For a Lakeville yard cleanup, ask your hauler about seasonal limits for brush and branches. The city food scraps drop-off is a separate program. Tell us what will be left after any scheduled collection.';
+  }
+  if (citySlug === 'rosemount' && serviceSlug === 'appliance-recycling') {
+    return 'If you can wait for a Rosemount cleanup event, check the next date, appliance list and fees. For a replacement delivery, ask the retailer which old units it can take before requesting another pickup.';
+  }
+  if (citySlug === 'burnsville' && serviceSlug === 'mattress-removal') {
+    return 'For self-hauling in Burnsville, ask Certified Recycling about fees for your mattress size and each foundation. Compare the total for all the pieces with the written pickup price.';
+  }
+  if (citySlug === 'rosemount' && serviceSlug === 'mattress-removal') {
+    return 'For a drop-off in Rosemount, check current hours, condition requirements and per-piece fees with Dakota Area Transfer before you load a mattress and its foundation.';
+  }
+  if (citySlug === 'inver-grove-heights' && serviceSlug === 'junk-pickup') {
+    return 'For a few bulky pieces in Inver Grove Heights, ask your regular trash hauler what it can take by appointment. Show us the remaining load if you want to compare a one-time pickup.';
+  }
+  return null;
+}
+
 export function comboLocalNotes(city, service, citySlug, serviceSlug) {
-  const seed = hashSeed(`notes:${citySlug}/${serviceSlug}`);
-  const svc = service.name.toLowerCase();
-  const landmark = at(seed, 1, city.landmarks);
-  const [na, nb] = sample(seed, city.neighborhoods, 2, 2);
-  const variants = [
-    SCHEDULING_POLICY,
-    SCHEDULING_POLICY,
-    SCHEDULING_POLICY,
-  ];
-  return at(seed, 3, variants);
+  const access = localAlternative(citySlug, serviceSlug)
+    || accessByCity[citySlug]
+    || `Include the street address in ${city.name} and show where a truck could park so the crew can check access and route availability.`;
+  const details = quoteDetailsByService[serviceSlug]
+    || `For ${service.name.toLowerCase()}, include an overview photo and identify exactly what the written quote should cover.`;
+  return `${details} ${access}`;
 }
 
 // --- per-combo FAQ set (content + FAQPage JSON-LD) -----------------------
@@ -441,7 +577,9 @@ export function faqSchema(faqs) {
 
 export function comboMeta(city, service, citySlug, serviceSlug) {
   const label = SERVICE_SEO_NAMES[serviceSlug] || service.name;
-  const title = `${label} ${city.name}, MN | Dakota Valley`;
+  const title = serviceSlug === 'junk-pickup'
+    ? `Pickup details for ${city.name}, MN | Dakota Valley`
+    : `${label} ${city.name}, MN | Dakota Valley`;
   let description = `Paid ${label.toLowerCase()} in ${city.name}, MN. Curbside or garage staging. Get a written photo quote before confirming pickup.`;
   if (serviceSlug === 'dumpster-rental') {
     description = `Request dumpster rental in ${city.name}, MN for DIY loading. Availability, load limits, dates and price confirmed in writing before rental confirmation.`;

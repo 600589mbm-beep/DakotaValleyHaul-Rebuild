@@ -10,7 +10,10 @@ export default defineConfig({
   integrations: [
     react(),
     // Omit lastmod until it can reflect each page's significant content changes.
-    sitemap(),
+    sitemap({
+      // These old paths immediately forward to the city page on GitHub Pages.
+      filter: (url) => !/^\/cities\/[^/]+\/junk-pickup\/?$/.test(new URL(url).pathname),
+    }),
     icon(),
   ],
   build: {

@@ -314,3 +314,88 @@ test('per-file, aggregate, and count limits fail before Telegram delivery', asyn
   assert.equal((await worker.fetch(wrap(count),f.env)).status,413);
   assert.equal(f.calls.length,0);
 });
+
+test('one first view per visit, additional pageviews and repeat-safe IDs keep channels separate', async t => {
+  const f = fixture(t);
+  const month = new Date().toISOString().slice(0, 7);
+  const send = (body) => worker.fetch(new Request('https://worker.invalid/events', {
+    method: 'POST', headers: { Origin: origin, 'content-type': 'application/json' }, body: JSON.stringify(body),
+  }), f.env);
+  const first = {
+    event: 'visit', source: 'google', medium: 'organic', session_id: SESSION, view_id: ID,
+    landing_path: '/cities/eagan/?email=Private', page_path: '/cities/eagan/#Private', details: 'Private',
+  };
+  for (const invalid of [{ event: 'completed' }, { view_id: 'Private' }, { event: 'pageview', view_id: undefined }]) {
+    assert.equal((await send({ ...first, ...invalid })).status, 400);
+  }
+  for (let i = 0; i < 2; i++) assert.equal((await (await send(first)).json()).recorded, true);
+  assert.equal(f.env.LEAD_STORE.records.size, 1);
+  const second = { ...first, event: 'pageview', page_path: '/quote/?phone=Private', view_id: crypto.randomUUID() };
+  for (let i = 0; i < 2; i++) assert.equal((await (await send(second)).json()).recorded, true);
+  assert.equal(f.env.LEAD_STORE.records.size, 2);
+  // Two document loads can arrive before the first request has been acknowledged.
+  await send({ ...first, view_id: crypto.randomUUID(), page_path: '/unrecognized-private-name/' });
+  for (const tags of [
+    { source: 'bing', landing_path: '/cities/apple-valley/mattress-removal/' },
+    { campaign: 'google_business_profile' },
+    { medium: 'paid', campaign: 'google_business_profile' },
+    { source: 'direct', medium: 'none' },
+  ]) {
+    const result = await send({ ...first, ...tags, session_id: crypto.randomUUID(), view_id: crypto.randomUUID() });
+    assert.equal(result.status, 200);
+  }
+  assert.doesNotMatch(JSON.stringify([...f.env.LEAD_STORE.records]), /private|email|phone|\?|#/i);
+  assert.match(JSON.stringify([...f.env.LEAD_STORE.records]), /"page_path":"\/quote\/"/);
+  assert.equal(f.env.LEAD_STORE.records.size, 7);
+  const report = await leadReport(f.env, month);
+  assert.match(report, /Website sessions recorded: 5/);
+  assert.match(report, /Organic search sessions: 2/);
+  assert.match(report, /Website pageviews recorded: 7/);
+  assert.match(report, /Organic search pageviews: 4 \(Google 3, Bing 1\)/);
+  assert.match(report, /Tagged Google Business Profile pageviews: 1/);
+  assert.match(report, /Paid pageviews: 1/);
+  assert.match(report, /Other or unknown pageviews: 1/);
+  assert.match(report, /3  \/cities\/eagan\//);
+  assert.match(report, /1  \/cities\/apple-valley\/mattress-removal\//);
+  assert.doesNotMatch(report, /Partial coverage|Private/);
+});
+
+test('monthly reports paginate metadata, preserve legacy counts and flag bursts without deleting traffic', async () => {
+  const rows = Array.from({ length: 20 }, () => ({ metadata: {
+    source: 'bing', medium: 'organic', landing_path: '/', page_path: '/', minute: '18T17:03',
+  } }));
+  const env = { LEAD_STORE: {
+    async list({ prefix, cursor }) {
+      if (prefix !== 'visit:2026-11:') return { keys: [], list_complete: true };
+      if (!cursor) return { keys: [{ metadata: { campaign: 'google_business_profile' } }], list_complete: false, cursor: 'more' };
+      assert.equal(cursor, 'more');
+      return { keys: rows, list_complete: true };
+    },
+  } };
+  const report = await leadReport(env, '2026-11');
+  assert.match(report, /Website sessions recorded: 21/);
+  assert.match(report, /Tagged Google Business Profile sessions: 1/);
+  assert.match(report, /Tagged Google Business Profile pageviews: 0/);
+  assert.match(report, /Organic search pageviews: 20/);
+  assert.match(report, /Partial coverage: 1 sessions/);
+  assert.match(report, /Peak 20 at 2026-11-18 17:03 UTC/);
+  assert.match(await leadReport(env, '2026-10'), /Website pageviews recorded: 0/);
+});
+
+test('monthly quote totals distinguish search and profile traffic, including older requests', async () => {
+  const env = { LEAD_STORE: {
+    async list({ prefix }) {
+      const records = prefix.startsWith('lead-month:') ? [
+        { source: 'google', medium: 'organic', campaign: 'google_business_profile' },
+        { source: 'bing', medium: 'organic' }, { source: 'google', medium: 'organic' },
+        { source: 'google', medium: 'paid' }, { status: 'received' },
+      ] : [];
+      return { keys: records.map(metadata => ({ metadata })), list_complete: true };
+    },
+  } };
+  const result = await leadReport(env, '2026-12');
+  assert.match(result, /From organic search: 2 \(Google 1, Bing 1\)/);
+  assert.match(result, /From tagged Business Profile sessions: 1/);
+  assert.match(result, /Older requests without channel data: 1/);
+  assert.doesNotMatch(result, /NaN|Infinity/);
+});

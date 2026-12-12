@@ -6,7 +6,7 @@ import { Icon } from 'astro-icon/components';
 import { PRICE_FLOOR, PRICE_FLOOR_DETAIL } from '../../data/booking.js';
 import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import { services, getServiceSlugs, isSpecialtyService } from '../../data/services.js';
+import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../data/services.js';
 import { businessNode } from '../../data/schemaBusiness.js';
 import { cities } from '../../data/cities.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
@@ -174,7 +174,7 @@ const schema = {
       </div></div>
       <div class="city-grid">
         {popularCities.map(([sl, c]) => (
-          <a href={`/cities/${sl}/${slug}/`} class="city-link">{c.name}</a>
+          <a href={cityServicePath(sl, slug)} class="city-link">{c.name}</a>
         ))}
         <a href="/service-areas/" class="city-link">See all service areas</a>
       </div>

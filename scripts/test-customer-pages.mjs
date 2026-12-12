@@ -91,6 +91,7 @@ const pages = await walk('dist');
 for (const path of pages) {
   const html = await readFile(path, 'utf8');
   assert.ok(!/<a\b[^>]*>\s*(?:Book|Use the booking form|Use the quote helper)\s*<\/a>/i.test(html), `${path}: stale quote CTA`);
+  assert.doesNotMatch(html, /<a\b[^>]*\bhref="(?:https:\/\/dakotavalleyjunkremovalservice\.com)?\/cities\/[^/"]+\/junk-pickup\/?(?:[?#"])/i, `${path}: internal link to an old city alias`);
   assert.ok(html.includes('site-mobile-menu'), `${path}: shared mobile navigation`);
 }
 console.log(`Customer pages passed: ${pages.length} pages, six navigation destinations, SEO metadata/sitemap, ZIP search/reset/empty states, and menu keyboard behavior.`);

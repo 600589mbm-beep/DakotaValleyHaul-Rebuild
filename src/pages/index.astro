@@ -82,6 +82,9 @@ const homepageSchema = {
       ...businessNode,
       parentOrganization: { '@id': `${site}/#organization` },
       areaServed: [
+        ...['Eagan', 'Apple Valley', 'Burnsville'].map((name) => ({
+          '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Minnesota' },
+        })),
         { '@type': 'State', name: 'Minnesota' },
         { '@type': 'AdministrativeArea', name: 'Dakota County' },
         { '@type': 'AdministrativeArea', name: 'Hennepin County' },
@@ -113,8 +116,8 @@ const homepageSchema = {
 };
 ---
 <Layout
-  title="Minnesota Junk Removal & Photo Quotes | Dakota Valley"
-  description="Get a written quote for curbside, driveway or garage junk pickup in Minnesota. Eligible pickups have an $85 minimum. Approve the price before confirming pickup."
+  title="Twin Cities Junk Removal & Photo Quotes | Dakota Valley"
+  description="Junk removal in Eagan, Apple Valley, Burnsville and the Twin Cities. Text photos for a written quote. Eligible curbside or garage pickups have an $85 minimum."
   canonical="https://dakotavalleyjunkremovalservice.com/"
   hasLocalQuoteForm
   schema={homepageSchema}
@@ -125,7 +128,7 @@ const homepageSchema = {
 
       <div class="dv-hero-grid">
         <div class="dv-hero-copy">
-          <span class="dv-eyebrow"><span class="dv-dot"></span> Clear the clutter. Keep your day.</span>
+          <span class="dv-eyebrow"><span class="dv-dot"></span> Eagan · Apple Valley · Burnsville · Twin Cities</span>
           <h1 class="dv-h1">Twin Cities Junk Removal <span class="amber dv-h1-detail">— Text Photos for a Written Price</span></h1>
           <p class="dv-sub"><strong>Text photos and get the total in writing before you book.</strong> Curbside, driveway and accessible-garage pickup only. No inside-home pickup.</p>
 
@@ -227,12 +230,12 @@ const homepageSchema = {
       <div class="booking-grid">
         <div class="booking-intro">
           <p class="section-kicker" id="pricing">Get your quote</p>
-          <h2>Send it once. Know the total before pickup.</h2>
-          <p>{PRICE_FLOOR_DETAIL} Fastest path: <a href={smsLink} data-track="sms_click">text photos to {phoneDisplay}</a>.</p>
+          <h2>Get a written price for your pickup</h2>
+          <p>{PRICE_FLOOR_DETAIL} <a href={smsLink} data-track="sms_click">Text photos</a> or <a href="tel:+19522325107" data-track="phone_click">call {phoneDisplay}</a> with questions.</p>
           <TrustBar aggregate={agg} compact={true} verified={reviewsData.source === 'google'} />
         </div>
         <aside class="quote-card">
-          <p class="quote-step2-banner">Add a few details and photos so we can price the real job.</p>
+          <p class="quote-step2-banner">Have your pickup address and a photo of the full load ready. You can choose a time later.</p>
           <TelegramForm />
         </aside>
       </div>

@@ -461,3 +461,10 @@ export function getService(slug) {
 export function getServiceSlugs() {
   return Object.keys(services);
 }
+
+// The city page is the single destination for general junk removal.
+// Only specific services have a second level under the city.
+export function cityServicePath(citySlug, serviceSlug) {
+  const city = `/cities/${citySlug}/`;
+  return serviceSlug === 'junk-pickup' ? city : `${city}${serviceSlug}/`;
+}

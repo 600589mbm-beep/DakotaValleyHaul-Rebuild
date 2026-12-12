@@ -50,7 +50,7 @@ export const cities = {
     name: 'Albert Lea',
     county: 'Freeborn County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Albert Lea, MN. Whether you are staging a garage cleanout near Fountain Lake or need furniture pickup in Downtown Albert Lea or North Side, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Freeborn County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Albert Lea area.",
+      "Clearing out a garage near Fountain Lake in Albert Lea? Put the patio chairs and other pieces you want hauled in one accessible spot. A wide photo showing the whole group helps us quote the pickup without counting the things you plan to keep.",
     metaTitle: "Junk Removal Albert Lea MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Albert Lea, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -92,7 +92,7 @@ export const cities = {
     name: 'Alexandria',
     county: 'Douglas County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Alexandria, MN. Whether you are staging a garage cleanout near Lake Carlos State Park or need furniture pickup in Downtown Alexandria or South Alexandria, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Douglas County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Alexandria area.",
+      "For a seasonal cleanup around Lake Darling, send the street address and ZIP code with your Alexandria pickup request. A photo looking from the driveway toward the road helps the crew assess truck access before you move bulky outdoor furniture.",
     metaTitle: "Junk Removal Alexandria MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Alexandria, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -134,7 +134,7 @@ export const cities = {
     name: 'Austin',
     county: 'Mower County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Austin, MN. Whether you are staging a garage cleanout near SPAM Museum or need furniture pickup in Downtown Austin or North Side, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Mower County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Austin area.",
+      "Replacing a sofa in Austin? If your downtown building shares a driveway, ask where you can stage it without blocking a neighbor. Send the approved location, the sofa length and a photo of any matching chairs you want included in the quote.",
     metaTitle: "Junk Removal Austin MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Austin, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -176,7 +176,7 @@ export const cities = {
     name: 'Bemidji',
     county: 'Beltrami County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Bemidji, MN. Whether you are staging a garage cleanout near Lake Bemidji or need furniture pickup in Downtown Bemidji or BSU Campus Area, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Beltrami County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Bemidji area.",
+      "Moving out near Bemidji State University? List the mattress, box spring and frame separately so the quote covers every piece. Include your Bemidji address and move-out deadline before arranging help to bring everything to an approved curbside spot.",
     metaTitle: "Junk Removal Bemidji MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Bemidji, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -218,7 +218,7 @@ export const cities = {
     name: 'Bloomington',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Bloomington, MN. Whether you are staging a garage cleanout near Mall of America or need furniture pickup in East Bloomington or West Bloomington, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Bloomington area.",
+      "In East or West Bloomington, an apartment number may get us to the right building but leave the pickup spot unclear. For furniture removal, show the approved curb or driveway in your photos and tell us which entrance the truck should use.",
     metaTitle: "Junk Removal Bloomington MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Bloomington, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -260,7 +260,7 @@ export const cities = {
     name: 'Brainerd',
     county: 'Crow Wing County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Brainerd, MN. Whether you are staging a garage cleanout near Gull Lake or need furniture pickup in Downtown Brainerd or Baxter, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Crow Wing County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Brainerd area.",
+      "If you’re closing up a place near Gull Lake, check the pickup address with us before making a trip to Brainerd. For an unattended driveway pickup, agree with the crew on access and mark the exact outdoor furniture that should go.",
     metaTitle: "Junk Removal Brainerd MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Brainerd, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -302,7 +302,7 @@ export const cities = {
     name: 'Burnsville',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Burnsville, MN. Whether you are staging a garage cleanout near Burnsville Center or need furniture pickup in Downtown Burnsville or Crystal Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Burnsville area.",
+      "Trading in a washer or dryer near Crystal Lake in Burnsville? Tell us which appliances the retailer will take and which are left for pickup. Send photos of the remaining units and arrange for a qualified person to disconnect them before staging.",
     metaTitle: "Junk Removal Burnsville MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Burnsville, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -344,7 +344,7 @@ export const cities = {
     name: 'Duluth',
     county: 'St. Louis County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Duluth, MN. Whether you are staging a garage cleanout near Aerial Lift Bridge or need furniture pickup in Canal Park or Downtown Duluth, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate St. Louis County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Duluth area.",
+      "A sofa at a garage door on East Hillside can still be a long way from truck parking. For a Duluth pickup quote, show the slope, any steps and the full distance to the road so the crew can assess access before you arrange staging.",
     metaTitle: "Junk Removal Duluth MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Duluth, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -431,7 +431,7 @@ export const cities = {
     name: 'Eden Prairie',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Eden Prairie, MN. Whether you are staging a garage cleanout near Eden Prairie Center Mall or need furniture pickup in Eden Prairie Center or Flying Cloud, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Eden Prairie area.",
+      "For a townhouse cleanout near Bryant Lake in Eden Prairie, check how long your association allows items in the driveway. Include that time limit with photos of the sorted furniture and boxes so the crew can check available pickup windows.",
     metaTitle: "Junk Removal Eden Prairie MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Eden Prairie, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -473,7 +473,7 @@ export const cities = {
     name: 'Edina',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Edina, MN. Whether you are staging a garage cleanout near Southdale Center or need furniture pickup in Country Club or Morningside, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Edina area.",
+      "Planning furniture pickup in Morningside or Country Club? For an Edina sectional, include the chaise, ottoman and any separate seats in one photo. Tell us how many pieces will be waiting in the garage so the written quote reflects the whole set.",
     metaTitle: "Junk Removal Edina MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Edina, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -515,7 +515,7 @@ export const cities = {
     name: 'Faribault',
     county: 'Rice County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Faribault, MN. Whether you are staging a garage cleanout near Shattuck-St. Mary's School or need furniture pickup in Downtown Faribault or North Faribault, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Rice County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Faribault area.",
+      "Moving out of a rental near Shattuck-St. Mary's School in Faribault? Check with the owner before leaving a bed frame or dresser at the curb. Send your address, the approved staging spot and a list of pieces that need pickup before you turn in the keys.",
     metaTitle: "Junk Removal Faribault MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Faribault, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -557,7 +557,7 @@ export const cities = {
     name: 'Farmington',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Farmington, MN. Whether you are staging a garage cleanout near Downtown Historic District or need furniture pickup in Downtown Farmington or North Creek, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Farmington area.",
+      "After trimming trees around North Creek in Farmington, photograph the brush pile from the side as well as the front. Include the length of the longest branches and point out any large logs so we can review those separately before quoting yard debris pickup.",
     metaTitle: "Junk Removal Farmington MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Farmington, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -599,7 +599,7 @@ export const cities = {
     name: 'Fergus Falls',
     county: 'Otter Tail County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Fergus Falls, MN. Whether you are staging a garage cleanout near Otter Tail Lake or need furniture pickup in Downtown Fergus Falls or North Fergus Falls, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Otter Tail County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Fergus Falls area.",
+      "For a downsizing project near Lake Alice in Fergus Falls, wait until family members have chosen what to keep. Group the remaining furniture in an accessible garage and send one photo per group. Mark anything still awaiting a decision so it stays out of the quote.",
     metaTitle: "Junk Removal Fergus Falls MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Fergus Falls, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -641,7 +641,7 @@ export const cities = {
     name: 'Hastings',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Hastings, MN. Whether you are staging a garage cleanout near Historic Downtown or need furniture pickup in Downtown Hastings or Rivertown, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Hastings area.",
+      "If your garage in downtown Hastings opens onto an alley, show us where a truck could legally stop. For a paid pickup, include a photo from the alley entrance and another of the approved items, especially if the garage sits behind a different street address.",
     metaTitle: "Junk Removal Hastings MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Hastings, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -683,7 +683,7 @@ export const cities = {
     name: 'Hopkins',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Hopkins, MN. Whether you are staging a garage cleanout near Downtown Hopkins or need furniture pickup in Downtown Hopkins or Mainstreet, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Hopkins area.",
+      "Replacing a mattress in a building along Mainstreet in Hopkins? Ask management which curbside spot you can use and when. Send the mattress size, the number of box springs and any loading restrictions before arranging to bring the bed outside.",
     metaTitle: "Junk Removal Hopkins MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Hopkins, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -725,7 +725,7 @@ export const cities = {
     name: 'Hutchinson',
     county: 'McLeod County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Hutchinson, MN. Whether you are staging a garage cleanout near Crow River or need furniture pickup in Downtown Hutchinson or North Hutchinson, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate McLeod County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Hutchinson area.",
+      "Clearing a workbench in Hutchinson near the Crow River? Separate the bench and empty shelving from cans, chemicals and loose tools. Photograph the pieces you want hauled from the driveway, including their dimensions, so we can confirm what qualifies for pickup.",
     metaTitle: "Junk Removal Hutchinson MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Hutchinson, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -767,7 +767,7 @@ export const cities = {
     name: 'Inver Grove Heights',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Inver Grove Heights, MN. Whether you are staging a garage cleanout near Inver Grove Heights Community Center or need furniture pickup in North Inver Grove or South Inver Grove, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Inver Grove Heights area.",
+      "When a home in the Cahill area of Inver Grove Heights has more than one garage, identify the door nearest the pickup pile. A driveway photo with that door in view helps the crew find the right items without disturbing the rest of your storage.",
     metaTitle: "Junk Removal Inver Grove Heights MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Inver Grove Heights, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -809,7 +809,7 @@ export const cities = {
     name: 'Lakeville',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Lakeville, MN. Whether you are staging a garage cleanout near Lakeville Area Arts Center or need furniture pickup in Downtown Lakeville or Antlers Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Lakeville area.",
+      "For a Lakeville garage cleanout near Antlers Park, decide whether the shelving itself should go or just the boxes on it. Show the sorted load and flag any attached fixtures. The crew can then confirm which freestanding items fit a standard pickup.",
     metaTitle: "Junk Removal Lakeville MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Lakeville, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -851,7 +851,7 @@ export const cities = {
     name: 'Mankato',
     county: 'Blue Earth County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Mankato, MN. Whether you are staging a garage cleanout near Minnesota State University Mankato or need furniture pickup in Downtown Mankato or North Mankato, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Blue Earth County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Mankato area.",
+      "Sharing a rental near Minnesota State University, Mankato? Before requesting pickup, have each roommate mark the furniture they’re leaving. Send one combined inventory and a photo of the authorized driveway staging space to avoid quoting the same couch twice.",
     metaTitle: "Junk Removal Mankato MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Mankato, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -893,7 +893,7 @@ export const cities = {
     name: 'Maple Grove',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Maple Grove, MN. Whether you are staging a garage cleanout near The Shoppes at Arbor Lakes or need furniture pickup in Arbor Lakes or Rush Creek, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Maple Grove area.",
+      "For a move near Arbor Lakes in Maple Grove, check the dates for both your moving truck and junk pickup. If they might overlap, show a separate driveway spot for the old furniture so the crew can reach it without blocking the movers.",
     metaTitle: "Junk Removal Maple Grove MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Maple Grove, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -935,7 +935,7 @@ export const cities = {
     name: 'Maplewood',
     county: 'Ramsey County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Maplewood, MN. Whether you are staging a garage cleanout near Maplewood Mall or need furniture pickup in Maplewood Mall Area or Gladstone, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Ramsey County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Maplewood area.",
+      "For appliance recycling in Gladstone or elsewhere in Maplewood, tell us whether you have a refrigerator, freezer or both. Include a photo of each unit and the accessible garage opening. A qualified person must disconnect appliances before pickup.",
     metaTitle: "Junk Removal Maplewood MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Maplewood, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -977,7 +977,7 @@ export const cities = {
     name: 'Marshall',
     county: 'Lyon County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Marshall, MN. Whether you are staging a garage cleanout near Southwest Minnesota State University or need furniture pickup in Downtown Marshall or North Marshall, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Lyon County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Marshall area.",
+      "Leaving a rental near Southwest Minnesota State University in Marshall? If your lease ends before the rest of your roommates move, label only your outgoing items for curbside pickup. Send the full pickup address and deadline so we can check route availability.",
     metaTitle: "Junk Removal Marshall MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Marshall, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1019,7 +1019,7 @@ export const cities = {
     name: 'Minneapolis',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Minneapolis, MN. Whether you are staging a garage cleanout near Target Field or need furniture pickup in Downtown Minneapolis or Uptown, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Minneapolis area.",
+      "For a North Loop move in Minneapolis, find out whether your building requires a reserved time for curbside loading. Share the permitted location and hours with your furniture photos. Confirm a crew window before arranging help to bring items down.",
     metaTitle: "Junk Removal Minneapolis MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Minneapolis, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1068,7 +1068,7 @@ export const cities = {
     name: 'Minnetonka',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Minnetonka, MN. Whether you are staging a garage cleanout near Lake Minnetonka or need furniture pickup in Deephaven or Excelsior, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Minnetonka area.",
+      "When a Minnetonka property near Lake Minnetonka has separate street and lakeside entrances, show which driveway leads to the staged items. For patio furniture pickup, include the tabletop material and the number of chairs in your request.",
     metaTitle: "Junk Removal Minnetonka MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Minnetonka, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1110,7 +1110,7 @@ export const cities = {
     name: 'Moorhead',
     county: 'Clay County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Moorhead, MN. Whether you are staging a garage cleanout near Minnesota State University Moorhead or need furniture pickup in Downtown Moorhead or South Moorhead, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Clay County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Moorhead area.",
+      "At a rental near Concordia College in Moorhead, a bed can mean a mattress alone or a frame, foundation and headboard too. List the parts you want picked up and send a photo of the curbside spot approved by the property manager.",
     metaTitle: "Junk Removal Moorhead MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Moorhead, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1152,7 +1152,7 @@ export const cities = {
     name: 'New Ulm',
     county: 'Minnesota',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across New Ulm, MN. Whether you are staging a garage cleanout near Hermann Monument or need furniture pickup in Downtown New Ulm or Hermann Heights, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Minnesota streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the New Ulm area.",
+      "Sorting an estate near Hermann Heights in New Ulm? Photograph the furniture that’s ready to leave separately from pieces reserved for family. Tell us who can approve the written quote and how the crew can reach the staged items in the garage.",
     metaTitle: "Junk Removal New Ulm MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in New Ulm, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1194,7 +1194,7 @@ export const cities = {
     name: 'Northfield',
     county: 'Rice County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Northfield, MN. Whether you are staging a garage cleanout near Carleton College or need furniture pickup in Downtown Northfield or Carleton College Area, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Rice County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Northfield area.",
+      "Moving between rentals near Carleton or St. Olaf in Northfield? Use the address where the items will be waiting for pickup. If furniture is split between two properties, list each address and its curbside load separately for review.",
     metaTitle: "Junk Removal Northfield MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Northfield, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1236,7 +1236,7 @@ export const cities = {
     name: 'Owatonna',
     county: 'Steele County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Owatonna, MN. Whether you are staging a garage cleanout near Mineral Springs Park or need furniture pickup in Downtown Owatonna or North Owatonna, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Steele County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Owatonna area.",
+      "For a pickup near Mineral Springs Park in Owatonna, include a side view of any rolled carpet or rugs staged in your garage. Give an approximate length and count, and identify any separate padding so the crew can check material acceptance and price.",
     metaTitle: "Junk Removal Owatonna MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Owatonna, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1278,7 +1278,7 @@ export const cities = {
     name: 'Plymouth',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Plymouth, MN. Whether you are staging a garage cleanout near Plymouth Ice Center or need furniture pickup in Downtown Plymouth or Bass Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Plymouth area.",
+      "Planning a playroom refresh near Parkers Lake in Plymouth? Show bulky toys, desks and shelves together, then note which pieces come apart. Include the width of the garage opening if a large item could be difficult to load.",
     metaTitle: "Junk Removal Plymouth MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Plymouth, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1320,7 +1320,7 @@ export const cities = {
     name: 'Red Wing',
     county: 'Goodhue County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Red Wing, MN. Whether you are staging a garage cleanout near Red Wing Shoe Company or need furniture pickup in Downtown Red Wing or Barn Bluff Area, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Goodhue County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Red Wing area.",
+      "For a Red Wing pickup around Barn Bluff, send a photo looking back from the street toward your driveway. It helps us see any steep grade or tight turn that might affect loading a dresser, sofa or other bulky piece.",
     metaTitle: "Junk Removal Red Wing MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Red Wing, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1362,7 +1362,7 @@ export const cities = {
     name: 'Richfield',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Richfield, MN. Whether you are staging a garage cleanout near Hub Shopping Center or need furniture pickup in Downtown Richfield or Lyndale Avenue, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Richfield area.",
+      "If you’re near Lyndale or Penn Avenue in Richfield and your garage faces an alley, tell us which way to approach. For a single-item pickup, photograph the piece at the garage opening and identify nearby items that should stay.",
     metaTitle: "Junk Removal Richfield MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Richfield, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1404,7 +1404,7 @@ export const cities = {
     name: 'Rochester',
     county: 'Minnesota',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Rochester, MN. Whether you are staging a garage cleanout near Mayo Clinic Campus or need furniture pickup in Downtown Rochester or Cascade Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Minnesota streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Rochester area.",
+      "Coordinating a move from out of town near Cascade Lake in Rochester? Send photos of the staged garage items and name the person who can confirm access. If nobody will be there, agree on the pickup spot and scope with the crew before the visit.",
     metaTitle: "Junk Removal Rochester MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Rochester, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1446,7 +1446,7 @@ export const cities = {
     name: 'Rosemount',
     county: 'Dakota County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Rosemount, MN. Whether you are staging a garage cleanout near Steeple Center or need furniture pickup in Downtown Rosemount or Erickson, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Dakota County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Rosemount area.",
+      "Sorting a pile after a move in Rosemount’s Erickson area? List the contents of closed boxes and point out any appliances or electronics. A wide shot of the accessible garage helps us separate ordinary clutter from items that need individual review.",
     metaTitle: "Junk Removal Rosemount MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Rosemount, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1488,7 +1488,7 @@ export const cities = {
     name: 'Roseville',
     county: 'Ramsey County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Roseville, MN. Whether you are staging a garage cleanout near Rosedale Center or need furniture pickup in Central Roseville or Lexington Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Ramsey County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Roseville area.",
+      "Replacing a dining set near Lake McCarrons in Roseville? Include the table, any extra leaves and the full chair count in your pickup request. A photo of the staged set makes it easier to tell which matching pieces belong in the quote.",
     metaTitle: "Junk Removal Roseville MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Roseville, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1530,7 +1530,7 @@ export const cities = {
     name: 'Shoreview',
     county: 'Ramsey County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Shoreview, MN. Whether you are staging a garage cleanout near Shoreview Community Center or need furniture pickup in Turtle Lake or Island Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Ramsey County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Shoreview area.",
+      "For a Shoreview cleanup around Turtle Lake or Island Lake, keep brush and bagged leaves separate from old patio furniture. Send a photo of each group in the driveway so we can check which materials can be collected together.",
     metaTitle: "Junk Removal Shoreview MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Shoreview, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1572,7 +1572,7 @@ export const cities = {
     name: 'St. Cloud',
     county: 'Stearns County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across St. Cloud, MN. Whether you are staging a garage cleanout near St. Cloud State University or need furniture pickup in Downtown St. Cloud or Southside, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Stearns County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the St. Cloud area.",
+      "For a move near St. Cloud State University, tell us if several tenants share the same curb. Label the exact items approved for pickup and include a photo of the whole group so a neighbor’s furniture stays where it belongs.",
     metaTitle: "Junk Removal St. Cloud MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in St. Cloud, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1614,7 +1614,7 @@ export const cities = {
     name: 'St. Louis Park',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across St. Louis Park, MN. Whether you are staging a garage cleanout near The Shops at West End or need furniture pickup in Westwood Hills or Bronx Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the St. Louis Park area.",
+      "Need a couch gone in Brookside or Bronx Park in St. Louis Park? A sleeper sofa can weigh much more than it looks in a photo. Mention any pullout bed or reclining mechanism and show the path from the staged sofa to truck parking.",
     metaTitle: "Junk Removal St. Louis Park MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in St. Louis Park, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1656,7 +1656,7 @@ export const cities = {
     name: 'St. Paul',
     county: 'Ramsey County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across St. Paul, MN. Whether you are staging a garage cleanout near State Capitol Building or need furniture pickup in Downtown St. Paul or Cathedral Hill, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Ramsey County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the St. Paul area.",
+      "For a Cathedral Hill pickup in St. Paul, check whether your regular hauler already covers the bulky item you’re replacing. If you need a separate pickup, show the approved curb or garage location and any alley access restrictions with your photos.",
     metaTitle: "Junk Removal St. Paul MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in St. Paul, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1703,7 +1703,7 @@ export const cities = {
     name: 'White Bear Lake',
     county: 'Ramsey County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across White Bear Lake, MN. Whether you are staging a garage cleanout near White Bear Lake or need furniture pickup in Downtown White Bear Lake or Birch Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Ramsey County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the White Bear Lake area.",
+      "Replacing outdoor seating around Birch Lake in White Bear Lake? Lay out the cushions and show how many chairs are stacked together. Include any umbrella base or heavy table separately so the pickup quote accounts for the full weight.",
     metaTitle: "Junk Removal White Bear Lake MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in White Bear Lake, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1745,7 +1745,7 @@ export const cities = {
     name: 'Willmar',
     county: 'Minnesota',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Willmar, MN. Whether you are staging a garage cleanout near Willmar Lakes Area or need furniture pickup in Downtown Willmar or North Willmar, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Minnesota streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Willmar area.",
+      "For a Willmar pickup near Robbins Island Park, share your full address before hauling a pile to the curb. If you’re working around a trip, send the days you’ll be there and ask the crew to confirm an available route and window.",
     metaTitle: "Junk Removal Willmar MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Willmar, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1787,7 +1787,7 @@ export const cities = {
     name: 'Winona',
     county: 'Winona County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Winona, MN. Whether you are staging a garage cleanout near Winona State University or need furniture pickup in Downtown Winona or East End, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Winona County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Winona area.",
+      "Leaving an apartment near Winona State University? Check what belongs to the landlord before requesting removal of a desk, chair or bed. Send photos of the pieces you own and confirm a shared driveway or curbside spot with management.",
     metaTitle: "Junk Removal Winona MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Winona, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1829,7 +1829,7 @@ export const cities = {
     name: 'Woodbury',
     county: 'Washington County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Woodbury, MN. Whether you are staging a garage cleanout near Woodbury Lakes or need furniture pickup in Central Woodbury or Eagle Valley, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Washington County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Woodbury area.",
+      "At a Woodbury townhouse in Eagle Valley or Bailey’s Arbor, a short driveway may be the only place to stage furniture. Show how much space is available with the garage door open and include any rules about using the shared drive.",
     metaTitle: "Junk Removal Woodbury MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Woodbury, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1871,7 +1871,7 @@ export const cities = {
     name: 'Brooklyn Park',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Brooklyn Park, MN. Whether you are staging a garage cleanout near Edinburgh USA Golf Course or need furniture pickup in Edinburgh or Champlin Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Brooklyn Park area.",
+      "Replacing exercise equipment in Brooklyn Park near Edinburgh? Include a photo of the model label and tell us whether the machine folds. Before arranging help to stage it in the garage, ask the crew to review its size, weight and loading access.",
     metaTitle: "Junk Removal Brooklyn Park MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Brooklyn Park, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1909,7 +1909,7 @@ export const cities = {
     name: 'Blaine',
     county: 'Anoka County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Blaine, MN. Whether you are staging a garage cleanout near National Sports Center or need furniture pickup in Northtown or Lexington, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Anoka County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Blaine area.",
+      "Clearing out sports gear near the National Sports Center in Blaine? Count the bulky pieces, especially full-size nets and storage racks, and show whether they’re folded or assembled. A driveway photo helps us quote the actual amount of space needed.",
     metaTitle: "Junk Removal Blaine MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Blaine, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1941,7 +1941,7 @@ export const cities = {
     name: 'Coon Rapids',
     county: 'Anoka County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Coon Rapids, MN. Whether you are staging a garage cleanout near Bunker Hills Regional Park or need furniture pickup in Riverdale or Sand Creek, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Anoka County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Coon Rapids area.",
+      "For a Coon Rapids pickup around Riverdale, give each large appliance its own photo and list any smaller electronics separately. If a replacement delivery is pending, tell us when the old unit will be disconnected by a qualified person and ready in the garage.",
     metaTitle: "Junk Removal Coon Rapids MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Coon Rapids, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -1975,7 +1975,7 @@ export const cities = {
     name: 'Shakopee',
     county: 'Scott County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Shakopee, MN. Whether you are staging a garage cleanout near Valleyfair or need furniture pickup in Downtown Shakopee or Westwood, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Scott County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Shakopee area.",
+      "For a home sale in Southbridge or downtown Shakopee, work backward from the final walkthrough. Send a photo of the items still in the garage, identify what stays with the house and get an available pickup window confirmed before handing over the keys.",
     metaTitle: "Junk Removal Shakopee MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Shakopee, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2007,7 +2007,7 @@ export const cities = {
     name: 'Cottage Grove',
     county: 'Washington County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Cottage Grove, MN. Whether you are staging a garage cleanout near Cottage Grove Ravine Regional Park or need furniture pickup in Hamlet or Pine Coulee, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Washington County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Cottage Grove area.",
+      "Cleaning up after a storm in Old Cottage Grove? Show downed branches separately from damaged lawn chairs or fencing. Tell us which items are already staged in the driveway and which are still attached, since removal work needs its own review.",
     metaTitle: "Junk Removal Cottage Grove MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Cottage Grove, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2038,7 +2038,7 @@ export const cities = {
     name: 'Andover',
     county: 'Anoka County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Andover, MN. Whether you are staging a garage cleanout near Bunker Hills Regional Park or need furniture pickup in Hidden Creek or Woodland Estates, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Anoka County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Andover area.",
+      "For an Andover address near Crooked Lake, show us the driveway entrance as well as the cleanup pile. If the garage sits well back from the road, include the approximate distance to legal truck parking and mention any narrow turns.",
     metaTitle: "Junk Removal Andover MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Andover, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2068,7 +2068,7 @@ export const cities = {
     name: 'Savage',
     county: 'Scott County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Savage, MN. Whether you are staging a garage cleanout near Hidden Valley Sports Complex or need furniture pickup in Glendale or Hamilton, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Scott County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Savage area.",
+      "If you’re replacing a bed in the Glendale area of Savage, count each half of a split foundation. A photo of the mattress, both base sections and any frame pieces staged together helps us quote the entire pickup in writing.",
     metaTitle: "Junk Removal Savage MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Savage, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2099,7 +2099,7 @@ export const cities = {
     name: 'Prior Lake',
     county: 'Scott County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Prior Lake, MN. Whether you are staging a garage cleanout near Lower Prior Lake or need furniture pickup in Downtown Prior Lake or Wilds, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Scott County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Prior Lake area.",
+      "At a property on Upper or Lower Prior Lake, use the street address where the truck can reach the load. For seasonal cleanup, show outdoor furniture staged on the driveway or in an accessible garage and flag anything that’s still down by the water.",
     metaTitle: "Junk Removal Prior Lake MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Prior Lake, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2130,7 +2130,7 @@ export const cities = {
     name: 'Chaska',
     county: 'Carver County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Chaska, MN. Whether you are staging a garage cleanout near Chaska Town Course or need furniture pickup in Downtown Chaska or Jonathan, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Carver County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Chaska area.",
+      "Downsizing in Jonathan or Clover Ridge in Chaska? If a donation pickup has already been arranged, mark those pieces clearly. Send photos of only the remaining staged items for a hauling quote and let us know if that list changes.",
     metaTitle: "Junk Removal Chaska MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Chaska, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2160,7 +2160,7 @@ export const cities = {
     name: 'Oakdale',
     county: 'Washington County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Oakdale, MN. Whether you are staging a garage cleanout near Tartan Park or need furniture pickup in Oakdale Estates or Linwood Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Washington County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Oakdale area.",
+      "For an Oakdale pickup near the Discovery Center, show how many shelves and panels belong to a dismantled storage unit. Keep the loose pieces grouped in the garage and mention any glass doors so we can review the full set before booking.",
     metaTitle: "Junk Removal Oakdale MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Oakdale, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2190,7 +2190,7 @@ export const cities = {
     name: 'Chanhassen',
     county: 'Carver County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Chanhassen, MN. Whether you are staging a garage cleanout near Chanhassen Dinner Theatres or need furniture pickup in Downtown Chanhassen or Lake Lucy, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Carver County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Chanhassen area.",
+      "Considering a hot tub removal near Lake Susan in Chanhassen? Send photos of the outdoor tub, its surroundings and the route to the driveway. Include gate width and any deck steps so the crew can assess the work and provide a separate project quote.",
     metaTitle: "Junk Removal Chanhassen MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Chanhassen, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2221,7 +2221,7 @@ export const cities = {
     name: 'Elk River',
     county: 'Sherburne County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Elk River, MN. Whether you are staging a garage cleanout near Elk River Energy Resource Center or need furniture pickup in Downtown Elk River or Lakeland, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Sherburne County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Elk River area.",
+      "For a brush pickup near Lake Orono in Elk River, tell us whether the pile is loose branches, bagged clippings or a mix. Photograph its full length along the driveway and identify any stumps or soil for a separate acceptance check.",
     metaTitle: "Junk Removal Elk River MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Elk River, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2251,7 +2251,7 @@ export const cities = {
     name: 'Champlin',
     county: 'Hennepin County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Champlin, MN. Whether you are staging a garage cleanout near Mississippi Point Park or need furniture pickup in Mississippi Crossings or Champlin Mill Pond, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Hennepin County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Champlin area.",
+      "If you’re moving near Mississippi Crossings in Champlin, check whether your building allows staging at the curb. For furniture pickup, include the hours you can use that spot and flag any time when the moving truck will block access.",
     metaTitle: "Junk Removal Champlin MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Champlin, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2280,7 +2280,7 @@ export const cities = {
     name: 'Lino Lakes',
     county: 'Anoka County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Lino Lakes, MN. Whether you are staging a garage cleanout near Rice Creek Chain of Lakes Park Reserve or need furniture pickup in Birch Lake or Centerville Lake, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Anoka County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Lino Lakes area.",
+      "Emptying a shed near Birch Lake in Lino Lakes? Sort the contents first and show what you can safely stage in the driveway. If the shed itself also needs to go, send exterior photos and request a separate quote for that work.",
     metaTitle: "Junk Removal Lino Lakes MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Lino Lakes, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2310,7 +2310,7 @@ export const cities = {
     name: 'Forest Lake',
     county: 'Washington County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Forest Lake, MN. Whether you are staging a garage cleanout near Forest Lake (the actual lake) or need furniture pickup in Downtown Forest Lake or Castlewood, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Washington County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Forest Lake area.",
+      "For a Forest Lake cleanup near Lakeside Memorial Park, photograph the entire group of patio or garage items from two sides. Point out anything hidden behind stacked chairs or large bins so the written price covers what you want removed.",
     metaTitle: "Junk Removal Forest Lake MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Forest Lake, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2339,7 +2339,7 @@ export const cities = {
     name: 'Stillwater',
     county: 'Washington County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Stillwater, MN. Whether you are staging a garage cleanout near Stillwater Lift Bridge or need furniture pickup in Historic Downtown Stillwater or Liberty, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Washington County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Stillwater area.",
+      "In historic downtown Stillwater, the closest entrance may have steps or limited truck access. For a furniture pickup, show the approved curb or driveway location and where the truck can legally stop. Mention any loading time limits when you request a quote.",
     metaTitle: "Junk Removal Stillwater MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Stillwater, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
@@ -2370,7 +2370,7 @@ export const cities = {
     name: 'Anoka',
     county: 'Anoka County',
     intro:
-      "Dakota Valley Junk Removal provides curbside and garage-staged junk hauling and cleanout pickup across Anoka, MN. Whether you are staging a garage cleanout near Anoka County Historical Society or need furniture pickup in Downtown Anoka or Riverside Park, our crews handle the heavy lifting and disposal. Our Isuzu NPR gas cab over trucks navigate Anoka County streets efficiently, delivering fast, localized service for appliance disposal, yard waste, mattress recycling, and estate cleanouts in the Anoka area.",
+      "For a downtown Anoka move, decide what needs hauling after the sale or donation pile is gone. If a buyer might still collect a piece, identify it in your garage photo and confirm the final list before approving a pickup price.",
     metaTitle: "Junk Removal Anoka MN | Dakota Valley",
     metaDescription:
       "Paid junk removal in Anoka, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",

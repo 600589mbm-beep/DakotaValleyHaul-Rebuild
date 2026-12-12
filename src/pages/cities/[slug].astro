@@ -10,7 +10,7 @@ import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { services } from '../../data/services.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
 import { iconForService } from '../../data/serviceIcons.js';
-import { cityFaqs, faqSchema } from '../../data/comboContent.js';
+import { cityFaqs, comboLocalNotes, faqSchema } from '../../data/comboContent.js';
 import { cityDisposal } from '../../data/cityDisposal.js';
 
 export function getStaticPaths() {
@@ -32,6 +32,8 @@ const quoteForm = `/quote/?city=${encodeURIComponent(city.name)}`;
 const citySms = `${smsLink}?&body=${encodeURIComponent(`Junk removal quote for ${city.name}, MN.\nPlease send photos and item details.`)}`;
 const faqs = cityFaqs(city, slug);
 const localDisposal = cityDisposal[slug];
+const specificServices = Object.entries(services).filter(([key]) => key !== 'junk-pickup');
+const mixedLoadNote = comboLocalNotes(city, services['junk-pickup'], slug, 'junk-pickup');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -82,14 +84,14 @@ const schema = {
         <h1>Junk Removal in <span class="city-accent">{city.name}, MN</span></h1>
         <p class="hero-copy">{city.intro}</p>
         <p class="hero-copy" data-service-scope>Curbside, driveway and accessible-garage pickup only. No inside-home pickup.</p>
-        <p class="hero-copy">Paid pickup at your address. Send item photos for a written quote, approve the total, then confirm an available pickup window with the crew.</p>
+        <p class="hero-copy">Send photos for a written price. You choose whether to book after the crew confirms the items and availability.</p>
         <div class="hero-actions">
           <a class="button primary" href={citySms}><Icon name="lucide:message-square-text" size={18} /> Text photos to start</a>
           <span class="price-floor"><Icon name="lucide:tag" size={14} />{PRICE_FLOOR}</span>
           <a class="button secondary" href={quoteForm}><Icon name="lucide:camera" size={18} /> Get a Quote</a>
         </div>
         <p class="hero-meta">
-          <Icon name="lucide:map-pin" size={15} /> {city.county} &middot; Loads from $85 &middot; Curbside and garage pickup
+          <Icon name="lucide:map-pin" size={15} /> {city.county} &middot; Questions? <a href="tel:+19522325107" data-track="phone_click" style="color:inherit">Call {phoneDisplay}</a>
         </p>
       </div>
     </section>
@@ -117,7 +119,7 @@ const schema = {
         Request paid pickup of furniture, mattresses, appliances, garage clutter and yard debris in {city.name}, MN. For garage and estate cleanouts, items must be sorted and safely staged before arrival. Send photos to confirm the accepted items, access and disposal needs; the crew loads only the approved staged items.
       </p>
       <div class="city-service-grid">
-        {Object.entries(services).slice(0, 6).map(([sl, s]) => (
+        {specificServices.slice(0, 6).map(([sl, s]) => (
           <a href={`/cities/${slug}/${sl}/`} class="city-service-card">
             <span class="city-service-icon"><Icon name={iconForService(sl)} size={22} /></span>
             <h3>{s.name}</h3>
@@ -135,7 +137,7 @@ const schema = {
         </div>
       </div>
       <p class="section-copy" style="margin-bottom: 24px">
-        Send your {city.name} address and photos to confirm service availability. Pickup is by appointment after you approve the written quote and the crew confirms an available window. Timing depends on your address, job size and route capacity. Same-day pickup may be available, but is not guaranteed.
+        {mixedLoadNote}
       </p>
       <div class="city-locale-grid">
         <div>
@@ -211,14 +213,14 @@ const schema = {
       <div class="section-head">
         <div>
           <p class="section-kicker">Services in {city.name}</p>
-          <h2>Which junk removal services are most popular in {city.name}?</h2>
+          <h2>Choose the service you need in {city.name}</h2>
         </div>
       </div>
       <p class="section-copy" style="margin-bottom: 24px">
         Explore accepted items, staging requirements and photo-quote details for each service in {city.name}. Outdoor specialty projects and rental requests require separate review and written approval.
       </p>
       <div class="city-grid">
-        {Object.entries(services).map(([serviceSlug, s]) => (
+        {specificServices.map(([serviceSlug, s]) => (
           <a href={`/cities/${slug}/${serviceSlug}/`} class="city-link">
             {s.name} in {city.name}
           </a>

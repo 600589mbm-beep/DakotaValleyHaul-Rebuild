@@ -11,6 +11,7 @@ export interface Props {
   ogImage?: string;
   schema?: object | object[];
   noindex?: boolean;
+  redirectToCanonical?: boolean;
   hasLocalQuoteForm?: boolean;
 }
 
@@ -21,6 +22,7 @@ const {
   ogImage = 'https://dakotavalleyjunkremovalservice.com/og-card.png',
   schema,
   noindex = false,
+  redirectToCanonical = false,
   hasLocalQuoteForm = false,
 } = Astro.props;
 const nodes = Array.isArray(schema) ? schema : (schema as any)?.['@graph'] || [schema];
@@ -32,6 +34,22 @@ const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    {redirectToCanonical && (
+      <>
+        <!-- GitHub Pages serves static files. Retain links and campaign parameters without counting the alias. -->
+        <script define:vars={{ destination: canonical }}>
+          try {
+            const ref = new URL(document.referrer);
+            const engine = /^(?:www\.|m\.)?(google|bing)\.com$/.exec(ref.hostname)?.[1];
+            if (engine) sessionStorage.setItem('dv_city_entry', JSON.stringify({
+              engine, path: new URL(destination).pathname, at: Date.now()
+            }));
+          } catch { /* A missing referrer or blocked storage must not prevent the redirect. */ }
+          location.replace(destination + location.search + location.hash);
+        </script>
+        <meta http-equiv="refresh" content={`0;url=${canonical}`} />
+      </>
+    )}
     <meta name="color-scheme" content="light only" />
     <meta name="theme-color" content="#0c2748" />
     <meta name="format-detection" content="telephone=yes,email=yes,address=no" />
@@ -114,6 +132,7 @@ const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged
       <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
     )}
 
+    {!redirectToCanonical && (<>
     <!-- Meta Pixel -->
     <script define:vars={{ metaPixelId: META_PIXEL_ID }}>
       !(function (f, b, e, v, n, t, s) {
@@ -141,11 +160,12 @@ const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged
 
       <!-- Google AdSense -->
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3232938629505810" crossorigin="anonymous"></script>
-</head>
+    </>)}
+  </head>
   <body id="top">
     <a class="skip-to-quote" href={hasLocalQuoteForm ? "#quote" : "/quote/#quote"}>Skip to quote form</a>
     <slot />
 
-    <LeadTracking />
+    {!redirectToCanonical && !noindex && <LeadTracking />}
   </body>
 </html>
