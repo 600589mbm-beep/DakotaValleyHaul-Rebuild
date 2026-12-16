@@ -87,10 +87,16 @@ function entryChannel(view) {
 }
 
 export function captureAttribution(view, now = Date.now()) {
-  const channel = entryChannel(view);
-  const cached = view.__dvAttribution || readStorage(view, ATTRIBUTION_KEY);
-  const newCampaign = (channel.medium === 'paid' && cached?.medium !== 'paid') ||
-    (channel.campaign && cached?.campaign !== channel.campaign);
+  // A document's referrer and campaign tags describe its original entry only.
+  // A quote submit or back/forward restore must not replay those signals or
+  // consume the one-time city redirect intended for a different document.
+  const current = view.__dvAttribution;
+  const channel = current ? { source: 'direct', medium: 'none' } : entryChannel(view);
+  const stored = readStorage(view, ATTRIBUTION_KEY);
+  const cached = current && (!stored || current.last_seen > stored.last_seen) ? current : stored;
+  const newCampaign = (channel.medium === 'organic' || channel.medium === 'paid') &&
+    (channel.source !== cached?.source || channel.medium !== cached?.medium ||
+      (channel.campaign || '') !== (cached?.campaign || ''));
   if (!newCampaign && cached && ID_PATTERN.test(cached.session_id || '') && now - cached.last_seen < SESSION_MS) {
     const record = { ...cleanAttribution(cached), last_seen: now, reported: Boolean(cached.reported) };
     view.__dvAttribution = record;
@@ -104,9 +110,13 @@ export function captureAttribution(view, now = Date.now()) {
 }
 
 export function markVisitReported(view) {
-  const record = captureAttribution(view);
+  // A delayed response for a previous page cannot acknowledge a new session.
+  const record = view.__dvAttribution;
+  if (!record) return;
+  const stored = readStorage(view, ATTRIBUTION_KEY);
+  if (stored && stored.session_id !== record.session_id) return;
   record.reported = true;
-  writeStorage(view, ATTRIBUTION_KEY, record);
+  writeStorage(view, ATTRIBUTION_KEY, { ...record, last_seen: Math.max(record.last_seen, stored?.last_seen || 0) });
 }
 
 export function pendingLeadId(view) {

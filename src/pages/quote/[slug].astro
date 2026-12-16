@@ -69,7 +69,7 @@ const schema = {
         <div class="hero-rating" aria-label="Rating and credentials">
           {verified && (
             <Fragment>
-              <span class="hero-stars" aria-hidden="true">★★★★★</span><strong>{agg.ratingValue.toFixed(1)}</strong>
+              <span class="hero-stars" aria-hidden="true">★</span><strong>{agg.ratingValue.toFixed(1)}/5</strong>
               <span class="hero-rating-sep">·</span><span>{agg.reviewCount} Google reviews</span>
               <span class="hero-rating-sep">·</span>
             </Fragment>
@@ -133,7 +133,6 @@ const schema = {
       <p class="section-copy">{q.disposalCopy}</p>
       {CITY_TESTIMONIALS_ENABLED && city.testimonial && (
         <article class="testimonial-card" style="max-width:560px;margin-top:22px">
-          <div class="testimonial-stars">★★★★★</div>
           <p class="testimonial-text">&ldquo;{city.testimonial.text}&rdquo;</p>
           <div class="testimonial-who"><strong>{city.testimonial.name}</strong><span>{city.testimonial.location || `${city.name}, MN`}</span></div>
         </article>

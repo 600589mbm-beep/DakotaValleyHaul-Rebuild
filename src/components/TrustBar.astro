@@ -14,8 +14,8 @@ const partners = ['Bridging', "Arc's Value Village", 'Savers', 'R2 Certified Rec
   <div class="trustbar-row">
     {verified && (
       <a class="trustbar-item trustbar-rating" href="/reviews/" data-track="reviews_click">
-        <span class="trustbar-stars" aria-hidden="true">★★★★★</span>
-        <span><strong>{rounded.toFixed(1)}</strong>{ratingSuffix}{aggregate.reviewCount ? ` · ${aggregate.reviewCount} reviews` : ''}</span>
+        <span class="trustbar-stars" aria-hidden="true">★</span>
+        <span><strong>{rounded.toFixed(1)}/5</strong>{ratingSuffix}{aggregate.reviewCount ? ` · ${aggregate.reviewCount} reviews` : ''}</span>
       </a>
     )}
     <span class="trustbar-item"><Icon name="lucide:shield-check" size={16} /> Licensed &amp; insured</span>

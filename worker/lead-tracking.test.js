@@ -399,3 +399,94 @@ test('monthly quote totals distinguish search and profile traffic, including old
   assert.match(result, /Older requests without channel data: 1/);
   assert.doesNotMatch(result, /NaN|Infinity/);
 });
+
+test('contact actions are anonymous, repeat-safe and separate from visits, quotes and completed jobs', async t => {
+  const f = fixture(t);
+  const month = new Date().toISOString().slice(0, 7);
+  const send = body => worker.fetch(new Request('https://worker.invalid/events', {
+    method: 'POST', headers: { Origin: origin, 'content-type': 'application/json' }, body: JSON.stringify(body),
+  }), f.env);
+  const contact = {
+    event: 'phone_click', action_id: ID, source: 'google', medium: 'organic',
+    phone: 'Private', details: 'Private', page_path: '/private/', href: 'tel:Private', session_id: SESSION,
+  };
+  for (const invalid of [
+    { action_id: 'Private' }, { event: 'quote_form_submitted' }, { event: 'constructor' },
+    { event: ['sms_click'] }, { event: 'completed' },
+  ]) assert.equal((await send({ ...contact, ...invalid })).status, 400);
+  assert.equal(f.env.LEAD_STORE.records.size, 0);
+  for (let i = 0; i < 2; i++) assert.equal((await (await send(contact)).json()).recorded, true);
+  for (const row of [
+    { campaign: 'google_business_profile' },
+    { event: 'sms_click', source: 'bing' },
+    { event: 'sms_click', medium: 'paid' },
+    { event: 'quote_form_started', source: 'direct', medium: 'none' },
+  ]) assert.equal((await send({ ...contact, ...row, action_id: crypto.randomUUID() })).status, 200);
+  assert.equal(f.env.LEAD_STORE.records.size, 5);
+  for (const [key, record] of f.env.LEAD_STORE.records) {
+    assert.ok(key.startsWith(`action:${month}:`));
+    assert.deepEqual(Object.keys(record.metadata).sort(), ['campaign', 'event', 'medium', 'source']);
+    assert.doesNotMatch(JSON.stringify(record), /private|tel:|session_id/i);
+  }
+  const summary = await leadReport(f.env, month);
+  assert.match(summary, /Phone link clicks: 2 \(1 from organic search\) · 1 from tagged profile/);
+  assert.match(summary, /Text link clicks: 2 \(1 from organic search\)/);
+  assert.match(summary, /Quote form starts: 1 \(0 from organic search\)/);
+  for (const label of ['Quote requests received', 'Website pageviews recorded', 'Website sessions recorded', 'Job completed']) {
+    assert.ok(summary.includes(`${label}: 0`));
+  }
+  assert.equal(f.calls.length, 0);
+});
+
+test('the browser sends contact actions without link or form data and skips internal tests', async () => {
+  const { initLeadTracking } = await import('../src/lib/lead-tracking.js');
+  const recorded = [];
+  const storage = new Map();
+  const doc = new EventTarget();
+  const view = Object.assign(new EventTarget(), {
+    document: doc, URL, URLSearchParams, crypto, CustomEvent,
+    location: new URL('/quote/?name=Private', origin),
+    sessionStorage: {
+      getItem(key) { return storage.get(key) ?? null; },
+      setItem(key, value) { storage.set(key, value); },
+      removeItem(key) { storage.delete(key); },
+    },
+    async fetch(url, request) {
+      recorded.push({ url, payload: JSON.parse(request.body), referrer: request.referrerPolicy, keepalive: request.keepalive });
+      return { json: async () => ({ recorded: true }) };
+    },
+  });
+  doc.defaultView = view;
+  doc.referrer = 'https://www.google.com/search?q=Private';
+  doc.getElementById = key => key === 'dv-tracking-config' ? { dataset: { endpoint: 'https://worker.invalid/' } } : null;
+  doc.querySelector = () => ({ href: origin + '/quote/' });
+  initLeadTracking(doc);
+  await new Promise(resolve => setImmediate(resolve));
+  const click = href => {
+    doc.closest = () => ({ getAttribute: key => key === 'href' ? href : null });
+    doc.dispatchEvent(new Event('click'));
+  };
+  click('tel:Private');
+  click('sms:Private?body=Private');
+  view.dvTrack('quote_form_started', { name: 'Private', details: 'Private', step: 'full' });
+  view.dvTrack('pricing_view');
+  view.dvTrack('quote_form_submitted');
+  assert.deepEqual(recorded.map(row => row.payload.event), ['visit', 'phone_click', 'sms_click', 'quote_form_started']);
+  const actions = recorded.slice(1);
+  assert.equal(new Set(actions.map(row => row.payload.action_id)).size, 3);
+  for (const { url, payload, referrer, keepalive } of actions) {
+    assert.equal(url, 'https://worker.invalid/events');
+    assert.equal(keepalive, true);
+    assert.equal(referrer, 'no-referrer');
+    assert.equal(payload.source, 'google');
+    assert.equal(payload.medium, 'organic');
+    assert.deepEqual(Object.keys(payload).sort(), ['action_id', 'campaign', 'event', 'medium', 'source']);
+    assert.doesNotMatch(JSON.stringify(payload), /private|tel:|sms:|form_data/i);
+  }
+  view.location.search = '?dv_internal=1';
+  click('tel:Private');
+  view.location.search = '';
+  click('sms:Private');
+  view.dvTrack('quote_form_started');
+  assert.equal(recorded.length, 4);
+});

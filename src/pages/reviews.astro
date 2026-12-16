@@ -15,7 +15,7 @@ const allReviews = reviewsData.reviews || [];
 const googleReviews = allReviews.filter((review) => review.platform === 'google');
 const yelpReview = allReviews.find((review) => review.platform === 'yelp');
 const aggregate = reviewsData.aggregate || { ratingValue: 5, reviewCount: googleReviews.length };
-const totalVerified = aggregate.totalVerifiedReviewCount || allReviews.length;
+const mapsUrl = "https://maps.google.com/maps?cid=16566525764077431698";
 
 // Reviews are displayed as verified third-party content, but are intentionally
 // not attached to LocalBusiness as Review/AggregateRating schema. Google does
@@ -45,7 +45,7 @@ const schema = {
 ---
 <Layout
   title="Customer Reviews | Dakota Valley Junk Removal"
-  description={`Read ${totalVerified} verified third-party customer reviews for Dakota Valley Junk Removal: ${aggregate.ratingValue.toFixed(1)} stars from ${aggregate.reviewCount} Google reviews plus a Yelp review.`}
+  description="Read selected Google and Yelp reviews of Dakota Valley Junk Removal. See what customers say about pickup, pricing and scheduling."
   canonical={canonical}
   schema={schema}
 >
@@ -66,10 +66,10 @@ const schema = {
 
     <section class="section" aria-labelledby="google-reviews-heading">
       <div class="section-head"><div>
-        <p class="section-kicker">Google reviews</p>
+        <p class="section-kicker">Selected Google reviews</p>
         <h2 id="google-reviews-heading">{aggregate.ratingValue.toFixed(1)}★ from {aggregate.reviewCount} customers.</h2>
       </div>
-        <p class="section-copy">These are the verified Google reviews currently associated with Dakota Valley Junk Removal.</p>
+        <p class="section-copy">Selected reviews are shown below. The Google rating was last updated on {reviewsData.updated}. <a href={mapsUrl} data-track="reviews_click">See all reviews on Google Maps</a>.</p>
       </div>
 
       <div class="city-service-grid">

@@ -173,3 +173,21 @@ test('city query values prefill safely, are length-limited and never replace ent
   assert.equal(injection.field('city').value.length, 100);
   assert.equal(injection.form.querySelector('[onerror]'), null);
 });
+
+test('form starts count actual edits once and acknowledged duplicates do not repeat conversions', async (t) => {
+  const f = fixture(t);
+  f.field('name').focus();
+  const count = (name) => f.events.filter(({ event }) => event === name).length;
+  assert.equal(count('quote_form_started'), 0);
+  f.fill();
+  for (const name of ['name', 'city']) {
+    f.field(name).dispatchEvent(new f.window.Event('input', { bubbles: true }));
+  }
+  assert.equal(count('quote_form_started'), 1);
+  f.select([f.file('sofa.jpg')]);
+  f.window.fetch = async () => ({ ok: true, json: async () => ({ success: true, duplicate: true }) });
+  await f.submit();
+  assert.equal(count('quote_form_submitted'), 0);
+  assert.equal(f.field('name').value, '');
+  assert.match(f.document.getElementById('tg-form-status').textContent, /request was received/);
+});

@@ -23,7 +23,7 @@ const yelpReviews = all.filter((review) => review.platform === "yelp");
   {verified && googleReviews.length ? (
     <Fragment>
       <div class="section-head"><div>
-        <p class="section-kicker">Verified customer reviews</p>
+        <p class="section-kicker">Selected customer reviews</p>
         <h2>{agg.ratingValue.toFixed(1)}★ from {agg.reviewCount} Google {agg.reviewCount === 1 ? "review" : "reviews"}{yelpReviews.length ? ` + ${yelpReviews.length} Yelp ${yelpReviews.length === 1 ? "review" : "reviews"}` : ""}.</h2>
       </div>
         <p class="section-copy">Customers consistently mention fair pricing, fast service, clear communication, and easy scheduling.</p>

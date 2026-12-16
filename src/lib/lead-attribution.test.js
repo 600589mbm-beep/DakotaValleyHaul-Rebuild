@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
-import { attributionDetails, captureAttribution, cleanAttribution, clearPendingLead, pendingLeadId } from './lead-attribution.js';
+import { attributionDetails, captureAttribution, cleanAttribution, clearPendingLead, markVisitReported, pendingLeadId } from './lead-attribution.js';
 import { initLeadTracking, safeEventProps } from './lead-tracking.js';
 
 const page = (query = '') => new JSDOM('<link rel="canonical" href="https://dakotavalleyjunkremovalservice.com/cities/apple-valley/"><span id="dv-tracking-config" data-endpoint="https://worker.invalid"></span>', { url: `https://dakotavalleyjunkremovalservice.com/cities/apple-valley/${query}` });
@@ -96,6 +96,64 @@ test('search attribution rejects deceptive domains, paid clicks and referrer det
     assert.equal(record.campaign, '');
     assert.doesNotMatch(JSON.stringify(record), /Private|gclid|msclkid|https:/i);
   }
+});
+
+test('a different recognized entry starts a session while internal navigation preserves it', () => {
+  const storage = new Map();
+  const google = 'https://www.google.com/search?q=Private';
+  const profile = '?utm_source=google&utm_medium=organic&utm_campaign=google_business_profile';
+  const direct = displayPage('', '', '/', storage);
+  let prior = captureAttribution(direct.view);
+  for (const [query, referrer, source, medium, campaign] of [
+    ['', google, 'google', 'organic', ''],
+    [profile, google, 'google', 'organic', 'google_business_profile'],
+    ['', google, 'google', 'organic', ''],
+    ['?gclid=Private', google, 'google', 'paid', ''],
+    ['?msclkid=Private', '', 'bing', 'paid', ''],
+    ['?utm_medium=organic&utm_source=bing', '', 'bing', 'organic', ''],
+    ['', google, 'google', 'organic', ''],
+  ]) {
+    const entry = displayPage(query, referrer, '/cities/eagan/', storage);
+    const record = captureAttribution(entry.view);
+    assert.notEqual(record.session_id, prior.session_id);
+    assert.deepEqual([record.source, record.medium, record.campaign], [source, medium, campaign]);
+    assert.equal(record.landing_path, '/cities/eagan/');
+    assert.equal(record.reported, false);
+    markVisitReported(entry.view);
+    const next = displayPage('', entry.view.location.href, '/quote/', storage);
+    prior = captureAttribution(next.view);
+    assert.equal(prior.session_id, record.session_id);
+    assert.equal(prior.landing_path, record.landing_path);
+    assert.equal(prior.reported, true);
+  }
+});
+
+test('redirect attribution survives repeated captures and a restored page cannot replay a stale referrer', () => {
+  const storage = new Map();
+  const original = displayPage('', 'https://www.google.com/', '/', storage);
+  const initial = captureAttribution(original.view, 1000);
+  const path = '/cities/apple-valley/';
+  storage.set('dv_city_entry', JSON.stringify({ engine: 'bing', path, at: Date.now() }));
+  markVisitReported(original.view);
+  const redirect = displayPage('', 'https://www.google.com/', path, storage);
+  const landed = captureAttribution(redirect.view, 2000);
+  assert.equal(storage.has('dv_city_entry'), false);
+  assert.equal(landed.source, 'bing');
+  assert.notEqual(landed.session_id, initial.session_id);
+  const repeated = captureAttribution(redirect.view, 3000);
+  assert.equal(repeated.session_id, landed.session_id);
+  assert.equal(repeated.source, 'bing');
+  const ad = displayPage('?gclid=Private', '', '/pricing/', storage);
+  const paid = captureAttribution(ad.view, 4000);
+  markVisitReported(redirect.view);
+  const restored = captureAttribution(original.view, 5000);
+  assert.equal(restored.session_id, paid.session_id);
+  assert.equal(restored.reported, false);
+  assert.equal(restored.medium, 'paid');
+  assert.equal(restored.landing_path, '/pricing/');
+  const expired = captureAttribution(original.view, 2_000_000);
+  assert.notEqual(expired.session_id, restored.session_id);
+  assert.equal(expired.source, 'direct');
 });
 
 test('each displayed document sends one view, keeping acquisition and page paths distinct across a tab', async () => {
