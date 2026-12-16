@@ -200,7 +200,7 @@ export function initQuoteForm(root = document) {
     field('name').focus();
   });
 
-  form.addEventListener('focusin', () => {
+  form.addEventListener('input', () => {
     if (!started) { started = true; track('quote_form_started', { step: 'full' }); }
   });
   for (const name of fieldNames.filter((name) => name !== 'photos')) {
@@ -267,7 +267,8 @@ export function initQuoteForm(root = document) {
         photoNotice.textContent = '';
         fieldNames.forEach((name) => setFieldError(name, ''));
         setStatus('success', 'Your quote request was received. We will text you the total price and available pickup windows. You approve the price before confirming pickup; this request does not reserve an appointment.');
-        track('quote_form_submitted', { step: 'full', delivery: 'received' });
+        started = false;
+        if (result.duplicate !== true) track('quote_form_submitted', { step: 'full', delivery: 'received' });
       } else {
         setStatus('error', quoteFailureMessage(response.status, typeof result?.error === 'string' ? result.error : ''));
         const partial = result?.received === true || /request was received.*not every photo/i.test(result?.error || '');

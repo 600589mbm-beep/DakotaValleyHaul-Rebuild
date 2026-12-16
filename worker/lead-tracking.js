@@ -5,6 +5,7 @@ import { counties } from '../src/data/counties.js';
 import { guides } from '../src/data/allGuides.js';
 
 const RETENTION_SECONDS = 400 * 24 * 60 * 60;
+const CONTACT_LABELS = { phone_click: 'Phone link clicks', sms_click: 'Text link clicks', quote_form_started: 'Quote form starts' };
 const STATUS_LABELS = { received: 'Quote received', quoted: 'Price sent', confirmed: 'Pickup confirmed', completed: 'Job completed', closed: 'Closed without pickup' };
 const MONTH_PATTERN = /^20\d\d-(?:0[1-9]|1[0-2])$/;
 const monthNow = () => new Date().toISOString().slice(0, 7);
@@ -72,6 +73,16 @@ export async function recordVisit(request, env) {
   const input = JSON.parse(text);
   const isVisit = input?.event === 'visit';
   const uuid = value => typeof value === 'string' && ID_PATTERN.test(value);
+  if (typeof input?.event === 'string' && Object.hasOwn(CONTACT_LABELS, input.event)) {
+    if (!uuid(input.action_id)) throw new Error('Invalid action');
+    const { source, medium, campaign } = cleanAttribution(input);
+    // Repeated delivery uses the same key. Never attach addresses, destinations,
+    // session IDs, form fields or lead references to a contact event.
+    await env.LEAD_STORE.put(`action:${monthNow()}:${input.action_id}`, '1', {
+      expirationTtl: RETENTION_SECONDS, metadata: { event: input.event, source, medium, campaign },
+    });
+    return { recorded: true };
+  }
   if ((!isVisit && input?.event !== 'pageview') || !uuid(input.session_id)) throw new Error('Invalid event');
   // An older site build can still send a session without a view ID.
   const legacy = isVisit && input.view_id === undefined;
@@ -139,6 +150,7 @@ function countTraffic(counts, row) {
 export async function leadReport(env, month) {
   if (!MONTH_PATTERN.test(month)) return 'Use /leadreport or /leadreport YYYY-MM.';
   const visits = trafficCounts(), views = trafficCounts();
+  const actions = new Map(Object.keys(CONTACT_LABELS).map(event => [event, trafficCounts()]));
   const leads = [], landings = new Map(), starts = new Map();
   const increment = (map, key) => map.set(key, (map.get(key) || 0) + 1);
   let legacy = 0;
@@ -153,6 +165,10 @@ export async function leadReport(env, month) {
       else legacy++;
     }),
     scanMetadata(env.LEAD_STORE, `pageview:${month}:`, addView),
+    scanMetadata(env.LEAD_STORE, `action:${month}:`, row => {
+      const counts = actions.get(row.event);
+      if (counts) countTraffic(counts, row);
+    }),
     scanMetadata(env.LEAD_STORE, `lead-month:${month}:`, row => leads.push(row)),
   ]);
   const top = [...landings].sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -175,6 +191,12 @@ export async function leadReport(env, month) {
     ...(legacy ? [`Partial coverage: ${legacy} sessions lack pageview tracking. Historical views cannot be reconstructed.`] : []),
     ...(top.length ? ['Organic pageviews by session landing page (top 5)', ...top.map(([path, n]) => `${n}  ${path}`)] : []),
     ...(spikes.length ? [`Review: ${spikes.length} minutes with 20+ session starts. Peak ${spikes[0][1]} at ${month}-${spikes[0][0].replace('T', ' ')} UTC. Included in totals.`] : []),
+    '',
+    'Website actions (each click or form start counts)',
+    ...(month <= '2026-12' ? ['Tracking for these actions and the tagged profile link began December 16, 2026.'] : []),
+    ...Array.from(actions, ([event, counts]) =>
+      `${CONTACT_LABELS[event]}: ${counts.total} (${counts.google + counts.bing} from organic search) · ${counts.profile} from tagged profile`),
+    'Clicks cannot confirm that a call connected or a message was sent.',
     '',
     `Quote requests received: ${leads.length}`,
     `From tagged Business Profile sessions: ${profileLeads.length}`,

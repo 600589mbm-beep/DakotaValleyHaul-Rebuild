@@ -91,6 +91,9 @@ for (const route of ['/', '/quote/']) {
   assert.match(html, /Photos are used solely to calculate your written quote and are not shared publicly\./);
 }
 assert.match(homepage, /href="#quote">Get a Web Quote/);
+assert.match(homepage, /href="#quote">Get a Quote<\/a>/, 'mobile shortcut stays on the in-progress form');
+assert.ok(homepage.includes('trustbar-item trustbar-rating'), 'the homepage links to verified customer reviews');
+assert.ok(!homepage.includes('aria-hidden="true">★★★★★'), 'no hardcoded perfect aggregate rating');
 for (const citySlug of ['eagan', 'apple-valley', 'edina']) {
   const html = await page(`/cities/${citySlug}/`);
   assert.match(html, /class="skip-to-quote" href="\/quote\/#quote">Skip to quote form/);
