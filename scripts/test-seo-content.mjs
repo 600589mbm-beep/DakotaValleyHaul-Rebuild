@@ -108,12 +108,17 @@ test('South Metro links resolve and anonymized local records are restricted to 2
       assert.ok(citiesForGuide(scenario.guide).includes(slug));
     }
   }
+  assert.ok(localJobRecords.eagan.length >= 5);
+  assert.ok(localJobRecords['apple-valley'].length >= 5);
+  assert.ok(localJobRecords.burnsville.length >= 3);
   for (const city of southMetroCities) {
     assert.ok(localJobRecords[city]?.length, city);
+    assert.equal(new Set(localJobRecords[city].map(job => `${job.month}: ${job.title}`)).size, localJobRecords[city].length, 'Unique job records');
     for (const job of localJobRecords[city]) {
       assert.match(job.month, /^(January|February|March|April|May|June|July|August|September|October|November|December) 2026$/);
       assert.ok(services[job.service], job.service);
       assert.match(job.status, /documented$/);
+      if (/booking|dispatch/i.test(job.status)) assert.match(job.summary, /Completion is not recorded\./, 'Do not present a booking or dispatch as completed');
       assert.doesNotMatch(JSON.stringify(job), /\$\d|https?:|\b\d{3}[- ]\d{3}[- ]\d{4}\b/i, 'No individual pricing, private source URLs or phone numbers');
     }
   }
