@@ -16,7 +16,7 @@ const {
   showHeading = true,
   expanded = false,
 } = Astro.props;
-const featuredCitySlugs = ['eagan', 'apple-valley', 'burnsville', 'minneapolis', 'st-paul', 'bloomington', 'edina', 'maple-grove', 'woodbury'];
+const featuredCitySlugs = ['eagan', 'apple-valley', 'burnsville', 'lakeville', 'rosemount', 'inver-grove-heights', 'minneapolis', 'st-paul', 'bloomington', 'edina', 'maple-grove', 'woodbury'];
 const cityEntries = Object.entries(cities).sort(([, a], [, b]) => a.name.localeCompare(b.name));
 const inputId = `${id}-search-input`;
 const listId = `${id}-cities-list`;

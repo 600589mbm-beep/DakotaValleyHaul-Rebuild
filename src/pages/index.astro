@@ -15,7 +15,7 @@ import HeavyItems from '../components/HeavyItems.astro';
 import { cities } from '../data/cities.js';
 import { services } from '../data/services.js';
 import { counties } from '../data/counties.js';
-import { guides } from '../data/guides.js';
+import { guides } from '../data/allGuides.js';
 import { southMetroCities } from '../data/southMetroContent.js';
 import { iconForService, startingPriceForService } from '../data/serviceIcons.js';
 import { PRICE_FLOOR_DETAIL } from '../data/pricing.js';
@@ -42,6 +42,22 @@ const faqs = [
   { q: 'What items do you remove?', a: 'Furniture, appliances, mattresses, yard waste, construction debris, exercise equipment, office furniture, and general household items. Larger jobs such as hot tubs and estate cleanouts are quoted from photos.' },
   { q: 'What items do you not accept?', a: 'For safety and legal reasons, hazardous waste, medical waste, asbestos, biological waste, and explosives are not accepted. Text a photo first when you are unsure.' },
   { q: 'Do you recycle or donate items?', a: 'Yes. Usable furniture and household goods are routed to donation partners when practical, while electronics, mattresses, metal, and compostable material are sent to appropriate recycling or processing facilities.' },
+];
+
+// Local questions people search before booking, then the general how-to guides.
+const homeGuideSlugs = [
+  'mattress-disposal-eagan-dakota-county',
+  'furniture-couch-disposal-dakota-county',
+  'appliance-disposal-apple-valley-dakota-county',
+  'dakota-county-dump-transfer-station-guide',
+  'yard-waste-disposal-dakota-county',
+  'electronics-tv-recycling-dakota-county',
+  'bulky-item-pickup-dakota-county',
+  'junk-removal-cost-minnesota',
+  'get-rid-of-mattress-minnesota',
+  'get-rid-of-old-appliances-minnesota',
+  'garage-cleanout-checklist',
+  'what-junk-removal-wont-take',
 ];
 
 const businessId = `${site}/#business`;
@@ -328,8 +344,8 @@ const homepageSchema = {
         <p class="section-copy">Learn where common items can go, how responsible disposal works, and how to prepare for a faster cleanout.</p>
       </div>
       <div class="city-grid">
-        {Object.entries(guides).map(([slug, guide]) => (
-          <a href={`/guides/${slug}/`} class="city-link" data-track="guide_click">{guide.shortTitle}</a>
+        {homeGuideSlugs.map((slug) => (
+          <a href={`/guides/${slug}/`} class="city-link" data-track="guide_click">{guides[slug].shortTitle}</a>
         ))}
         <a href="/guides/" class="city-link">All guides</a>
       </div>
