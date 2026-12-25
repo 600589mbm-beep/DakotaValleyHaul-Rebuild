@@ -1,4 +1,4 @@
-// Local disposal details checked against the linked public sources on 2026-11-28.
+// Local disposal details checked against the linked public sources on 2026-11-28; Inver Grove Heights, Farmington and Lakeville checked on 2026-12-24.
 export const cityDisposal = {
   eagan: {
     detail: 'Taking a mattress yourself? The Dakota County Recycling Zone in Eagan does not take mattresses or box springs. Check Certified Recycling in Burnsville or Dakota Area Transfer in Rosemount, and confirm current fees, hours and whether they’ll take each piece before loading.',
@@ -27,5 +27,26 @@ export const cityDisposal = {
     sourceUrl: 'https://www.edinamn.gov/222/Recycling',
     guideLabel: 'Hennepin County: TV and computer drop-off',
     guideUrl: 'https://www.hennepincounty.gov/green-disposal-guide/tvs-computer-monitors-laptops',
+  },
+  "inver-grove-heights": {
+    "detail": "Inver Grove Heights provides a list of licensed trash and recycling haulers for residents to arrange service directly. Ask your existing hauler about special collection for furniture or other bulky items, including fees and staging requirements. For a separate staged-load quote, identify all the items and their access conditions.",
+    "sourceLabel": "City of Inver Grove Heights: licensed trash and recycling haulers",
+    "sourceUrl": "https://www.ighmn.gov/173/Trash-and-Recycling",
+    "guideLabel": "Compare Dakota County bulky-item pickup options",
+    "guideUrl": "/guides/bulky-item-pickup-dakota-county/"
+  },
+  "farmington": {
+    "detail": "Farmington identifies Dick’s Sanitation as its contracted regular trash and recycling hauler. Contact the hauler for questions about bulky-item collection or regular collection service. For television, mattress and other specialty disposal questions, review the city and county guidance first and confirm accepted items and fees.",
+    "sourceLabel": "City of Farmington: Trash & Recycling",
+    "sourceUrl": "https://www.farmingtonmn.gov/318/Trash-Recycling",
+    "guideLabel": "Compare Dakota County bulky-item pickup options",
+    "guideUrl": "/guides/bulky-item-pickup-dakota-county/"
+  },
+  "lakeville": {
+    "detail": "Lakeville publishes a list of licensed waste haulers. Ask your existing hauler about scheduling and costs for furniture, mattresses or appliances before staging anything for collection. For a cooling appliance, confirm specialized acceptance and handling requirements before choosing a drop-off or pickup option.",
+    "sourceLabel": "City of Lakeville: Waste Haulers",
+    "sourceUrl": "https://www.lakevillemn.gov/631/Waste-Haulers",
+    "guideLabel": "Read the Dakota County freezer and refrigerator disposal guide",
+    "guideUrl": "/guides/refrigerator-freezer-dehumidifier-disposal-dakota-county/"
   },
 };

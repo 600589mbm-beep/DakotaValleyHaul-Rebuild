@@ -1,6 +1,6 @@
-// Editorial content for the three South Metro city hubs.
+// Editorial content for the six South Metro city hubs.
 // Scenarios below describe how to prepare a pickup, not completed jobs or local demand statistics.
-export const southMetroCities = ['eagan', 'apple-valley', 'burnsville'];
+export const southMetroCities = ['eagan', 'apple-valley', 'burnsville', 'inver-grove-heights', 'farmington', 'lakeville'];
 
 export const southMetroContent = {
   eagan: {
@@ -83,6 +83,108 @@ export const southMetroContent = {
         guideLabel: 'Downsizing and estate item preparation',
       },
     ],
+  },
+  "inver-grove-heights": {
+    "services": [
+      "single-item-pickup",
+      "furniture-removal",
+      "garage-cleanout",
+      "mattress-removal",
+      "appliance-recycling",
+      "yard-debris"
+    ],
+    "heading": "Plan bulky-item and garage-staged pickup in Inver Grove Heights",
+    "scenarios": [
+      {
+        "title": "Bagged trash and bulky chairs",
+        "text": "List how many bags and bulky pieces need removal. Tell us if bags are especially heavy or contain materials that need separate handling. Send a photo of the authorized outdoor or garage staging area so the crew can review the load in advance.",
+        "service": "single-item-pickup",
+        "guide": "bulky-item-pickup-dakota-county",
+        "guideLabel": "Dakota County bulky-item pickup options"
+      },
+      {
+        "title": "Garage cleanouts near Cahill and North Inver Grove",
+        "text": "Group only the items you want hauled and mark everything that stays. Keep a safe route from the approved staging point to the truck, and flag heavy tools or attached fixtures separately.",
+        "service": "garage-cleanout",
+        "guide": "garage-cleanout-checklist",
+        "guideLabel": "Garage cleanout preparation checklist"
+      },
+      {
+        "title": "Couches, chairs and bedroom furniture",
+        "text": "Photograph each large piece and note whether it can be separated safely. Ask your building manager about shared driveway or parking area staging if applicable. The written quote covers the listed and accepted items.",
+        "service": "furniture-removal",
+        "guide": "furniture-couch-disposal-dakota-county",
+        "guideLabel": "Furniture disposal and donation options"
+      }
+    ]
+  },
+  "farmington": {
+    "services": [
+      "furniture-removal",
+      "mattress-removal",
+      "electronics-removal",
+      "yard-debris",
+      "garage-cleanout",
+      "single-item-pickup"
+    ],
+    "heading": "Prepare a Farmington move-out, mattress or yard-debris pickup",
+    "scenarios": [
+      {
+        "title": "Move-out loads and old televisions",
+        "text": "Before moving day, photograph every item in the approved pickup pile and list televisions and other electronics separately. Arrange an outdoor or accessible garage staging point and provide your deadline without assuming same-day availability.",
+        "service": "electronics-removal",
+        "guide": "electronics-tv-recycling-dakota-county",
+        "guideLabel": "Dakota County television and electronics disposal"
+      },
+      {
+        "title": "Couches, mattresses and extra project materials",
+        "text": "List each mattress, bed foundation and furniture piece individually. If you add a carpet roll or other debris after requesting the quote, send an updated photo and request written confirmation of the changed load.",
+        "service": "mattress-removal",
+        "guide": "get-rid-of-mattress-minnesota",
+        "guideLabel": "Minnesota mattress disposal options"
+      },
+      {
+        "title": "Seasonal brush in Farmington",
+        "text": "For brush staged near North Creek or elsewhere in Farmington, show the pile from more than one angle and include branch lengths. Keep treated lumber, soil and other materials separate so acceptance can be confirmed before pickup.",
+        "service": "yard-debris",
+        "guide": "yard-waste-disposal-dakota-county",
+        "guideLabel": "Dakota County yard-waste disposal guide"
+      }
+    ]
+  },
+  "lakeville": {
+    "services": [
+      "mattress-removal",
+      "appliance-recycling",
+      "garage-cleanout",
+      "furniture-removal",
+      "single-item-pickup",
+      "electronics-removal"
+    ],
+    "heading": "Arrange mattress, freezer and garage pickup in Lakeville",
+    "scenarios": [
+      {
+        "title": "Mattress and box spring pickup",
+        "text": "Tell us bed sizes, number of foundations and whether a frame is included. If you are staging a load on a Lakeville driveway, confirm that the pieces can be placed there safely and that the truck has access.",
+        "service": "mattress-removal",
+        "guide": "get-rid-of-mattress-minnesota",
+        "guideLabel": "Mattress disposal alternatives in Minnesota"
+      },
+      {
+        "title": "Old chest freezers and refrigerators",
+        "text": "If a freezer stops working, remove contents safely and arrange qualified disconnection. Send a photo showing its size, type and accessible staging point before confirming a pickup. Do not assume that every drop-off facility accepts cooling appliances.",
+        "service": "appliance-recycling",
+        "guide": "refrigerator-freezer-dehumidifier-disposal-dakota-county",
+        "guideLabel": "Freezer and refrigerator disposal requirements"
+      },
+      {
+        "title": "Garage loads and household upgrades",
+        "text": "For a cleanout near Antlers Park or Orchard Lake, separate accepted freestanding furniture and boxes from shelving or tools you are keeping. Show the whole load and note any unusually heavy pieces or narrow driveway access.",
+        "service": "garage-cleanout",
+        "guide": "garage-cleanout-checklist",
+        "guideLabel": "Garage cleanout checklist"
+      }
+    ]
   },
 };
 
@@ -212,5 +314,59 @@ export const localJobRecords = {
       takeaway: "Include mattress size and a safe staging location in your written photo-quote request.",
       service: "mattress-removal",
     },
+  ],
+  "inver-grove-heights": [
+    {
+      "month": "December 2026",
+      "status": "Accepted dispatch documented",
+      "title": "Bagged trash and gaming chair booking",
+      "summary": "A customer requested removal of four large heavy trash bags and a gaming chair, sent photos and accepted the written quote. The business later notified the customer that the driver was on the way. Completion is not recorded.",
+      "takeaway": "Show both the bags and the chair, identify any unusually heavy items, and confirm the agreed loading point.",
+      "service": "junk-pickup"
+    }
+  ],
+  "farmington": [
+    {
+      "month": "July 2026",
+      "status": "Post-service follow-up documented",
+      "title": "Move-out junk and television pickup",
+      "summary": "A customer moving out sent a photo and listed a television in addition to the junk load. The customer accepted the proposed pickup, the business provided a crew timing update and sent a post-service follow-up that afternoon.",
+      "takeaway": "Include electronics in the inventory and share the move-out deadline and authorized staging location before booking.",
+      "service": "electronics-removal"
+    },
+    {
+      "month": "September 2026",
+      "status": "Accepted dispatch documented",
+      "title": "Couch, twin mattresses and carpet roll booking",
+      "summary": "A customer agreed to a next-morning pickup for a couch and two twin mattresses. The customer asked to add a carpet roll and the business confirmed the addition and notified them that the driver was en route. Completion is not recorded.",
+      "takeaway": "Send a new photo and ask for an updated written quote if the approved load changes.",
+      "service": "mattress-removal"
+    }
+  ],
+  "lakeville": [
+    {
+      "month": "June 2026",
+      "status": "Customer-confirmed mattress pickup documented",
+      "title": "Driveway mattress pickup",
+      "summary": "A customer arranged driveway staging for a queen mattress and box spring and the business confirmed the planned pickup. In a later follow-up, the customer confirmed that the business had picked up a mattress. The record does not separately establish the final list of removed pieces or the disposal destination.",
+      "takeaway": "Confirm each piece to be collected and check that the pickup location and item sizes match the quote.",
+      "service": "mattress-removal"
+    },
+    {
+      "month": "August 2026",
+      "status": "Confirmed booking documented",
+      "title": "Nonworking chest freezer booking",
+      "summary": "A customer sent a photo of a small chest freezer that no longer worked and accepted an evening pickup appointment. Completion is not recorded.",
+      "takeaway": "Identify the appliance and its condition, arrange qualified disconnection and confirm an accessible staging point.",
+      "service": "appliance-recycling"
+    },
+    {
+      "month": "September 2026",
+      "status": "Confirmed booking documented",
+      "title": "Staged queen and full-size bed items",
+      "summary": "A customer requested the removal of queen and full-size bed items, accepted the proposed appointment and later confirmed the items were staged on the driveway. Completion is not recorded.",
+      "takeaway": "List mattresses, bases and frames separately, and prepare the safe loading point before your scheduled window.",
+      "service": "mattress-removal"
+    }
   ],
 };
