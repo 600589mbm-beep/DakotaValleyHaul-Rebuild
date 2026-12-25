@@ -4,6 +4,8 @@ The Eagan, Apple Valley, Burnsville, Inver Grove Heights, Farmington and Lakevil
 
 Gallery photos are real business-provided images without recorded city or capture date; do not infer either from a filename or which city page shows it. Do not associate them with these 2026 cases unless the owner confirms the match.
 
+Each record also appears on that city's page for its `service` (for example `/cities/eagan/mattress-removal/`), with the same status label. `junk-pickup` records stay on the city hub only.
+
 ## Publishing future city-specific completed jobs
 
 Before publishing a completed case study, confirm with a completed-job record or the owner:

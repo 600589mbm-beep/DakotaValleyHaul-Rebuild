@@ -9,6 +9,8 @@ import { cities, getCitySlugs } from '../../../data/cities.js';
 import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../../data/services.js';
 import { businessNode, SITE } from '../../../data/schemaBusiness.js';
 import { pickPhotos, buildAlt } from '../../../data/photos.js';
+import { localJobRecords } from '../../../data/southMetroContent.js';
+import { photoSrcset } from '../../../lib/photo-srcset.js';
 import {
   comboIntro,
   comboLocalNotes,
@@ -50,7 +52,9 @@ const quoteForm = `/quote/?city=${encodeURIComponent(city.name)}`;
 
 const otherServices = Object.entries(services).filter(([slug]) => slug !== serviceSlug && slug !== 'junk-pickup');
 const otherCities = nearestCities(citySlug, 12).map((slug) => [slug, cities[slug]]);
+const jobRecords = (localJobRecords[citySlug] || []).filter((job) => job.service === serviceSlug);
 const heroPhoto = pickPhotos(serviceSlug, 1)[0];
+const heroSrcset = await photoSrcset(heroPhoto, [480, 800, 1200, 1600]);
 const serviceLabel = (slug, item) => slug === 'junk-pickup' ? 'Junk removal' : item.name;
 
 const schema = {
@@ -123,6 +127,8 @@ const schema = {
     <figure class="city-hero-image">
       <img
         src={heroPhoto.src}
+        srcset={heroSrcset}
+        sizes="(max-width: 1212px) calc(100vw - 32px), 1180px"
         width={heroPhoto.width}
         height={heroPhoto.height}
         alt={buildAlt(heroPhoto.desc, city.name, displayServiceName)}
@@ -149,6 +155,26 @@ const schema = {
       </div>
       <p class="section-copy">{isSpecialty ? SPECIALTY_POLICY : PICKUP_REQUIREMENTS}</p>
     </section>
+
+    {jobRecords.length > 0 && (
+      <section class="section" aria-labelledby="local-job-records" data-local-job-records>
+        <div class="section-head"><div>
+          <h2 id="local-job-records">2026 {displayServiceName.toLowerCase()} records from {city.name}</h2>
+          <p class="section-copy">Anonymized from our 2026 business text messages. Each card says what is documented: a booking or dispatch does not prove that a pickup was completed.</p>
+        </div></div>
+        <div class="city-service-grid">
+          {jobRecords.map((job) => (
+            <article class="city-service-card">
+              <p class="section-kicker">{job.month} · {job.status}</p>
+              <h3>{job.title}</h3>
+              <p>{job.summary}</p>
+              <p><strong>Planning a similar pickup?</strong> {job.takeaway}</p>
+            </article>
+          ))}
+        </div>
+        <p class="section-copy"><a href={`/cities/${citySlug}/#local-job-records`}>All {city.name} pickup records</a></p>
+      </section>
+    )}
 
     <section class="section">
       <div class="section-head">
