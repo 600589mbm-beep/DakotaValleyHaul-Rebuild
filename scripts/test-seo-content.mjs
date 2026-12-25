@@ -96,7 +96,7 @@ test('South Metro links resolve and anonymized local records are restricted to 2
   const { southMetroCities, southMetroContent, citiesForGuide, localJobRecords } = await import('../src/data/southMetroContent.js');
   const { guides } = await import('../src/data/allGuides.js');
   const { cityDisposal } = await import('../src/data/cityDisposal.js');
-  assert.deepEqual(southMetroCities, ['eagan', 'apple-valley', 'burnsville']);
+  assert.deepEqual(southMetroCities, ['eagan', 'apple-valley', 'burnsville', 'inver-grove-heights', 'farmington', 'lakeville']);
   for (const slug of southMetroCities) {
     const local = southMetroContent[slug];
     assert.ok(cities[slug] && cityDisposal[slug], slug);
@@ -111,6 +111,9 @@ test('South Metro links resolve and anonymized local records are restricted to 2
   assert.ok(localJobRecords.eagan.length >= 5);
   assert.ok(localJobRecords['apple-valley'].length >= 5);
   assert.ok(localJobRecords.burnsville.length >= 3);
+  assert.ok(localJobRecords['inver-grove-heights'].length >= 1);
+  assert.ok(localJobRecords.farmington.length >= 2);
+  assert.ok(localJobRecords.lakeville.length >= 3);
   for (const city of southMetroCities) {
     assert.ok(localJobRecords[city]?.length, city);
     assert.equal(new Set(localJobRecords[city].map(job => `${job.month}: ${job.title}`)).size, localJobRecords[city].length, 'Unique job records');

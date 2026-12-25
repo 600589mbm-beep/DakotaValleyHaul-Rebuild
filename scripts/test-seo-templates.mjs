@@ -95,7 +95,7 @@ assert.match(homepage, /href="#quote">Get a Web Quote/);
 assert.match(homepage, /href="#quote">Get a Quote<\/a>/, 'mobile shortcut stays on the in-progress form');
 assert.ok(homepage.includes('trustbar-item trustbar-rating'), 'the homepage links to verified customer reviews');
 assert.ok(!homepage.includes('aria-hidden="true">★★★★★'), 'no hardcoded perfect aggregate rating');
-for (const citySlug of ['eagan', 'apple-valley', 'burnsville', 'edina']) {
+for (const citySlug of ['eagan', 'apple-valley', 'burnsville', 'inver-grove-heights', 'farmington', 'lakeville', 'edina']) {
   const html = await page(`/cities/${citySlug}/`);
   assert.match(html, /class="skip-to-quote" href="\/quote\/#quote">Skip to quote form/);
   assert.match(html, /id="city-disposal-heading"/, `${citySlug}: has city-specific disposal options`);
