@@ -5,6 +5,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import ServiceAreaFinder from '../components/ServiceAreaFinder.astro';
 import { businessNode, BUSINESS_ID, SITE } from '../data/schemaBusiness.js';
 import { COVERAGE_POLICY, PICKUP_SCOPE } from '../data/servicePolicy.js';
+import { cities } from '../data/cities.js';
+import { southMetroCities } from '../data/southMetroContent.js';
 
 const canonical = `${SITE}/service-areas/`;
 const schema = {
@@ -47,6 +49,18 @@ const schema = {
           <a class="button primary" href="#areas">Find your city or ZIP</a>
           <a class="button secondary" href="/quote/">Get a Quote</a>
         </div>
+      </div>
+    </section>
+
+    <section class="section city-locale" aria-labelledby="south-metro-city-heading" data-south-metro-links>
+      <div class="section-head"><div>
+        <h2 id="south-metro-city-heading">Junk removal in the South Metro</h2>
+        <p class="section-copy">Choose your pickup city for local services, disposal options and photo-quote instructions.</p>
+      </div></div>
+      <div class="city-grid">
+        {southMetroCities.map(citySlug => (
+          <a class="city-link" href={`/cities/${citySlug}/`}>Junk removal in {cities[citySlug].name}, MN</a>
+        ))}
       </div>
     </section>
 

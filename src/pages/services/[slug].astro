@@ -9,6 +9,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../data/services.js';
 import { businessNode } from '../../data/schemaBusiness.js';
 import { cities } from '../../data/cities.js';
+import { southMetroCities } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
 import { serviceAngles, faqSchema } from '../../data/comboContent.js';
 
@@ -24,7 +25,7 @@ const phoneDisplay = '(952) 232-5107';
 const smsLink = 'sms:+19522325107';
 const canonical = `https://dakotavalleyjunkremovalservice.com/services/${slug}/`;
 const ctaSms = `${smsLink}?&body=${encodeURIComponent(`${service.name} request.\nPlease send photos and item details.`)}`;
-const popularCities = Object.entries(cities).slice(0, 12);
+const popularCities = [...southMetroCities.map(key => [key, cities[key]]), ...Object.entries(cities).filter(([key]) => !southMetroCities.includes(key))].slice(0, 12);
 const heroPhoto = pickPhotos(slug, 1)[0];
 const isSpecialty = isSpecialtyService(slug);
 
@@ -174,7 +175,7 @@ const schema = {
       </div></div>
       <div class="city-grid">
         {popularCities.map(([sl, c]) => (
-          <a href={cityServicePath(sl, slug)} class="city-link">{c.name}</a>
+          <a href={cityServicePath(sl, slug)} class="city-link">{service.name} in {c.name}</a>
         ))}
         <a href="/service-areas/" class="city-link">See all service areas</a>
       </div>

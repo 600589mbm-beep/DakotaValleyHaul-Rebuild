@@ -9,9 +9,9 @@ export const cities = {
     county: 'Dakota County',
     intro:
       "Dakota Valley Junk Removal provides paid junk pickup in Apple Valley, MN, including Downtown Apple Valley and Cobblestone Lake. We pick up furniture, mattresses, appliances and yard debris approved in your written photo quote. Stage items safely at the curb, in the driveway or in an accessible garage; we do not carry items out of living areas, basements or upstairs rooms. Send photos of the items and access path so we can confirm what we can take and provide the total price. You approve the price before we confirm a pickup window.",
-    metaTitle: "Junk Removal Apple Valley MN | Dakota Valley",
+    metaTitle: "Junk Removal Apple Valley, MN | Dakota Valley",
     metaDescription:
-      "Paid junk removal in Apple Valley, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
+      "Apple Valley junk removal for garage clutter, furniture and old appliances. Eligible staged pickups have an $85 minimum. Send photos for a written quote.",
     neighborhoods: [
       'Downtown Apple Valley',
       'Cobblestone Lake',
@@ -302,10 +302,10 @@ export const cities = {
     name: 'Burnsville',
     county: 'Dakota County',
     intro:
-      "Trading in a washer or dryer near Crystal Lake in Burnsville? Tell us which appliances the retailer will take and which are left for pickup. Send photos of the remaining units and arrange for a qualified person to disconnect them before staging.",
-    metaTitle: "Junk Removal Burnsville MN | Dakota Valley",
+      "Dakota Valley Junk Removal offers paid pickup of furniture, mattresses, appliances and staged cleanout items in Burnsville, MN, including Crystal Lake, River Hills and the Burnhaven area. Send photos of the complete load and safe curbside, driveway or accessible-garage staging area for a written price. Approve the quote before confirming an available pickup window.",
+    metaTitle: "Junk Removal Burnsville, MN | Dakota Valley",
     metaDescription:
-      "Paid junk removal in Burnsville, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
+      "Burnsville junk removal for bulky furniture, mattresses and appliances. Eligible staged pickups have an $85 minimum. Get a written price from photos.",
     neighborhoods: [
       'Downtown Burnsville',
       'Crystal Lake',
@@ -387,9 +387,9 @@ export const cities = {
     county: 'Dakota County',
     intro:
       "Dakota Valley Junk Removal provides paid junk pickup in Eagan, MN, including Cedar Grove and Pilot Knob. Need mattress disposal, furniture removal, appliance pickup or yard debris hauling? Send photos of the items and access path for an accepted-item review and written price quote. Stage approved items safely at the curb, in the driveway or in an accessible garage; we do not carry items out of living areas, basements or upstairs rooms. You approve the quoted price before we confirm a pickup window.",
-    metaTitle: "Junk Removal Eagan MN | Dakota Valley",
+    metaTitle: "Junk Removal Eagan, MN | Dakota Valley",
     metaDescription:
-      "Paid junk removal in Eagan, MN. Curbside or garage-staged pickup. Get a written photo quote and approve the price before confirming pickup.",
+      "Eagan junk removal for mattresses, furniture, appliances and garage clutter. Eligible staged pickups have an $85 minimum. Get a written photo quote.",
     neighborhoods: [
       'Cedar Grove',
       'Pilot Knob',

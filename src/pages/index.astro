@@ -16,6 +16,7 @@ import { cities } from '../data/cities.js';
 import { services } from '../data/services.js';
 import { counties } from '../data/counties.js';
 import { guides } from '../data/guides.js';
+import { southMetroCities } from '../data/southMetroContent.js';
 import { iconForService, startingPriceForService } from '../data/serviceIcons.js';
 import { PRICE_FLOOR_DETAIL } from '../data/pricing.js';
 import reviewsData from '../data/reviews.json';
@@ -275,6 +276,18 @@ const homepageSchema = {
 
     <ImpactChart />
     <HeavyItems />
+
+    <section class="section city-locale" aria-labelledby="south-metro-city-heading" data-south-metro-links>
+      <div class="section-head"><div>
+        <h2 id="south-metro-city-heading">Junk removal in the South Metro</h2>
+        <p class="section-copy">Choose your pickup city for local services, disposal options and photo-quote instructions.</p>
+      </div></div>
+      <div class="city-grid">
+        {southMetroCities.map(citySlug => (
+          <a class="city-link" href={`/cities/${citySlug}/`}>Junk removal in {cities[citySlug].name}, MN</a>
+        ))}
+      </div>
+    </section>
 
     <ServiceAreaFinder heading="Minnesota coverage with routes that make sense." />
 

@@ -7,7 +7,9 @@ import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { cities, getCitySlugs } from '../../data/cities.js';
 import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
-import { services } from '../../data/services.js';
+import { services, cityServicePath } from '../../data/services.js';
+import { southMetroContent, southMetroCities, verifiedReviewExamples } from '../../data/southMetroContent.js';
+import reviewsData from '../../data/reviews.json';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { cityFaqs, comboLocalNotes, faqSchema } from '../../data/comboContent.js';
@@ -33,6 +35,9 @@ const citySms = `${smsLink}?&body=${encodeURIComponent(`Junk removal quote for $
 const faqs = cityFaqs(city, slug);
 const localDisposal = cityDisposal[slug];
 const specificServices = Object.entries(services).filter(([key]) => key !== 'junk-pickup');
+const local = southMetroContent[slug];
+const featuredServices = local ? local.services.map(key => [key, services[key]]) : specificServices.slice(0, 6);
+const jobExamples = local ? verifiedReviewExamples(reviewsData) : [];
 const mixedLoadNote = comboLocalNotes(city, services['junk-pickup'], slug, 'junk-pickup');
 
 const schema = {
@@ -105,7 +110,7 @@ const schema = {
         loading="eager"
         fetchpriority="high"
       />
-      <figcaption>{describePhoto(heroPhoto)} · Photo supplied by Dakota Valley Junk Removal.</figcaption>
+      <figcaption>{describePhoto(heroPhoto)} · Photo supplied by Dakota Valley Junk Removal.{local && ' Job location not recorded.'}</figcaption>
     </figure>
 
     <section class="section city-services">
@@ -119,7 +124,7 @@ const schema = {
         Request paid pickup of furniture, mattresses, appliances, garage clutter and yard debris in {city.name}, MN. For garage and estate cleanouts, items must be sorted and safely staged before arrival. Send photos to confirm the accepted items, access and disposal needs; the crew loads only the approved staged items.
       </p>
       <div class="city-service-grid">
-        {specificServices.slice(0, 6).map(([sl, s]) => (
+        {featuredServices.map(([sl, s]) => (
           <a href={`/cities/${slug}/${sl}/`} class="city-service-card">
             <span class="city-service-icon"><Icon name={iconForService(sl)} size={22} /></span>
             <h3>{s.name}</h3>
@@ -128,6 +133,25 @@ const schema = {
         ))}
       </div>
     </section>
+
+    {local && (
+      <section class="section" aria-labelledby="local-pickup-planning" data-local-pickup-planning>
+        <div class="section-head"><div>
+          <h2 id="local-pickup-planning">{local.heading}</h2>
+        </div></div>
+        <div class="city-service-grid">
+          {local.scenarios.map(scenario => (
+            <article class="city-service-card">
+              <h3>{scenario.title}</h3>
+              <p>{scenario.text}</p>
+              <p><a href={cityServicePath(slug, scenario.service)}>{services[scenario.service].name} in {city.name}</a></p>
+              <p><a href={`/guides/${scenario.guide}/`}>{scenario.guideLabel}</a></p>
+            </article>
+          ))}
+        </div>
+        <p class="section-copy">Have a mixed load? <a href={`/quote/${slug}/`}>Prepare your {city.name} photo quote</a> or <a href={quoteForm}>send photos for a written price</a>.</p>
+      </section>
+    )}
 
     <section class="section city-locale">
       <div class="section-head">
@@ -170,6 +194,25 @@ const schema = {
       </section>
     )}
 
+    {jobExamples.length > 0 && (
+      <section class="section" aria-labelledby="customer-job-examples" data-review-job-examples>
+        <div class="section-head"><div>
+          <h2 id="customer-job-examples">Real pickups customers have described</h2>
+          <p class="section-copy">These examples come from Dakota Valley Junk Removal’s verified Google reviews. The pickup cities and dates are not recorded in the reviews; these are examples of our work, not claims of completed jobs in {city.name}.</p>
+        </div></div>
+        <div class="city-service-grid">
+          {jobExamples.map(example => (
+            <article class="city-service-card">
+              <h3>{example.title}</h3>
+              <p>{example.summary}</p>
+              <p><a href={cityServicePath(slug, example.service)}>Plan a similar pickup in {city.name}</a></p>
+            </article>
+          ))}
+        </div>
+        <p class="section-copy"><a href="/reviews/">Read the original customer reviews</a>.</p>
+      </section>
+    )}
+
     {CITY_TESTIMONIALS_ENABLED && city.testimonial && (
       <section class="section city-testimonial">
         <blockquote>
@@ -189,7 +232,7 @@ const schema = {
           <h2>A closer look at our work.</h2>
         </div>
       </div>
-      <p class="section-copy" data-photo-provenance>These photos come from Dakota Valley Junk Removal’s job collection. For service in {city.name}, send photos of your own items for a written quote.</p>
+      <p class="section-copy" data-photo-provenance>These photos come from Dakota Valley Junk Removal’s job collection. {local && 'Individual job locations and dates were not supplied.'} For service in {city.name}, send photos of your own items for a written quote.</p>
       <div class="city-gallery-grid">
         {galleryPhotos.map((p) => (
           <figure>
@@ -271,6 +314,22 @@ const schema = {
         ))}
       </div>
     </section>
+
+    {local && (
+      <section class="section city-locale" aria-labelledby="nearby-pickup-cities">
+        <div class="section-head"><div>
+          <h2 id="nearby-pickup-cities">Pickup in nearby South Metro cities</h2>
+          <p class="section-copy">If your pickup address is in a neighboring city, see the local staging, disposal and quote information for that community.</p>
+        </div></div>
+        <div class="city-grid">
+          {southMetroCities.filter(citySlug => citySlug !== slug).map(citySlug => (
+            <a class="city-link" href={`/cities/${citySlug}/`}>Junk removal in {cities[citySlug].name}</a>
+          ))}
+          <a class="city-link" href="/counties/dakota-county/">Dakota County junk removal</a>
+          <a class="city-link" href="/service-areas/">All service areas</a>
+        </div>
+      </section>
+    )}
 
     <section class="section city-cta">
       <div>

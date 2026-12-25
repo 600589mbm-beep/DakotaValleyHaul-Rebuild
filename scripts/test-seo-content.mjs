@@ -91,3 +91,25 @@ test('city guidance stays specific to the service and city beyond the city name'
   }
   assert.equal(notes.size, cityEntries.length * serviceEntries.length);
 });
+
+test('South Metro city planning links resolve and completed-job summaries are evidence-gated', async () => {
+  const { southMetroCities, southMetroContent, citiesForGuide, verifiedReviewExamples } = await import('../src/data/southMetroContent.js');
+  const { guides } = await import('../src/data/allGuides.js');
+  const { cityDisposal } = await import('../src/data/cityDisposal.js');
+  const reviews = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../src/data/reviews.json', import.meta.url), 'utf8'));
+  assert.deepEqual(southMetroCities, ['eagan', 'apple-valley', 'burnsville']);
+  for (const slug of southMetroCities) {
+    const local = southMetroContent[slug];
+    assert.ok(cities[slug] && cityDisposal[slug], slug);
+    assert.equal(new Set(local.services).size, 6);
+    for (const service of local.services) assert.ok(services[service] && service !== 'junk-pickup', service);
+    for (const scenario of local.scenarios) {
+      assert.ok(services[scenario.service], scenario.service);
+      assert.ok(guides[scenario.guide], scenario.guide);
+      assert.ok(citiesForGuide(scenario.guide).includes(slug));
+    }
+  }
+  assert.ok(verifiedReviewExamples(reviews).length <= 2);
+  assert.deepEqual(verifiedReviewExamples({ source: 'verified-third-party', reviews: [] }), []);
+  assert.deepEqual(verifiedReviewExamples({ ...reviews, source: 'unverified' }), []);
+});
