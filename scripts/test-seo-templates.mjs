@@ -160,9 +160,8 @@ for (const countySlug of Object.keys(counties)) {
 }
 console.log(`SEO templates passed: ${count} pages use the shared business entity, ${Object.keys(cities).length} city quote pages have incoming city links, authentic photo galleries and their sitemap agree, and ${specialtyCount} specialty pages use project pricing.`);
 
-const { southMetroCities, southMetroContent, verifiedReviewExamples } = await import('../src/data/southMetroContent.js');
+const { southMetroCities, southMetroContent, localJobRecords } = await import('../src/data/southMetroContent.js');
 const { guides } = await import('../src/data/allGuides.js');
-const verifiedReviews = JSON.parse(await readFile('src/data/reviews.json', 'utf8'));
 const serviceAreasHtml = await page('/service-areas/');
 for (const slug of southMetroCities) {
   const route = `/cities/${slug}/`;
@@ -174,11 +173,15 @@ for (const slug of southMetroCities) {
   assert.match(html, /data-local-pickup-planning/);
   assert.match(html, /Job location not recorded/);
   assert.match(html, /Individual job locations and dates were not supplied/);
-  if (verifiedReviewExamples(verifiedReviews).length) {
-    assert.match(html, /data-review-job-examples/);
-    assert.match(html, /not claims of completed jobs in/);
-    assert.match(html, /href="\/reviews\/"/);
-  } else assert.doesNotMatch(html, /data-review-job-examples/);
+  assert.match(html, /data-local-job-records/);
+  assert.match(html, /2026 pickup records from/);
+  assert.match(html, /actual 2026 business text-message records/);
+  for (const job of localJobRecords[slug]) {
+    assert.ok(html.includes(job.month), `${route}: dated job record`);
+    assert.ok(html.includes(job.title), `${route}: matching job title`);
+    assert.ok(html.includes(job.status), `${route}: documented status`);
+  }
+  assert.ok(html.includes('href="/reviews/"'));
   for (const neighbor of southMetroCities.filter(city => city !== slug)) assert.ok(html.includes(`href="/cities/${neighbor}/"`), `${route}: nearby city link`);
   assert.ok(html.includes('href="/counties/dakota-county/"'));
   for (const scenario of southMetroContent[slug].scenarios) {

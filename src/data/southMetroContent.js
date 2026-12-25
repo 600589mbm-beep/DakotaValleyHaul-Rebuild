@@ -90,30 +90,47 @@ export function citiesForGuide(guideSlug) {
   return southMetroCities.filter(city => southMetroContent[city].scenarios.some(scenario => scenario.guide === guideSlug));
 }
 
-// These are company-wide, customer-reported work examples. The actual cities
-// and dates were not provided in the verified review file. Never describe these
-// as Eagan, Apple Valley or Burnsville jobs or associate them with gallery photos.
-// Verify that the underlying review still exists before displaying a summary.
-export const reviewJobExamples = [
-  {
-    author: 'Bryan_Mark Nielsen',
-    match: /garage full of junk/i,
-    title: 'Garage junk pickup',
-    summary: 'A customer reported that a garage full of junk was removed and found the service an affordable alternative to hauling it themselves.',
-    service: 'garage-cleanout',
-  },
-  {
-    author: 'Maggie Hoppe',
-    match: /deep freezer/i,
-    title: 'Deep freezer pickup',
-    summary: 'A customer reported that Dakota Valley picked up an unwanted deep freezer and highlighted the clear communication.',
-    service: 'appliance-recycling',
-  },
-];
-
-export function verifiedReviewExamples(data) {
-  if (data.source !== 'verified-third-party') return [];
-  return reviewJobExamples.filter(example => data.reviews?.some(review =>
-    review.platform === 'google' && review.author === example.author && example.match.test(review.text || '')
-  ));
-}
+// Anonymized local records checked against the business's Google Voice
+// conversations from 2026 only. Never publish the underlying private messages,
+// names, addresses, images, payment information or identifying source URLs.
+// The status describes the evidence available, not an inferred disposal outcome.
+export const localJobRecords = {
+  eagan: [
+    {
+      month: 'October 2026',
+      status: 'Pickup visit documented',
+      title: 'Furniture and mattress pickup',
+      summary: 'A customer arranged pickup of three chairs, a mattress and a bed frame from a building-approved outdoor staging area. The messages document the driver visit and the customer confirmed that the original pieces were staged outside. The conversation also distinguishes additional items from the agreed load.',
+      takeaway: 'Arrange building approval and staging help before your pickup window, and tell us if the item list changes.',
+      service: 'furniture-removal',
+    },
+  ],
+  'apple-valley': [
+    {
+      month: 'July 2026',
+      status: 'Payment and post-service follow-up documented',
+      title: 'Staged mixed-item pickup',
+      summary: 'A household arranged a photo-quoted pickup and added an adult bicycle to the load. The customer confirmed payment, the team sent a route update, and the conversation records a post-service follow-up that afternoon.',
+      takeaway: 'Include all add-on items in your photo quote and confirm the safe staging location with us.',
+      service: 'junk-pickup',
+    },
+  ],
+  burnsville: [
+    {
+      month: 'July 2026',
+      status: 'Post-service follow-up documented',
+      title: 'Bundled junk hauling',
+      summary: 'A customer sent photos of material that included bundles along the side of the home. The team confirmed a pickup appointment and driveway access was arranged. A follow-up from the business thanked the customer for the service the next day.',
+      takeaway: 'Show the full load, separate unusual materials and keep a safe loading area available.',
+      service: 'junk-pickup',
+    },
+    {
+      month: 'September 2026',
+      status: 'Crew arrival documented',
+      title: 'Three-item junk pickup',
+      summary: 'The customer sent photos of three items for removal and accepted a written quote. The message exchange records the team arriving at the pickup location and coordinating payment with the customer. The record does not include a separate after-pickup item list.',
+      takeaway: 'Send clear photos of every item and confirm the loading point before booking.',
+      service: 'junk-pickup',
+    },
+  ],
+};

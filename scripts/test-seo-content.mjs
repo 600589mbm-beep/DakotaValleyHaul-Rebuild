@@ -92,11 +92,10 @@ test('city guidance stays specific to the service and city beyond the city name'
   assert.equal(notes.size, cityEntries.length * serviceEntries.length);
 });
 
-test('South Metro city planning links resolve and completed-job summaries are evidence-gated', async () => {
-  const { southMetroCities, southMetroContent, citiesForGuide, verifiedReviewExamples } = await import('../src/data/southMetroContent.js');
+test('South Metro links resolve and anonymized local records are restricted to 2026', async () => {
+  const { southMetroCities, southMetroContent, citiesForGuide, localJobRecords } = await import('../src/data/southMetroContent.js');
   const { guides } = await import('../src/data/allGuides.js');
   const { cityDisposal } = await import('../src/data/cityDisposal.js');
-  const reviews = JSON.parse(await (await import('node:fs/promises')).readFile(new URL('../src/data/reviews.json', import.meta.url), 'utf8'));
   assert.deepEqual(southMetroCities, ['eagan', 'apple-valley', 'burnsville']);
   for (const slug of southMetroCities) {
     const local = southMetroContent[slug];
@@ -109,7 +108,13 @@ test('South Metro city planning links resolve and completed-job summaries are ev
       assert.ok(citiesForGuide(scenario.guide).includes(slug));
     }
   }
-  assert.ok(verifiedReviewExamples(reviews).length <= 2);
-  assert.deepEqual(verifiedReviewExamples({ source: 'verified-third-party', reviews: [] }), []);
-  assert.deepEqual(verifiedReviewExamples({ ...reviews, source: 'unverified' }), []);
+  for (const city of southMetroCities) {
+    assert.ok(localJobRecords[city]?.length, city);
+    for (const job of localJobRecords[city]) {
+      assert.match(job.month, /^(January|February|March|April|May|June|July|August|September|October|November|December) 2026$/);
+      assert.ok(services[job.service], job.service);
+      assert.match(job.status, /documented$/);
+      assert.doesNotMatch(JSON.stringify(job), /\$\d|https?:|\b\d{3}[- ]\d{3}[- ]\d{4}\b/i, 'No individual pricing, private source URLs or phone numbers');
+    }
+  }
 });

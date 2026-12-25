@@ -8,8 +8,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { cities, getCitySlugs } from '../../data/cities.js';
 import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { services, cityServicePath } from '../../data/services.js';
-import { southMetroContent, southMetroCities, verifiedReviewExamples } from '../../data/southMetroContent.js';
-import reviewsData from '../../data/reviews.json';
+import { southMetroContent, southMetroCities, localJobRecords } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { cityFaqs, comboLocalNotes, faqSchema } from '../../data/comboContent.js';
@@ -37,7 +36,7 @@ const localDisposal = cityDisposal[slug];
 const specificServices = Object.entries(services).filter(([key]) => key !== 'junk-pickup');
 const local = southMetroContent[slug];
 const featuredServices = local ? local.services.map(key => [key, services[key]]) : specificServices.slice(0, 6);
-const jobExamples = local ? verifiedReviewExamples(reviewsData) : [];
+const jobRecords = localJobRecords[slug] || [];
 const mixedLoadNote = comboLocalNotes(city, services['junk-pickup'], slug, 'junk-pickup');
 
 const schema = {
@@ -194,22 +193,24 @@ const schema = {
       </section>
     )}
 
-    {jobExamples.length > 0 && (
-      <section class="section" aria-labelledby="customer-job-examples" data-review-job-examples>
+    {jobRecords.length > 0 && (
+      <section class="section" aria-labelledby="local-job-records" data-local-job-records>
         <div class="section-head"><div>
-          <h2 id="customer-job-examples">Real pickups customers have described</h2>
-          <p class="section-copy">These examples come from Dakota Valley Junk Removal’s verified Google reviews. The pickup cities and dates are not recorded in the reviews; these are examples of our work, not claims of completed jobs in {city.name}.</p>
+          <h2 id="local-job-records">2026 pickup records from {city.name}</h2>
+          <p class="section-copy">These anonymized examples come from our actual 2026 business text-message records. Each describes what the record confirms; we do not publish customer names, addresses, private photos, individual prices or unverified disposal outcomes.</p>
         </div></div>
         <div class="city-service-grid">
-          {jobExamples.map(example => (
+          {jobRecords.map(job => (
             <article class="city-service-card">
-              <h3>{example.title}</h3>
-              <p>{example.summary}</p>
-              <p><a href={cityServicePath(slug, example.service)}>Plan a similar pickup in {city.name}</a></p>
+              <p class="section-kicker">{job.month} · {job.status}</p>
+              <h3>{job.title}</h3>
+              <p>{job.summary}</p>
+              <p><strong>Planning a similar pickup?</strong> {job.takeaway}</p>
+              <p><a href={job.service === 'junk-pickup' ? `/quote/${slug}/` : cityServicePath(slug, job.service)}>{job.service === 'junk-pickup' ? `Prepare your ${city.name} pickup quote` : `${services[job.service].name} in ${city.name}`}</a></p>
             </article>
           ))}
         </div>
-        <p class="section-copy"><a href="/reviews/">Read the original customer reviews</a>.</p>
+        <p class="section-copy"><a href="/reviews/">Read verified customer reviews</a> or <a href={quoteForm}>request a written quote for your own items</a>.</p>
       </section>
     )}
 
