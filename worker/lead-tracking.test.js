@@ -145,6 +145,11 @@ test('only authenticated callbacks from the configured chat and original message
   assert.equal((await worker.fetch(f.webhook(update), f.env)).status, 200);
   assert.equal((await f.env.LEAD_STORE.get(`lead:${ID}`, 'json')).status, 'completed');
   await worker.fetch(f.webhook(update), f.env);
+  const reminders = f.calls.filter(call => /sendMessage$/.test(call.url)).map(call => JSON.parse(call.body)).filter(body => /Google review/.test(body.text));
+  assert.equal(reminders.length, 1, 'one crew reminder per completed job, even when Telegram repeats the tap');
+  assert.equal(reminders[0].chat_id, '-12345');
+  assert.equal(reminders[0].reply_to_message_id, 55);
+  assert.doesNotMatch(reminders[0].text, /Private|555/);
   const report = await leadReport(f.env, new Date().toISOString().slice(0, 7));
   assert.match(report, /Job completed: 1 \(1 from Business Profile\)/);
   assert.match(report, /Quote requests received: 1/);
