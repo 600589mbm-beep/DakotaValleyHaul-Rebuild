@@ -65,6 +65,7 @@ function checkSpecialty(html, nodes, route) {
 let count = 0;
 let specialtyCount = 0;
 const homepage = await page('/');
+assert.match(homepage, /<meta name="google-site-verification" content="V8RS45JjVrTquoTLsjhnrA8MSd-4fm8e2ctcikk_7IM"/);
 assert.equal(homepagePhotos.length, 6, 'Homepage has six selected job photos');
 assert.match(homepage, /id="job-photos"/, 'Homepage job photos have a direct section link');
 assert.match(homepage, /data-authentic-photos/, 'Homepage identifies the real job photo collection');
