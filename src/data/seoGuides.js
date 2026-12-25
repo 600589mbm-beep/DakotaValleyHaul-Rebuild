@@ -14,18 +14,24 @@ export const seoGuides = {
   'dakota-valley-recycling': {
     priority: 100,
     category: 'Recycling and pickup',
-    shortTitle: 'Dakota Valley recycling',
-    title: 'Dakota Valley Recycling: Pickup, Donation and Responsible Disposal',
-    metaTitle: 'Dakota Valley Recycling & Junk Pickup | What We Take and Where It Goes',
-    metaDescription: 'Looking for Dakota Valley recycling? Dakota Valley Junk Removal provides home and business pickup, donation routing and responsible recycling across Eagan, Apple Valley and Minnesota.',
+    shortTitle: 'City recycling or pickup?',
+    title: 'Dakota Valley Recycling or Dakota Valley Junk Removal?',
+    metaTitle: 'Dakota Valley Recycling vs. Junk Removal: Which Do You Need?',
+    metaDescription: 'Dakota Valley Recycling is the city program for Apple Valley, Burnsville, Eagan and Lakeville. Dakota Valley Junk Removal is a separate, private pickup service.',
     datePublished: '2026-07-24',
-    dateModified: '2026-07-24',
-    intro: 'Dakota Valley Junk Removal is a pickup and haul-away company, not a walk-in recycling center. We collect unwanted furniture, appliances, mattresses, electronics, metal, yard debris and general junk, then route reusable and recyclable material responsibly whenever practical. If you want to drop items off yourself, this guide also points you to Dakota County’s official facilities and Recycling Guide.',
+    dateModified: '2026-12-25',
+    intro: 'Two different things share the Dakota Valley name. Dakota Valley Recycling is the recycling program shared by the cities of Apple Valley, Burnsville, Eagan and Lakeville. Dakota Valley Junk Removal, which runs this website, is a separate private company that hauls items away for a fee. We are not the city program and not a drop-off site.',
     sections: [
       {
-        h2: 'What “Dakota Valley recycling” means for customers',
+        h2: 'Looking for the city recycling program?',
         body: [
-          'Customers often search our name with the word recycling because they want more than a truck that sends everything to a landfill. Our service begins at your home, garage, curb, apartment, office or property. You text photos, receive a written quote, choose a pickup window and let the crew handle the lifting and routing.',
+          'For household recycling questions and city drop-off events in Apple Valley, Burnsville, Eagan or Lakeville, contact Dakota Valley Recycling through your city’s recycling page. The official links are at the bottom of this guide.',
+        ],
+      },
+      {
+        h2: 'What our private pickup service does',
+        body: [
+          'Our service begins at your home, garage, curb, apartment, office or property. You text photos, receive a written quote, choose a pickup window and let the crew handle the lifting and routing.',
           'Usable household goods may be directed toward donation partners when accepted. Metals, electronics, appliances, mattresses and compostable material follow appropriate recycling or processing routes when practical. The exact route depends on item condition, local acceptance rules and facility requirements.',
         ],
       },
@@ -45,12 +51,15 @@ export const seoGuides = {
       },
     ],
     faqs: [
+      { q: 'Is this the Dakota Valley Recycling city program?', a: 'No. Dakota Valley Recycling is the shared recycling program of Apple Valley, Burnsville, Eagan and Lakeville. Dakota Valley Junk Removal is a separate private company that offers paid pickup.' },
       { q: 'Is Dakota Valley Junk Removal a recycling center?', a: 'No. Dakota Valley is a pickup and haul-away service. We come to the property, load the items and route donation or recycling material when practical. The Dakota County Recycling Zone is a public drop-off facility in Eagan.' },
       { q: 'Does Dakota Valley pick up appliances and electronics?', a: 'Yes. Refrigerators, freezers, washers, dryers, televisions, computers and other appliances or electronics can be quoted from photos. Item type and required processing affect the final quote.' },
       { q: 'Can I bring junk to Dakota Valley?', a: 'Dakota Valley is not operated as a public walk-in drop-off site. Text photos to arrange pickup, or use Dakota County’s Recycling Guide to find a facility that accepts your specific item.' },
       { q: 'What is the minimum pickup price?', a: PRICE_FLOOR_DETAIL },
     ],
     sources: [
+      { label: 'City of Eagan recycling (Dakota Valley Recycling)', url: 'https://cityofeagan.com/recycling' },
+      { label: 'City of Burnsville recycling and trash', url: 'https://burnsvillemn.gov/1483/Recycling-Trash' },
       { label: 'Dakota County Recycling Guide', url: recyclingGuideUrl },
       { label: 'Dakota County Recycling Zone locations', url: recyclingLocationsUrl },
     ],
