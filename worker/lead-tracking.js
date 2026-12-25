@@ -11,6 +11,15 @@ const MONTH_PATTERN = /^20\d\d-(?:0[1-9]|1[0-2])$/;
 const monthNow = () => new Date().toISOString().slice(0, 7);
 export const trackingEnabled = (env) => Boolean(env.LEAD_STORE && env.TELEGRAM_WEBHOOK_SECRET);
 
+// The business's Google listing. A short "Ask for reviews" link from the
+// Business Profile can replace it and opens the review box directly.
+const REVIEW_URL = 'https://maps.google.com/maps?cid=16566525764077431698';
+const REVIEW_REMINDER = [
+  'Job done. Copy the message below and text it to the customer today. Send it to every customer, and never offer anything for a review.',
+  '',
+  `Thanks for choosing Dakota Valley Junk Removal! If you have a minute, would you leave us an honest Google review? It helps neighbors find us: ${REVIEW_URL}`,
+].join('\n');
+
 export function leadButtons(id, status = 'received') {
   return { inline_keyboard: [
     [{ text: `Status: ${STATUS_LABELS[status] || STATUS_LABELS.received}`, callback_data: `dv:noop:${id}` }],
@@ -234,6 +243,15 @@ export async function handleTelegramWebhook(request, env) {
       lead.status = status;
       lead.updated_at = new Date().toISOString();
       await saveLead(env, lead);
+      if (status === 'completed') {
+        // Posted to the crew chat only; nothing is sent to the customer.
+        await telegram(env, 'sendMessage', {
+          chat_id: env.TELEGRAM_CHAT_ID,
+          ...(env.TELEGRAM_THREAD_ID ? { message_thread_id: Number(env.TELEGRAM_THREAD_ID) } : {}),
+          reply_to_message_id: message.message_id,
+          text: REVIEW_REMINDER,
+        }).catch(() => { /* The status is saved; a missed reminder is harmless. */ });
+      }
     }
     if (status !== 'noop') {
       // Persisting the status and updating Telegram are separate operations.
