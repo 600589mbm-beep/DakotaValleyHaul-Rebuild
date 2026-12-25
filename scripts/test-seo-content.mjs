@@ -91,3 +91,30 @@ test('city guidance stays specific to the service and city beyond the city name'
   }
   assert.equal(notes.size, cityEntries.length * serviceEntries.length);
 });
+
+test('South Metro links resolve and anonymized local records are restricted to 2026', async () => {
+  const { southMetroCities, southMetroContent, citiesForGuide, localJobRecords } = await import('../src/data/southMetroContent.js');
+  const { guides } = await import('../src/data/allGuides.js');
+  const { cityDisposal } = await import('../src/data/cityDisposal.js');
+  assert.deepEqual(southMetroCities, ['eagan', 'apple-valley', 'burnsville']);
+  for (const slug of southMetroCities) {
+    const local = southMetroContent[slug];
+    assert.ok(cities[slug] && cityDisposal[slug], slug);
+    assert.equal(new Set(local.services).size, 6);
+    for (const service of local.services) assert.ok(services[service] && service !== 'junk-pickup', service);
+    for (const scenario of local.scenarios) {
+      assert.ok(services[scenario.service], scenario.service);
+      assert.ok(guides[scenario.guide], scenario.guide);
+      assert.ok(citiesForGuide(scenario.guide).includes(slug));
+    }
+  }
+  for (const city of southMetroCities) {
+    assert.ok(localJobRecords[city]?.length, city);
+    for (const job of localJobRecords[city]) {
+      assert.match(job.month, /^(January|February|March|April|May|June|July|August|September|October|November|December) 2026$/);
+      assert.ok(services[job.service], job.service);
+      assert.match(job.status, /documented$/);
+      assert.doesNotMatch(JSON.stringify(job), /\$\d|https?:|\b\d{3}[- ]\d{3}[- ]\d{4}\b/i, 'No individual pricing, private source URLs or phone numbers');
+    }
+  }
+});

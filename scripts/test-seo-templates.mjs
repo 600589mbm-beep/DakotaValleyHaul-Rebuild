@@ -94,7 +94,7 @@ assert.match(homepage, /href="#quote">Get a Web Quote/);
 assert.match(homepage, /href="#quote">Get a Quote<\/a>/, 'mobile shortcut stays on the in-progress form');
 assert.ok(homepage.includes('trustbar-item trustbar-rating'), 'the homepage links to verified customer reviews');
 assert.ok(!homepage.includes('aria-hidden="true">★★★★★'), 'no hardcoded perfect aggregate rating');
-for (const citySlug of ['eagan', 'apple-valley', 'edina']) {
+for (const citySlug of ['eagan', 'apple-valley', 'burnsville', 'edina']) {
   const html = await page(`/cities/${citySlug}/`);
   assert.match(html, /class="skip-to-quote" href="\/quote\/#quote">Skip to quote form/);
   assert.match(html, /id="city-disposal-heading"/, `${citySlug}: has city-specific disposal options`);
@@ -159,3 +159,42 @@ for (const countySlug of Object.keys(counties)) {
   count++;
 }
 console.log(`SEO templates passed: ${count} pages use the shared business entity, ${Object.keys(cities).length} city quote pages have incoming city links, authentic photo galleries and their sitemap agree, and ${specialtyCount} specialty pages use project pricing.`);
+
+const { southMetroCities, southMetroContent, localJobRecords } = await import('../src/data/southMetroContent.js');
+const { guides } = await import('../src/data/allGuides.js');
+const serviceAreasHtml = await page('/service-areas/');
+for (const slug of southMetroCities) {
+  const route = `/cities/${slug}/`;
+  const html = await page(route);
+  for (const [source, content] of [['homepage', homepage], ['service areas', serviceAreasHtml]]) {
+    assert.match(content, new RegExp(`href="${route}"`), `${source} must link to ${route}`);
+    assert.match(content, /data-south-metro-links/, `${source} has visible South Metro hub links`);
+  }
+  assert.match(html, /data-local-pickup-planning/);
+  assert.match(html, /Job location not recorded/);
+  assert.match(html, /Individual job locations and dates were not supplied/);
+  assert.match(html, /data-local-job-records/);
+  assert.match(html, /2026 pickup records from/);
+  assert.match(html, /actual 2026 business text-message records/);
+  for (const job of localJobRecords[slug]) {
+    assert.ok(html.includes(job.month), `${route}: dated job record`);
+    assert.ok(html.includes(job.title), `${route}: matching job title`);
+    assert.ok(html.includes(job.status), `${route}: documented status`);
+  }
+  assert.ok(html.includes('href="/reviews/"'));
+  for (const neighbor of southMetroCities.filter(city => city !== slug)) assert.ok(html.includes(`href="/cities/${neighbor}/"`), `${route}: nearby city link`);
+  assert.ok(html.includes('href="/counties/dakota-county/"'));
+  for (const scenario of southMetroContent[slug].scenarios) {
+    const serviceRoute = `${route}${scenario.service}/`;
+    const guideRoute = `/guides/${scenario.guide}/`;
+    for (const target of [serviceRoute, guideRoute]) {
+      assert.ok(html.includes(`href="${target}"`), `${route}: links to ${target}`);
+      assert.ok(sitemapPages.has(SITE + target), target);
+    }
+    const guideHtml = await page(guideRoute);
+    assert.ok(guideHtml.includes(`href="${route}"`), `${guideRoute}: reciprocal link to ${route}`);
+    const serviceHtml = await page(`/services/${scenario.service}/`);
+    assert.ok(serviceHtml.includes(`href="${serviceRoute}"`), `Service links to ${serviceRoute}`);
+  }
+}
+console.log('South Metro city hubs: crawlable city, service, guide and county links; honest job provenance; reciprocal guide links.');
