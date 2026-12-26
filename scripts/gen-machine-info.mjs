@@ -2,8 +2,8 @@
 import { writeFile } from 'node:fs/promises';
 import { businessNode, SITE } from '../src/data/schemaBusiness.js';
 import { services } from '../src/data/services.js';
-import { cities } from '../src/data/cities.js';
-import { counties } from '../src/data/counties.js';
+import { cities, localCitySlugs } from '../src/data/cities.js';
+import { counties, localCountySlugs } from '../src/data/counties.js';
 import { PICKUP_SCOPE, PICKUP_REQUIREMENTS, PRICE_FLOOR_DETAIL, QUOTE_POLICY, SCHEDULING_POLICY, COVERAGE_POLICY, SPECIALTY_POLICY } from '../src/data/servicePolicy.js';
 
 const sections = [
@@ -14,10 +14,10 @@ const sections = [
 const servicePages = Object.entries(services).map(([slug, service]) => ({
   name: service.name, url: `${SITE}/services/${slug}/`, description: service.metaDescription || service.intro,
 }));
-const cityPages = Object.entries(cities).map(([slug, city]) => ({
-  name: city.name, url: `${SITE}/cities/${slug}/`, quote: `${SITE}/quote/${slug}/`,
+const cityPages = localCitySlugs.map((slug) => ({
+  name: cities[slug].name, url: `${SITE}/cities/${slug}/`, quote: `${SITE}/quote/${slug}/`,
 }));
-const countyPages = Object.entries(counties).map(([slug, county]) => ({name: county.name, url: `${SITE}/counties/${slug}/`}));
+const countyPages = localCountySlugs.map((slug) => ({name: counties[slug].name, url: `${SITE}/counties/${slug}/`}));
 const data = {
   name: businessNode.name, url: SITE, telephone: businessNode.telephone, email: businessNode.email,
   description: 'Paid junk pickup for approved items staged at the curb, in a driveway or in an accessible garage. Customers approve a written photo quote before confirming pickup.',

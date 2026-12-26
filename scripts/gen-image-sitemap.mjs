@@ -10,7 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 const SITE = 'https://dakotavalleyjunkremovalservice.com';
 
-const { getCitySlugs } = await import(pathToFileURL(join(root, 'src/data/cities.js')));
+const { localCitySlugs } = await import(pathToFileURL(join(root, 'src/data/cities.js')));
 const { services } = await import(pathToFileURL(join(root, 'src/data/services.js')));
 const { homepagePhotos, pickPhotos, describePhoto } = await import(pathToFileURL(join(root, 'src/data/photos.js')));
 
@@ -28,7 +28,7 @@ for (const slug of Object.keys(services)) {
 }
 
 // City pages
-for (const slug of getCitySlugs()) {
+for (const slug of localCitySlugs) {
   const ps = pickPhotos(slug, 3);
   entries.push({ loc: `${SITE}/cities/${slug}/`, images: ps.map((p) => ({ url: `${SITE}${p.src}`, title: describePhoto(p) })) });
 }

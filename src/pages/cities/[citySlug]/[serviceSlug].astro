@@ -6,7 +6,7 @@ import { PRICE_FLOOR, CITY_TESTIMONIALS_ENABLED } from '../../../data/booking.js
 import Layout from '../../../layouts/Layout.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
 import { quoteSms } from '../../../lib/text-quote.js';
-import { cities, getCitySlugs } from '../../../data/cities.js';
+import { cities, getCitySlugs, isLocalCity } from '../../../data/cities.js';
 import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../../data/services.js';
 import { businessNode, SITE } from '../../../data/schemaBusiness.js';
 import { pickPhotos, buildAlt } from '../../../data/photos.js';
@@ -89,7 +89,7 @@ const schema = {
   ],
 };
 ---
-<Layout title={title} description={description} canonical={canonical} schema={schema} redirectToCanonical={isJunkRemoval}>
+<Layout title={title} description={description} canonical={canonical} schema={schema} redirectToCanonical={isJunkRemoval} outOfArea={!isLocalCity(citySlug)}>
   <main>
     <section class="city-hero">
       <SiteNav />

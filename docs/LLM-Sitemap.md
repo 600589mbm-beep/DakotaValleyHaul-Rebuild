@@ -20,8 +20,8 @@ Junk pickup, furniture removal, appliance recycling, garage cleanout, yard and s
 
 ## Service-area pages
 
-- Counties (/counties/:slug/): Hennepin, Ramsey, Dakota, Anoka, Washington, Scott, Carver, Olmsted, St. Louis, Stearns, Wright, Sherburne.
-- Cities (/cities/:slug/): 61 Minnesota cities including Minneapolis, St. Paul, Bloomington, Eagan, Burnsville, Apple Valley, Lakeville, Eden Prairie, Edina, Maple Grove, Plymouth, Woodbury, Rochester, Duluth, St. Cloud, Mankato. Full list in the XML sitemap.
+- Counties (/counties/:slug/): Dakota, Scott, Hennepin, Ramsey, Washington, Carver, Anoka, Wright, Sherburne.
+- Cities (/cities/:slug/): 50 cities within 60 miles of Eagan, including Eagan, Burnsville, Apple Valley, Lakeville, Rosemount, Inver Grove Heights, West St. Paul, South St. Paul, Mendota Heights, Bloomington, Minneapolis and St. Paul. Full list in the XML sitemap. Pages for 14 farther cities and three farther counties stay online with a noindex tag (`LOCAL_RADIUS_MILES` in `src/data/cities.js`).
 
 ## Guides (/guides/:slug/)
 

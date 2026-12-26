@@ -6,7 +6,7 @@ import { PRICE_FLOOR, CITY_TESTIMONIALS_ENABLED } from '../../data/booking.js';
 import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { quoteSms } from '../../lib/text-quote.js';
-import { cities, getCitySlugs } from '../../data/cities.js';
+import { cities, getCitySlugs, isLocalCity } from '../../data/cities.js';
 import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { services, cityServicePath } from '../../data/services.js';
 import { southMetroContent, southMetroCities, localJobRecords } from '../../data/southMetroContent.js';
@@ -72,6 +72,7 @@ const schema = {
   description={city.metaDescription}
   canonical={canonical}
   schema={schema}
+  outOfArea={!isLocalCity(slug)}
 >
   <main>
     <section class="city-hero">

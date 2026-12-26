@@ -9,7 +9,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
 import { quoteSms } from '../../lib/text-quote.js';
 import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../data/services.js';
 import { businessNode } from '../../data/schemaBusiness.js';
-import { cities } from '../../data/cities.js';
+import { cities, localCitySlugs } from '../../data/cities.js';
 import { southMetroCities } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
 import { serviceAngles, faqSchema } from '../../data/comboContent.js';
@@ -25,7 +25,7 @@ const { service, slug } = Astro.props;
 const phoneDisplay = '(952) 232-5107';
 const canonical = `https://dakotavalleyjunkremovalservice.com/services/${slug}/`;
 const ctaSms = quoteSms(Astro.url.pathname);
-const popularCities = [...southMetroCities.map(key => [key, cities[key]]), ...Object.entries(cities).filter(([key]) => !southMetroCities.includes(key))].slice(0, 12);
+const popularCities = [...new Set([...southMetroCities, ...localCitySlugs])].slice(0, 12).map((key) => [key, cities[key]]);
 const heroPhoto = pickPhotos(slug, 1)[0];
 const isSpecialty = isSpecialtyService(slug);
 

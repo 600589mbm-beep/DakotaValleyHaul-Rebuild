@@ -13,11 +13,11 @@ import JobPhotos from '../components/JobPhotos.astro';
 import PricingPreview from '../components/PricingPreview.astro';
 import ImpactChart from '../components/ImpactChart.astro';
 import HeavyItems from '../components/HeavyItems.astro';
-import { cities } from '../data/cities.js';
+import { cities, localCitySlugs } from '../data/cities.js';
 import { services } from '../data/services.js';
 import { counties } from '../data/counties.js';
 import { guides } from '../data/allGuides.js';
-import { southMetroCities } from '../data/southMetroContent.js';
+import { nearbyCities, southMetroCities } from '../data/southMetroContent.js';
 import { iconForService, startingPriceForService } from '../data/serviceIcons.js';
 import { PRICE_FLOOR_DETAIL } from '../data/pricing.js';
 import reviewsData from '../data/reviews.json';
@@ -101,13 +101,8 @@ const homepageSchema = {
       ...businessNode,
       parentOrganization: { '@id': `${site}/#organization` },
       areaServed: [
-        ...['Eagan', 'Apple Valley', 'Burnsville'].map((name) => ({
-          '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Minnesota' },
-        })),
-        { '@type': 'State', name: 'Minnesota' },
-        { '@type': 'AdministrativeArea', name: 'Dakota County' },
-        { '@type': 'AdministrativeArea', name: 'Hennepin County' },
-        { '@type': 'AdministrativeArea', name: 'Ramsey County' },
+        ...businessNode.areaServed,
+        ...['Dakota County', 'Scott County', 'Hennepin County', 'Ramsey County', 'Washington County'].map((name) => ({ '@type': 'AdministrativeArea', name: `${name}, MN` })),
       ],
       makesOffer: { '@id': `${site}/#minimum-pickup` },
       knowsAbout: ['Junk removal', 'Furniture removal', 'Appliance recycling', 'Estate cleanout', 'Yard waste'],
@@ -135,7 +130,7 @@ const homepageSchema = {
 };
 ---
 <Layout
-  title="Twin Cities Junk Removal & Photo Quotes | Dakota Valley"
+  title="Junk Removal in Eagan, Apple Valley & Burnsville | Dakota Valley"
   description="Junk removal in Eagan, Apple Valley, Burnsville and the Twin Cities. Text photos for a written quote. Eligible curbside or garage pickups have an $85 minimum."
   canonical="https://dakotavalleyjunkremovalservice.com/"
   hasLocalQuoteForm
@@ -209,7 +204,7 @@ const homepageSchema = {
     <section class="band metrics" aria-label="Key service facts">
       <div><strong>$85</strong><span>Pickup minimum</span></div>
       <div><strong>Written</strong><span>Quote before booking</span></div>
-      <div><strong>{Object.keys(cities).length}</strong><span>Cities served</span></div>
+      <div><strong>{localCitySlugs.length}</strong><span>Cities served</span></div>
       <div><strong>Since 2023</strong><span>Locally owned</span></div>
     </section>
 
@@ -300,13 +295,13 @@ const homepageSchema = {
         <p class="section-copy">Choose your pickup city for local services, disposal options and photo-quote instructions.</p>
       </div></div>
       <div class="city-grid">
-        {southMetroCities.map(citySlug => (
+        {[...southMetroCities, ...nearbyCities].map(citySlug => (
           <a class="city-link" href={`/cities/${citySlug}/`}>Junk removal in {cities[citySlug].name}, MN</a>
         ))}
       </div>
     </section>
 
-    <ServiceAreaFinder heading="Minnesota coverage with routes that make sense." />
+    <ServiceAreaFinder heading="Pickup across the Twin Cities and South Metro." />
 
     <section class="section process" id="how">
       <p class="section-kicker">How it works</p>

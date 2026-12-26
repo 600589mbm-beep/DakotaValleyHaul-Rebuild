@@ -11,6 +11,8 @@ export interface Props {
   ogImage?: string;
   schema?: object | object[];
   noindex?: boolean;
+  /** Beyond the pickup area: still online and tracked, but kept out of search results. */
+  outOfArea?: boolean;
   redirectToCanonical?: boolean;
   hasLocalQuoteForm?: boolean;
 }
@@ -22,11 +24,13 @@ const {
   ogImage = 'https://dakotavalleyjunkremovalservice.com/og-card.png',
   schema,
   noindex = false,
+  outOfArea = false,
   redirectToCanonical = false,
   hasLocalQuoteForm = false,
 } = Astro.props;
 const nodes = Array.isArray(schema) ? schema : (schema as any)?.['@graph'] || [schema];
 const article = nodes.find((node: any) => node?.['@type'] === 'Article');
+const hiddenFromSearch = noindex ? 'noindex, nofollow' : outOfArea ? 'noindex, follow' : null;
 const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged pickup';
 ---
 <!doctype html>
@@ -56,10 +60,10 @@ const imageAlt = 'Dakota Valley Junk Removal — written photo quotes for staged
     <meta name="color-scheme" content="light only" />
     <meta name="theme-color" content="#0c2748" />
     <meta name="format-detection" content="telephone=yes,email=yes,address=no" />
-    {noindex
-      ? <meta name="robots" content="noindex, nofollow" />
+    {hiddenFromSearch
+      ? <meta name="robots" content={hiddenFromSearch} />
       : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
-    <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="googlebot" content={hiddenFromSearch || 'index, follow'} />
 
     <title>{title}</title>
     <meta name="description" content={description} />

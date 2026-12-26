@@ -1,9 +1,9 @@
 ---
 import { quoteSms } from '../lib/text-quote.js';
 import { Icon } from 'astro-icon/components';
-import { cities } from '../data/cities.js';
+import { cities, localCitySlugs } from '../data/cities.js';
 import { services, cityServicePath } from '../data/services.js';
-import { counties } from '../data/counties.js';
+import { counties, localCountySlugs } from '../data/counties.js';
 import { guides } from '../data/allGuides.js';
 import { getPriorityLocalContent } from '../data/priorityLocalContent.js';
 
@@ -36,7 +36,7 @@ const popularServices = (localContent?.popularServices || [])
 const socialLinks = [
   { name: 'Google', url: 'https://www.google.com/search?q=dakota+valley+junk+removal+minnesota' },
   { name: 'Facebook', url: 'https://www.facebook.com/dakotavalleyjunkremoval' },
-  { name: 'Yelp', url: 'https://www.yelp.com/biz/dakota-valley-junk-removal-eagan' },
+  { name: 'Yelp', url: 'https://www.yelp.com/biz/dakota-valley-junk-removal-saint-paul' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -125,8 +125,8 @@ const year = new Date().getFullYear();
     <section class="site-footer-block">
       <h4>Service areas — counties</h4>
       <div class="site-footer-grid">
-        {Object.entries(counties).map(([slug, county]) => (
-          <a href={`/counties/${slug}/`} class="site-footer-link">{county.name}</a>
+        {localCountySlugs.map((slug) => (
+          <a href={`/counties/${slug}/`} class="site-footer-link">{counties[slug].name}</a>
         ))}
       </div>
     </section>
@@ -144,9 +144,11 @@ const year = new Date().getFullYear();
     <section class="site-footer-block">
       <h4>Service areas — cities</h4>
       <div class="site-footer-grid site-footer-grid-dense">
-        {Object.entries(cities).map(([slug, city]) => (
-          <a href={`/cities/${slug}/`} class="site-footer-link">{city.name}</a>
+        {/* The closest cities; the rest are on the service areas page. */}
+        {localCitySlugs.slice(0, 30).map((slug) => (
+          <a href={`/cities/${slug}/`} class="site-footer-link">{cities[slug].name}</a>
         ))}
+        <a href="/service-areas/" class="site-footer-link">All service areas</a>
       </div>
     </section>
 

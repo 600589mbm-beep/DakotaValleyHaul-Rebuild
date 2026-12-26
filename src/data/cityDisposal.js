@@ -1,4 +1,4 @@
-// Local disposal details checked against the linked public sources on 2026-11-28; Inver Grove Heights, Farmington and Lakeville checked on 2026-12-24.
+// Local disposal details checked against the linked public sources on 2026-11-28; Inver Grove Heights, Farmington and Lakeville checked on 2026-12-24; West St. Paul, South St. Paul and Mendota Heights checked on 2026-12-25.
 export const cityDisposal = {
   eagan: {
     detail: 'Taking a mattress yourself? The Dakota County Recycling Zone in Eagan does not take mattresses or box springs. Check Certified Recycling in Burnsville or Dakota Area Transfer in Rosemount, and confirm current fees, hours and whether they’ll take each piece before loading.',
@@ -48,5 +48,26 @@ export const cityDisposal = {
     "sourceUrl": "https://www.lakevillemn.gov/631/Waste-Haulers",
     "guideLabel": "Read the Dakota County freezer and refrigerator disposal guide",
     "guideUrl": "/guides/refrigerator-freezer-dehumidifier-disposal-dakota-county/"
+  },
+  'west-st-paul': {
+    detail: 'West St. Paul licenses the private haulers that offer residential trash service. Ask yours what it charges for a bulky item, then compare that with a pickup quote. Electronics and household hazardous waste can go to the Dakota County Recycling Zone in Eagan.',
+    sourceLabel: 'City of West St. Paul: licensed haulers',
+    sourceUrl: 'https://wspmn.gov/271/Licensed-Haulers',
+    guideLabel: 'Compare Dakota County bulky-item pickup options',
+    guideUrl: '/guides/bulky-item-pickup-dakota-county/',
+  },
+  'south-st-paul': {
+    detail: 'South St. Paul holds a yearly Clean-Up Day for residents at its Public Works building on East Richmond Street. It takes mattresses, furniture and appliances for a fee, and you need to show you live in the city. Check the city page for the next date and prices.',
+    sourceLabel: 'City of South St. Paul: Clean-Up Day',
+    sourceUrl: 'https://www.southstpaulmn.gov/1025/Clean-Up-Day',
+    guideLabel: 'Compare Dakota County bulky-item pickup options',
+    guideUrl: '/guides/bulky-item-pickup-dakota-county/',
+  },
+  'mendota-heights': {
+    detail: 'In Mendota Heights you choose your own trash hauler from the city’s licensed list. Ask yours about bulky items and fees before you set anything out, then compare that with a pickup quote.',
+    sourceLabel: 'City of Mendota Heights: setting up trash service',
+    sourceUrl: 'https://mendotaheightsmn.gov/304/Setting-Up-Service',
+    guideLabel: 'Compare Dakota County bulky-item pickup options',
+    guideUrl: '/guides/bulky-item-pickup-dakota-county/',
   },
 };

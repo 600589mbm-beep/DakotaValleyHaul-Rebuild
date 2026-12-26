@@ -1,4 +1,5 @@
 import { PRICE_RANGE } from './servicePolicy.js';
+import { cities, localCitySlugs } from './cities.js';
 // Shared JSON-LD LocalBusiness node. Every page whose Service schema points at
 // provider {'@id': `${SITE}/#business`} embeds this node in its own @graph so
 // crawlers can read complete business details without fetching another page.
@@ -10,7 +11,7 @@ export const BUSINESS_ID = `${SITE}/#business`;
 
 export const SAME_AS = [
   'https://www.facebook.com/dakotavalleyjunkremoval',
-  'https://www.yelp.com/biz/dakota-valley-junk-removal-eagan',
+  'https://www.yelp.com/biz/dakota-valley-junk-removal-saint-paul',
 ];
 
 export const businessNode = {
@@ -30,7 +31,10 @@ export const businessNode = {
     postalCode: '55122',
     addressCountry: 'US',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 44.8041, longitude: -93.1666 },
+  // Matches the pin on the Google Business Profile.
+  geo: { '@type': 'GeoCoordinates', latitude: 44.7892178, longitude: -93.2047456 },
+  hasMap: 'https://maps.google.com/maps?cid=16566525764077431698',
+  areaServed: localCitySlugs.slice(0, 14).map((slug) => ({ '@type': 'City', name: `${cities[slug].name}, MN` })),
   foundingDate: '2023',
   sameAs: SAME_AS,
   openingHoursSpecification: {

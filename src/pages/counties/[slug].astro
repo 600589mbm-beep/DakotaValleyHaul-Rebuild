@@ -6,7 +6,7 @@ import { PICKUP_SCOPE, PICKUP_REQUIREMENTS, SCHEDULING_POLICY } from '../../data
 import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { quoteSms } from '../../lib/text-quote.js';
-import { counties, getCountySlugs } from '../../data/counties.js';
+import { counties, getCountySlugs, isLocalCounty } from '../../data/counties.js';
 import { cities } from '../../data/cities.js';
 import { services } from '../../data/services.js';
 import { businessNode } from '../../data/schemaBusiness.js';
@@ -58,7 +58,7 @@ const schema = {
   ],
 };
 ---
-<Layout title={county.metaTitle} description={county.metaDescription} canonical={canonical} schema={schema}>
+<Layout title={county.metaTitle} description={county.metaDescription} canonical={canonical} schema={schema} outOfArea={!isLocalCounty(slug)}>
   <main>
     <section class="city-hero">
       <SiteNav />

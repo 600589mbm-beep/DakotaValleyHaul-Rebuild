@@ -30,8 +30,8 @@ export const counties = {
     population: '~440K',
     seat: 'Hastings',
     intro:
-      "Dakota County is Dakota Valley's home county. The densest route coverage we have. Appointment-based curbside and garage junk pickup throughout Apple Valley, Eagan, Burnsville, Lakeville, Rosemount, Farmington, Hastings, Inver Grove Heights, and surrounding cities.",
-    cities: ['Apple Valley', 'Eagan', 'Burnsville', 'Lakeville', 'Rosemount', 'Farmington', 'Hastings', 'Inver Grove Heights'],
+      "Dakota County is Dakota Valley's home county. The densest route coverage we have. Appointment-based curbside and garage junk pickup throughout Apple Valley, Eagan, Burnsville, Lakeville, Rosemount, Farmington, Hastings, Inver Grove Heights, West St. Paul, South St. Paul, Mendota Heights, and surrounding cities.",
+    cities: ['Apple Valley', 'Eagan', 'Burnsville', 'Lakeville', 'Rosemount', 'Farmington', 'Hastings', 'Inver Grove Heights', 'West St. Paul', 'South St. Paul', 'Mendota Heights'],
     metaTitle: "Junk Removal Dakota County MN | Written Photo Quotes | Dakota Valley",
     metaDescription: "Curbside and garage junk removal across Dakota County — Apple Valley, Eagan, Burnsville, Lakeville, Rosemount, Farmington, Hastings. Pickup windows confirmed by the crew. Loads from $85.",
   },
@@ -143,3 +143,12 @@ export function getCounty(slug) {
 export function getCountySlugs() {
   return Object.keys(counties);
 }
+
+// Same rule as cities (LOCAL_RADIUS_MILES in cities.js): these stay online but
+// out of search engines, menus and sitemaps. Closest counties are listed first.
+const OUT_OF_AREA = new Set(['olmsted-county', 'st-louis-county', 'stearns-county']);
+export const isLocalCounty = (slug) => Boolean(counties[slug]) && !OUT_OF_AREA.has(slug);
+export const localCountySlugs = [
+  'dakota-county', 'scott-county', 'hennepin-county', 'ramsey-county', 'washington-county',
+  'carver-county', 'anoka-county', 'wright-county', 'sherburne-county',
+];

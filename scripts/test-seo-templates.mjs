@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { cities } from '../src/data/cities.js';
-import { counties } from '../src/data/counties.js';
+import { readdir, readFile } from 'node:fs/promises';
+import { cities, isLocalCity, localCitySlugs } from '../src/data/cities.js';
+import { counties, isLocalCounty, localCountySlugs } from '../src/data/counties.js';
 import { services, isSpecialtyService } from '../src/data/services.js';
 import { businessNode, BUSINESS_ID, SITE } from '../src/data/schemaBusiness.js';
 import { photos, homepagePhotos, pickPhotos, describePhoto } from '../src/data/photos.js';
@@ -62,6 +62,10 @@ function checkSpecialty(html, nodes, route) {
   assert.match(html, /standard pickup minimum is not a project quote/, `${route}: separate project pricing is explained`);
 }
 
+// Pages beyond the pickup area stay online but out of search engines and sitemaps.
+function checkReach(html, route, local) {
+  assert.match(html, local ? /<meta name="robots" content="index, follow/ : /<meta name="robots" content="noindex, follow"/, `${route}: search visibility matches the pickup area`);
+}
 let count = 0;
 let specialtyCount = 0;
 const homepage = await page('/');
@@ -105,7 +109,10 @@ for (const [citySlug, city] of Object.entries(cities)) {
   const route = `/cities/${citySlug}/`;
   const html = await page(route);
   const nodes = checkBusiness(html, route);
-  assert.ok(sitemapPages.has(SITE + route), `${route}: missing city page in sitemap`);
+  const local = isLocalCity(citySlug);
+  checkReach(html, route, local);
+  assert.equal(sitemapPages.has(SITE + route), local, `${route}: sitemap lists city pages inside the pickup area only`);
+  assert.equal(sitemapImages.has(SITE + route), local, `${route}: image sitemap lists the same city pages`);
   assert.ok(html.includes(`rel="canonical" href="${SITE}${route}"`), `${route}: city must be canonical`);
   assert.equal(nodes.find((node) => node['@type'] === 'Service').areaServed.name, city.name, `${route}: city is the service area`);
   assert.equal(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement[1].item, `${SITE}/service-areas/`);
@@ -114,13 +121,15 @@ for (const [citySlug, city] of Object.entries(cities)) {
   assert.match(html, /data-authentic-photos/, `${route}: gallery shows authentic job photos`);
   assert.match(html, /data-photo-provenance/, `${route}: photo collection source is disclosed without assigning a capture location`);
   assert.doesNotMatch(html, /data-illustration-disclosure|Pickup illustrations|Real loads, real curbs\./, `${route}: no stale gallery claims`);
-  checkPhotos(html, route, pickPhotos(citySlug, 3), true);
+  checkPhotos(html, route, pickPhotos(citySlug, 3), local);
   checkIllustrations(html, route);
   count++;
 
   const quoteRoute = `/quote/${citySlug}/`;
   const quoteHtml = await page(quoteRoute);
   const quoteNodes = checkBusiness(quoteHtml, quoteRoute);
+  checkReach(quoteHtml, quoteRoute, local);
+  assert.equal(sitemapPages.has(SITE + quoteRoute), local, `${quoteRoute}: sitemap lists local quote pages only`);
   assert.equal(quoteNodes.find((node) => node['@type'] === 'Service').offers?.price, undefined, `${quoteRoute}: a minimum is not an exact Offer price`);
   assert.ok(quoteHtml.includes(`href="/quote/?city=${encodeURIComponent(city.name)}"`), `${quoteRoute}: direct form destination`);
   assert.match(quoteHtml, /does not reserve an appointment/, `${quoteRoute}: inquiry and confirmed pickup are distinguished`);
@@ -132,7 +141,8 @@ for (const [citySlug, city] of Object.entries(cities)) {
     const comboNodes = checkBusiness(comboHtml, comboRoute);
     const alias = serviceSlug === 'junk-pickup';
     const destination = SITE + (alias ? route : comboRoute);
-    assert.equal(sitemapPages.has(SITE + comboRoute), !alias, `${comboRoute}: sitemap must contain only preferred paths`);
+    checkReach(comboHtml, comboRoute, local);
+    assert.equal(sitemapPages.has(SITE + comboRoute), !alias && local, `${comboRoute}: sitemap must contain only preferred local paths`);
     assert.ok(comboHtml.includes(`rel="canonical" href="${destination}"`), `${comboRoute}: wrong canonical`);
     assert.equal(comboHtml.includes('http-equiv="refresh"'), alias, `${comboRoute}: unexpected redirect behavior`);
     assert.equal(comboHtml.includes('id="dv-tracking-config"'), !alias, `${comboRoute}: track real pages exactly once`);
@@ -155,10 +165,28 @@ for (const serviceSlug of Object.keys(services)) {
 }
 for (const countySlug of Object.keys(counties)) {
   const route = `/counties/${countySlug}/`;
-  const nodes = checkBusiness(await page(route), route);
+  const html = await page(route);
+  const nodes = checkBusiness(html, route);
+  checkReach(html, route, isLocalCounty(countySlug));
+  assert.equal(sitemapPages.has(SITE + route), isLocalCounty(countySlug), `${route}: sitemap lists local counties only`);
   assert.equal(nodes.find((node) => node['@type'] === 'BreadcrumbList').itemListElement[1].item, `${SITE}/service-areas/`);
   count++;
 }
+assert.deepEqual(new Set(localCountySlugs), new Set(Object.keys(counties).filter(isLocalCounty)), 'Every local county is listed');
+
+// Nothing a search engine can index should point customers at a page beyond the pickup area.
+const farPages = new Set(Object.keys(cities).filter((slug) => !isLocalCity(slug)).flatMap((slug) => [`/cities/${slug}/`, `/quote/${slug}/`])
+  .concat(Object.keys(counties).filter((slug) => !isLocalCounty(slug)).map((slug) => `/counties/${slug}/`)));
+let localPages = 0;
+for (const entry of await readdir('dist', { recursive: true, withFileTypes: true })) {
+  if (!entry.name.endsWith('.html')) continue;
+  const path = `${entry.parentPath}/${entry.name}`;
+  const html = await readFile(path, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  localPages++;
+  for (const [, href] of html.matchAll(/href="(\/(?:cities|quote|counties)\/[^/"]+\/)/g)) assert.ok(!farPages.has(href), `${path}: links to out-of-area page ${href}`);
+}
+console.log(`Local focus passed: ${localPages} indexable pages, ${localCitySlugs.length} cities and ${localCountySlugs.length} counties in the pickup area, ${farPages.size} city, quote and county pages beyond it kept out of search.`);
 console.log(`SEO templates passed: ${count} pages use the shared business entity, ${Object.keys(cities).length} city quote pages have incoming city links, authentic photo galleries and their sitemap agree, and ${specialtyCount} specialty pages use project pricing.`);
 
 const { southMetroCities, southMetroContent, localJobRecords } = await import('../src/data/southMetroContent.js');

@@ -7,7 +7,7 @@ import { isSpecialtyService, SERVICE_SEO_NAMES } from './services.js';
 // completed job or distinctive service availability. Service promises must
 // agree with servicePolicy.js and services.js.
 
-import { cities } from './cities.js';
+import { cities, isLocalCity, localCitySlugs } from './cities.js';
 
 // --- seeded selection -------------------------------------------------
 
@@ -322,8 +322,10 @@ const citySlugList = Object.keys(cities);
 
 export function nearestCities(citySlug, n = 12) {
   const base = cities[citySlug]?.geo;
-  if (!base) return citySlugList.filter((s) => s !== citySlug).slice(0, n);
-  return citySlugList
+  // Local pages only point to other local pages.
+  const pool = isLocalCity(citySlug) ? localCitySlugs : citySlugList;
+  if (!base) return pool.filter((s) => s !== citySlug).slice(0, n);
+  return pool
     .filter((s) => s !== citySlug && cities[s].geo)
     .map((s) => {
       const g = cities[s].geo;
@@ -448,6 +450,9 @@ const accessByCity = {
   'forest-lake': 'For a Forest Lake property on a shared lake road, specify which driveway serves the address and whether other vehicles need the same access.',
   stillwater: 'For a downtown Stillwater site with access at two elevations, photograph the approach from the street where a truck can actually stop.',
   anoka: 'For a downtown Anoka address, identify any rear loading entrance by its cross street and share the times when the property can make that area available.',
+  'west-st-paul': 'For a West St. Paul address on or near Robert Street, name the side street that leads to your driveway and show where a truck can stop out of traffic.',
+  'south-st-paul': 'For a South St. Paul home near Concord Street, say whether the garage is reached from the front or from behind the house and send a photo of the approach.',
+  'mendota-heights': 'Mendota Heights shares ZIP codes with its neighbors, so include the street number and city name. If the driveway is long, show how far the pile is from where a truck can park.',
 };
 
 // Compare a specific local option only where the site's sourced disposal

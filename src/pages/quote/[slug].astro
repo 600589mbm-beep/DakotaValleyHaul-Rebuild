@@ -7,7 +7,7 @@ import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { quoteSms } from '../../lib/text-quote.js';
 import TrustBar from '../../components/TrustBar.astro';
-import { cities, getCitySlugs } from '../../data/cities.js';
+import { cities, getCitySlugs, isLocalCity } from '../../data/cities.js';
 import { tiers, PRICE_FLOOR } from '../../data/pricing.js';
 import { CITY_TESTIMONIALS_ENABLED } from '../../data/booking.js';
 import reviewsData from '../../data/reviews.json';
@@ -58,6 +58,7 @@ const schema = {
   description={q.description}
   canonical={canonical}
   schema={schema}
+  outOfArea={!isLocalCity(slug)}
 >
   <main>
     <section class="hero" id="top">
