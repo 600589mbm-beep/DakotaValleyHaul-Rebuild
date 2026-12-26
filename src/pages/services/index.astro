@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { quoteSms } from '../../lib/text-quote.js';
 import { services } from '../../data/services.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { businessNode, BUSINESS_ID, SITE } from '../../data/schemaBusiness.js';
@@ -56,7 +57,7 @@ const schema = {
       '@type': 'CollectionPage',
       '@id': `${canonical}#page`,
       url: canonical,
-      name: 'Junk Removal Services in Minnesota',
+      name: 'Junk Removal Services in the Twin Cities',
       about: { '@id': BUSINESS_ID },
       mainEntity: {
         '@type': 'ItemList',
@@ -77,8 +78,8 @@ const schema = {
 };
 ---
 <Layout
-  title="Junk Removal Services Minnesota | Dakota Valley"
-  description="Find furniture, appliance, mattress and staged cleanout pickup services in Minnesota. Review preparation details, then request a written photo quote."
+  title="Junk Removal Services in the Twin Cities | Dakota Valley"
+  description="Find furniture, appliance, mattress and staged cleanout pickup services in the Twin Cities. Review preparation details, then request a written photo quote."
   canonical={canonical}
   schema={schema}
 >
@@ -88,7 +89,7 @@ const schema = {
       <div class="city-hero-content">
         <p class="breadcrumb"><a href="/">Home</a> <span aria-hidden="true"> / </span><span>Services</span></p>
         <h1>What do you need removed?</h1>
-        <p class="hero-copy">Explore our Minnesota junk removal services and see how to prepare your items. Eligible pickups have an $85 minimum; photos and job details determine your written total.</p>
+        <p class="hero-copy">Explore our Twin Cities junk removal services and see how to prepare your items. Eligible pickups have an $85 minimum; photos and job details determine your written total.</p>
         <p class="hero-copy" data-service-scope>{PICKUP_SCOPE}</p>
         <div class="hero-actions">
           <a class="button primary" href="/quote/">Get a Quote</a>
@@ -130,7 +131,7 @@ const schema = {
     </section>
     <SiteFooter />
     <div class="mobile-cta" aria-label="Quick actions">
-      <a class="button primary" href="sms:+19522325107">Text Photos</a>
+      <a class="button primary" href={quoteSms(Astro.url.pathname)}>Text Photos</a>
       <a class="button secondary" href="/quote/">Get a Quote</a>
     </div>
   </main>

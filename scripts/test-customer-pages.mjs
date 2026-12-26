@@ -58,13 +58,13 @@ assert.equal(doc.querySelector('[data-area-empty]').hidden, false);
 assert.ok(doc.querySelector('[data-area-empty] a[href="/quote/"]'));
 doc.querySelector('[data-area-reset]').click();
 assert.equal(input.value, '');
-assert.equal(matches().length, 61);
+assert.equal(matches().length, 50);
 assert.equal(doc.querySelector('[data-area-empty]').hidden, true);
 assert.equal(doc.activeElement, input);
 search('saint paul');
-assert.deepEqual(matches().map((link) => link.dataset.areasSlug), ['st-paul']);
+assert.deepEqual(matches().map((link) => link.dataset.areasSlug), ['south-st-paul', 'st-paul', 'west-st-paul']);
 doc.querySelector('[data-area-clear]').click();
-assert.equal(matches().length, 61);
+assert.equal(matches().length, 50);
 const menu = doc.querySelector('.site-mobile-menu');
 const summary = menu.querySelector('summary');
 summary.click();
@@ -87,11 +87,32 @@ async function walk(dir) {
   }
   return files;
 }
+const textBody = (href) => decodeURIComponent((href.replace(/&#38;|&amp;/g, '&').match(/[?&]body=([^&]*)/) || [])[1] || '');
+let textLinks = 0;
 const pages = await walk('dist');
 for (const path of pages) {
   const html = await readFile(path, 'utf8');
   assert.ok(!/<a\b[^>]*>\s*(?:Book|Use the booking form|Use the quote helper)\s*<\/a>/i.test(html), `${path}: stale quote CTA`);
   assert.doesNotMatch(html, /<a\b[^>]*\bhref="(?:https:\/\/dakotavalleyjunkremovalservice\.com)?\/cities\/[^/"]+\/junk-pickup\/?(?:[?#"])/i, `${path}: internal link to an old city alias`);
   assert.ok(html.includes('site-mobile-menu'), `${path}: shared mobile navigation`);
+  // A tapped "Text" button sends the pre-written words as the customer, so they
+  // must read like the customer. Only the privacy contact opens a blank text.
+  for (const [, href] of html.matchAll(/href="(sms:[^"]*)"/g)) {
+    const body = textBody(href);
+    if (!body) { assert.ok(path === 'dist/privacy/index.html', `${path}: blank text message`); continue; }
+    assert.match(body, /^Hi Dakota Valley! (?:I'd like a quote for|I have a question|Do you pick up)/, `${path}: text message is in the customer's voice`);
+    assert.ok(body.length <= 160 && /^[\x20-\x7e]+$/.test(body), `${path}: text message fits one plain SMS (${body.length})`);
+    textLinks++;
+  }
 }
+for (const [route, expected] of [
+  ['/', "Hi Dakota Valley! I'd like a quote for junk pickup. Here are photos of what needs to go. My city or ZIP: "],
+  ['/cities/eagan/', "Hi Dakota Valley! I'd like a quote for junk pickup in Eagan. Here are photos of what needs to go."],
+  ['/cities/st-paul/mattress-removal/', "Hi Dakota Valley! I'd like a quote for mattress pickup in St. Paul. Here are photos of what needs to go."],
+  ['/services/hoarder-cleanout/', "Hi Dakota Valley! I'd like a quote for a cleanout. Here are photos of what needs to go. My city or ZIP: "],
+]) {
+  const bodies = new Set([...(await readFile(routeFile(route), 'utf8')).matchAll(/href="(sms:[^"]*)"/g)].map(([, href]) => textBody(href)));
+  assert.deepEqual([...bodies], [expected], `${route}: every text button opens the same message`);
+}
+console.log(`Text buttons passed: ${textLinks} links open a message written as the customer.`);
 console.log(`Customer pages passed: ${pages.length} pages, six navigation destinations, SEO metadata/sitemap, ZIP search/reset/empty states, and menu keyboard behavior.`);

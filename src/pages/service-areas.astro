@@ -2,11 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { addressSms, quoteSms } from '../lib/text-quote.js';
 import ServiceAreaFinder from '../components/ServiceAreaFinder.astro';
 import { businessNode, BUSINESS_ID, SITE } from '../data/schemaBusiness.js';
 import { COVERAGE_POLICY, PICKUP_SCOPE } from '../data/servicePolicy.js';
 import { cities } from '../data/cities.js';
-import { southMetroCities } from '../data/southMetroContent.js';
+import { nearbyCities, southMetroCities } from '../data/southMetroContent.js';
 
 const canonical = `${SITE}/service-areas/`;
 const schema = {
@@ -16,7 +17,7 @@ const schema = {
     {
       '@type': 'CollectionPage',
       '@id': `${canonical}#page`,
-      name: 'Minnesota Junk Removal Service Areas',
+      name: 'Junk Removal Service Areas: South Metro and Twin Cities',
       url: canonical,
       about: { '@id': BUSINESS_ID },
       description: 'Find city and county pickup information, search by city or ZIP code, and request confirmation for your address.',
@@ -32,8 +33,8 @@ const schema = {
 };
 ---
 <Layout
-  title="Minnesota Junk Removal Service Areas | Dakota Valley"
-  description="Search Dakota Valley's Minnesota service areas by city or ZIP code. Read local pickup information and confirm route availability for your address."
+  title="Junk Removal Service Areas: South Metro & Twin Cities | Dakota Valley"
+  description="Find junk removal in Eagan, Apple Valley, Burnsville, Lakeville and across the Twin Cities. Search by city or ZIP code and confirm pickup for your address."
   canonical={canonical}
   schema={schema}
 >
@@ -42,8 +43,8 @@ const schema = {
       <SiteNav />
       <div class="city-hero-content">
         <p class="breadcrumb"><a href="/">Home</a> <span aria-hidden="true"> / </span><span>Service areas</span></p>
-        <h1>Find junk removal near you in Minnesota.</h1>
-        <p class="hero-copy">Search your city or ZIP code to find local pickup information. From Apple Valley and Eagan to communities across Minnesota, availability depends on your address and the crew's route.</p>
+        <h1>Find junk removal near you in the Twin Cities.</h1>
+        <p class="hero-copy">Search your city or ZIP code to find local pickup information. From Apple Valley and Eagan to the rest of the Twin Cities, availability depends on your address and the crew's route.</p>
         <p class="hero-copy">{COVERAGE_POLICY}</p>
         <div class="hero-actions">
           <a class="button primary" href="#areas">Find your city or ZIP</a>
@@ -58,7 +59,7 @@ const schema = {
         <p class="section-copy">Choose your pickup city for local services, disposal options and photo-quote instructions.</p>
       </div></div>
       <div class="city-grid">
-        {southMetroCities.map(citySlug => (
+        {[...southMetroCities, ...nearbyCities].map(citySlug => (
           <a class="city-link" href={`/cities/${citySlug}/`}>Junk removal in {cities[citySlug].name}, MN</a>
         ))}
       </div>
@@ -93,12 +94,12 @@ const schema = {
       </div>
       <div class="hero-actions">
         <a class="button primary" href="/quote/">Get a Quote</a>
-        <a class="button secondary" href="sms:+19522325107">Text your address</a>
+        <a class="button secondary" href={addressSms}>Text your address</a>
       </div>
     </section>
     <SiteFooter />
     <div class="mobile-cta" aria-label="Quick actions">
-      <a class="button primary" href="sms:+19522325107">Text Photos</a>
+      <a class="button primary" href={quoteSms(Astro.url.pathname)}>Text Photos</a>
       <a class="button secondary" href="/quote/">Get a Quote</a>
     </div>
   </main>

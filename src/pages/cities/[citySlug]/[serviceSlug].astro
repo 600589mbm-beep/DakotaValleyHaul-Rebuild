@@ -5,7 +5,8 @@ import { Icon } from 'astro-icon/components';
 import { PRICE_FLOOR, CITY_TESTIMONIALS_ENABLED } from '../../../data/booking.js';
 import Layout from '../../../layouts/Layout.astro';
 import SiteFooter from '../../../components/SiteFooter.astro';
-import { cities, getCitySlugs } from '../../../data/cities.js';
+import { quoteSms } from '../../../lib/text-quote.js';
+import { cities, getCitySlugs, isLocalCity } from '../../../data/cities.js';
 import { services, getServiceSlugs, isSpecialtyService, cityServicePath } from '../../../data/services.js';
 import { businessNode, SITE } from '../../../data/schemaBusiness.js';
 import { pickPhotos, buildAlt } from '../../../data/photos.js';
@@ -33,7 +34,6 @@ export function getStaticPaths() {
 
 const { city, service, citySlug, serviceSlug } = Astro.props;
 const phoneDisplay = '(952) 232-5107';
-const smsLink = 'sms:+19522325107';
 const canonical = SITE + cityServicePath(citySlug, serviceSlug);
 const isJunkRemoval = serviceSlug === 'junk-pickup';
 const isSpecialty = isSpecialtyService(serviceSlug);
@@ -45,7 +45,7 @@ const intro = isJunkRemoval
   : comboIntro(city, service, citySlug, serviceSlug);
 const localNotes = comboLocalNotes(city, service, citySlug, serviceSlug);
 const faqs = comboFaqs(city, service, citySlug, serviceSlug);
-const ctaSms = `${smsLink}?&body=${encodeURIComponent(`${displayServiceName} request for ${city.name}, MN.\nPlease send photos and item details.`)}`;
+const ctaSms = quoteSms(Astro.url.pathname);
 const quoteForm = `/quote/?city=${encodeURIComponent(city.name)}`;
 
 const otherServices = Object.entries(services).filter(([slug]) => slug !== serviceSlug && slug !== 'junk-pickup');
@@ -89,7 +89,7 @@ const schema = {
   ],
 };
 ---
-<Layout title={title} description={description} canonical={canonical} schema={schema} redirectToCanonical={isJunkRemoval}>
+<Layout title={title} description={description} canonical={canonical} schema={schema} redirectToCanonical={isJunkRemoval} outOfArea={!isLocalCity(citySlug)}>
   <main>
     <section class="city-hero">
       <SiteNav />

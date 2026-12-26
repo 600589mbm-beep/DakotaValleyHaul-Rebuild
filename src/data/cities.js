@@ -2396,6 +2396,105 @@ export const cities = {
     },
     geo: { latitude: 45.1977, longitude: -93.3872 },
   },
+
+  'west-st-paul': {
+    name: 'West St. Paul',
+    county: 'Dakota County',
+    intro:
+      "Dakota Valley picks up furniture, mattresses, appliances and garage junk in West St. Paul, from Robert Street to the blocks around Thompson County Park. Set the items at the curb, in the driveway or in your garage, text us photos, and approve the total in writing before we come.",
+    metaTitle: 'Junk Removal West St. Paul, MN | Dakota Valley',
+    metaDescription:
+      'Junk removal in West St. Paul, MN. Text photos of furniture, mattresses, appliances or garage junk and approve a written price before pickup. $85 minimum.',
+    neighborhoods: [
+      'Robert Street corridor',
+      'Smith Avenue area',
+      'Dodd Road area',
+      'Oakdale Avenue area',
+      'Thompson Lake area',
+      'Harmon Park area',
+      'Marthaler Park area',
+      'Southview Park area',
+      'Garlough Park area',
+      'Emerson Park area',
+    ],
+    landmarks: [
+      'Thompson County Park',
+      'Dodge Nature Center',
+      'Harmon Park',
+      'Marthaler Park',
+      'Garlough Park',
+      'Southview Country Club',
+      'West St. Paul Sports Complex',
+      'Kennedy Park',
+    ],
+    geo: { latitude: 44.9161, longitude: -93.1017 },
+  },
+
+  'south-st-paul': {
+    name: 'South St. Paul',
+    county: 'Dakota County',
+    intro:
+      "Need a couch, a mattress or a pile of garage junk gone in South St. Paul? Dakota Valley picks up from the curb, driveway or garage, from Concord Street and Kaposia Landing to the blocks around Lorraine Park. Text us photos and you get the total in writing before you book.",
+    metaTitle: 'Junk Removal South St. Paul, MN | Dakota Valley',
+    metaDescription:
+      'Junk removal in South St. Paul, MN. Text photos of furniture, mattresses, appliances or yard debris and approve a written price before pickup. $85 minimum.',
+    neighborhoods: [
+      'Concord Street corridor',
+      'Southview Boulevard area',
+      'Kaposia Park area',
+      'Lorraine Park area',
+      'Northview Park area',
+      'McMorrow Field area',
+      'Fleming Field area',
+      'Grandview Park area',
+      'Verderosa Avenue area',
+      "Simon's Ravine area",
+    ],
+    landmarks: [
+      'Kaposia Landing',
+      'Kaposia Park',
+      'Lorraine Park',
+      'Northview Park',
+      'McMorrow Field',
+      "Simon's Ravine",
+      'Fleming Field',
+      'Doug Woog Arena',
+    ],
+    geo: { latitude: 44.8881, longitude: -93.0456 },
+  },
+
+  'mendota-heights': {
+    name: 'Mendota Heights',
+    county: 'Dakota County',
+    intro:
+      "Dakota Valley hauls old furniture, mattresses, appliances, garage junk and brush in Mendota Heights, including Friendly Hills, Ivy Hills and the Rogers Lake area. Put it at the curb, in the driveway or in your garage, text us photos, and see the full price in writing first.",
+    metaTitle: 'Junk Removal Mendota Heights, MN | Dakota Valley',
+    metaDescription:
+      'Junk removal in Mendota Heights, MN. Text photos of furniture, appliances, garage junk or brush and approve a written price before pickup. $85 minimum.',
+    neighborhoods: [
+      'Friendly Hills',
+      'Ivy Hills',
+      'Victoria Highlands',
+      'Valley View Heights',
+      'Kensington Park area',
+      'Copperfield Ponds area',
+      'Rogers Lake area',
+      'Wentworth Park area',
+      'Mendakota Park area',
+      'Pilot Knob Road area',
+    ],
+    landmarks: [
+      'Mendakota Park',
+      'Rogers Lake Park',
+      'Valley Park',
+      'Friendly Hills Park',
+      'Wentworth Park',
+      'Market Square Park',
+      'Oheyawahe / Historic Pilot Knob',
+      'Copperfield Ponds',
+    ],
+    geo: { latitude: 44.8869, longitude: -93.135 },
+  },
 };
 
 export function getCity(slug) {
@@ -2405,3 +2504,24 @@ export function getCity(slug) {
 export function getCitySlugs() {
   return Object.keys(cities);
 }
+
+// Pickups start from Eagan. City pages beyond this distance stay online for
+// anyone with the link, but are kept out of search engines, menus, lists and
+// sitemaps so search engines focus on the places the crew can actually reach.
+// Raise the limit to bring farther cities back.
+export const LOCAL_RADIUS_MILES = 60;
+const BASE = { latitude: 44.7892, longitude: -93.2047 };
+
+export function milesFromBase({ geo }) {
+  const rad = (degrees) => (degrees * Math.PI) / 180;
+  const a = Math.sin(rad(geo.latitude - BASE.latitude) / 2) ** 2
+    + Math.cos(rad(BASE.latitude)) * Math.cos(rad(geo.latitude)) * Math.sin(rad(geo.longitude - BASE.longitude) / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(a));
+}
+
+export const isLocalCity = (slug) => Boolean(cities[slug]) && milesFromBase(cities[slug]) <= LOCAL_RADIUS_MILES;
+
+// Nearest first.
+export const localCitySlugs = Object.keys(cities)
+  .filter(isLocalCity)
+  .sort((a, b) => milesFromBase(cities[a]) - milesFromBase(cities[b]));

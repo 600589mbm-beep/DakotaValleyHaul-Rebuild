@@ -30,12 +30,12 @@ export const services = {
   'junk-pickup': {
     name: 'Junk pickup',
     icon: 'Truck',
-    headline: 'Affordable curbside and garage junk pickup across Minnesota',
+    headline: 'Affordable curbside and garage junk pickup across the Twin Cities',
     intro:
       "Curbside, driveway and accessible-garage junk pickup with an $85 minimum for eligible jobs. Text photos for the full price in writing, approve it and confirm an available pickup window with the crew. No inside-home pickup.",
-    metaTitle: 'Junk Removal Minnesota | Dakota Valley',
+    metaTitle: 'Junk Removal in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Junk pickup in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Junk pickup in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       'Single-item pickup',
       'Multi-item bundles',
@@ -57,9 +57,9 @@ export const services = {
     headline: 'Furniture removal — sofas, beds, dressers, sectionals, office',
     intro:
       "Curbside, driveway and accessible-garage pickup for sofas, sectionals, dressers, beds, tables and office furniture. Eligible pickups have an $85 minimum; send photos for the complete written quote before booking. No inside-home carry-out.",
-    metaTitle: 'Furniture Removal Minnesota | Dakota Valley',
+    metaTitle: 'Furniture Removal in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Furniture removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Furniture removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
   "Sofa and sectional pickup",
   "Pre-staged mattresses and box springs",
@@ -78,12 +78,12 @@ export const services = {
   'appliance-recycling': {
     name: 'Appliance recycling',
     icon: 'Recycle',
-    headline: 'Appliance removal and certified recycling across Minnesota',
+    headline: 'Appliance removal and certified recycling across the Twin Cities',
     intro:
       'Paid pickup of pre-staged refrigerators, washers, dryers, stoves, dishwashers and microwaves. Send photos and your address for acceptance and a written quote. Have appliances safely disconnected by a qualified person before staging; do not cut refrigerant lines. Approve the price before confirming pickup.',
-    metaTitle: 'Appliance Recycling Minnesota | Dakota Valley',
+    metaTitle: 'Appliance Recycling in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Appliance recycling in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Appliance recycling in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       'Refrigerator and freezer pickup (refrigerant recovered EPA-certified)',
       'Washer and dryer removal',
@@ -105,9 +105,9 @@ export const services = {
     headline: 'Garage cleanout pickup — pre-selected and safely staged items',
     intro:
       'Paid pickup of approved boxes, furniture, sports equipment and other nonhazardous items you have selected for removal. Separate belongings you are keeping and provide a clear loading path from an accessible garage, driveway or curb. Send photos for a written quote and approve the price before confirming pickup.',
-    metaTitle: 'Garage Cleanout Pickup Minnesota | Dakota Valley',
+    metaTitle: 'Garage Cleanout Pickup in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Garage cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Garage cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       'Pickup of approved garage-staged loads',
       'Half-garage downsize',
@@ -129,9 +129,9 @@ export const services = {
     headline: 'Paid pickup of staged yard waste, brush and storm debris',
     intro:
       'Send photos of brush, branches, garden waste or storm debris for a paid pickup quote. Identify mixed materials such as lumber, fencing, soil or sod so the crew can review acceptance, weight and disposal needs. Stage approved debris at the curb, in the driveway or in an accessible garage. Approve the written total before confirming pickup; this is not a public drop-off site.',
-    metaTitle: 'Yard Waste Removal Minnesota | Dakota Valley',
+    metaTitle: 'Yard Waste Removal in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Paid yard waste removal in Minnesota. Brush, branches and staged storm debris reviewed from photos. Approve your written quote before confirming pickup.",
+      "Paid yard waste removal in the Twin Cities. Brush, branches and staged storm debris reviewed from photos. Approve your written quote before confirming pickup.",
     services: [
       'Brush and branch piles',
       'Storm debris cleanup',
@@ -153,9 +153,9 @@ export const services = {
     headline: 'Short-term dumpster and trailer drop for DIY loading',
     intro:
       "Request a dumpster or trailer for DIY loading during an agreed rental period. Send your address, access photos, material list and preferred dates. Availability, container size, permitted materials, weight limits, price, delivery and collection terms are confirmed in writing. A request does not reserve a container.",
-    metaTitle: 'Dumpster & Trailer Rental Minnesota | Dakota Valley',
+    metaTitle: 'Dumpster & Trailer Rental in the Twin Cities | Dakota Valley',
     metaDescription:
-      "Dumpster and trailer rental requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
+      "Dumpster and trailer rental requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
     services: [
       'Dumpster or trailer requests, subject to availability',
       'DIY loading during the agreed rental period',
@@ -177,9 +177,9 @@ export const services = {
     headline: "Paid mattress and box spring pickup — staged items only",
     intro:
       "Pickup of pre-staged mattresses, box springs and disassembled bed-frame pieces. Send photos showing size, quantity and condition. Eligible pickups have an $85 minimum; the written total includes the disposal requirements for your job. No bedroom or stair carry-out.",
-    metaTitle: "Mattress Disposal Minnesota | Dakota Valley",
+    metaTitle: "Mattress Disposal in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Paid mattress disposal in Minnesota. Stage mattresses and box springs curbside or in a garage. Get a written photo quote before confirming pickup.",
+      "Paid mattress disposal in the Twin Cities. Stage mattresses and box springs curbside or in a garage. Get a written photo quote before confirming pickup.",
     services: [
       "Single mattress pickup",
       "Multi-mattress bundles (move-out, hotel turnover)",
@@ -198,12 +198,12 @@ export const services = {
   'hot-tub-removal': {
     name: 'Hot tub removal',
     icon: 'Warehouse',
-    headline: "Hot tub disassembly and removal across Minnesota",
+    headline: "Hot tub disassembly and removal across the Twin Cities",
     intro:
       "Request outdoor hot tub removal with photos of the tub, its installation and the full access path. The crew reviews whether the project can be accepted and confirms disassembly, hauling, disposal and any preparation in the written quote. Approve the price and scope before confirming an available appointment.",
-    metaTitle: "Hot Tub Removal Minnesota | Dakota Valley",
+    metaTitle: "Hot Tub Removal in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Hot tub removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
+      "Hot tub removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
     services: [
       "Free-standing hot tub removal",
       "Sunken / below-grade tub removal",
@@ -224,10 +224,10 @@ export const services = {
     icon: 'Recycle',
     headline: "Scrap metal pickup and certified recycling",
     intro:
-      "Scrap metal removal across Minnesota \u2014 appliances, exercise equipment, fencing, gutters, swing sets, file cabinets, and bulk metal piles. Routed to certified Minnesota metal recyclers, not landfill.",
-    metaTitle: "Scrap Metal Pickup Minnesota | Dakota Valley",
+      "Scrap metal removal across the Twin Cities \u2014 appliances, exercise equipment, fencing, gutters, swing sets, file cabinets, and bulk metal piles. Routed to certified Minnesota metal recyclers, not landfill.",
+    metaTitle: "Scrap Metal Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Scrap metal removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Scrap metal removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       "Appliance metal recovery",
       "Aluminum, copper, steel piles",
@@ -248,10 +248,10 @@ export const services = {
     icon: 'Recycle',
     headline: "Electronics removal with R2-certified e-waste recycling",
     intro:
-      "Electronics pickup across Minnesota \u2014 TVs (including old CRTs), computers, monitors, printers, gaming consoles, audio equipment. Routed to R2-certified e-waste recyclers. Hard drives wiped or physically destroyed on request.",
-    metaTitle: "Electronics Removal Minnesota | Dakota Valley",
+      "Electronics pickup across the Twin Cities \u2014 TVs (including old CRTs), computers, monitors, printers, gaming consoles, audio equipment. Routed to R2-certified e-waste recyclers. Hard drives wiped or physically destroyed on request.",
+    metaTitle: "Electronics Removal in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Electronics removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Electronics removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       "CRT and flat-panel TV pickup",
       "Computer towers and laptops",
@@ -273,9 +273,9 @@ export const services = {
     headline: "Judgment-free pickup of pre-staged cleanout items",
     intro:
       "Discreet pickup of approved nonhazardous furniture, boxes and household items after safe curbside, driveway or garage staging. We do not enter living areas, sort rooms or handle hazardous cleanup. Send photos for a written quote and appointment confirmation.",
-    metaTitle: "Hoarder Cleanout Pickup Minnesota | Dakota Valley",
+    metaTitle: "Hoarder Cleanout Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Hoarder cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Hoarder cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
   "Pre-staged household furniture",
   "Approved boxes and storage items",
@@ -297,9 +297,9 @@ export const services = {
     headline: "Estate cleanout pickup — pre-staged items only",
     intro:
       "Estate cleanout pickup for approved furniture, boxes and household items that have already been safely staged at the curb, in the driveway or in an accessible garage. We do not sort or carry items from rooms inside the home. Text photos of everything to be collected for a written quote and a confirmed pickup window.",
-    metaTitle: "Estate Cleanout Pickup Minnesota | Dakota Valley",
+    metaTitle: "Estate Cleanout Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Estate cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Estate cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
   "Pre-selected furniture staged for pickup",
   "Approved boxes and household items",
@@ -321,9 +321,9 @@ export const services = {
     headline: "Attic cleanout pickup — pre-staged items only",
     intro:
       "Pickup of approved items from your attic cleanout after they are safely staged at the curb, in the driveway or in an accessible garage. We do not enter the attic or carry items on stairs. Text photos for a written quote and a pickup window confirmed by the crew.",
-    metaTitle: "Attic Cleanout Pickup Minnesota | Dakota Valley",
+    metaTitle: "Attic Cleanout Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Attic cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Attic cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       "Pickup of pre-staged attic items",
       "Selective box removal",
@@ -345,9 +345,9 @@ export const services = {
     headline: "Basement cleanout pickup — pre-staged items only",
     intro:
       "Pickup of approved items from your basement cleanout after they are safely staged at the curb, in the driveway or in an accessible garage. We do not enter the basement or carry items on stairs. Text photos for a written quote and a pickup window confirmed by the crew.",
-    metaTitle: "Basement Cleanout Pickup Minnesota | Dakota Valley",
+    metaTitle: "Basement Cleanout Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Basement cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Basement cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       "Pickup of pre-staged basement items",
       "Old furniture from basement",
@@ -366,12 +366,12 @@ export const services = {
   'fence-removal': {
     name: 'Fence removal',
     icon: 'Leaf',
-    headline: "Fence removal and hauling across Minnesota",
+    headline: "Fence removal and hauling across the Twin Cities",
     intro:
       "Request outdoor fence removal with photos of the fence, posts, footings and access. The crew reviews the project and confirms any dismantling, footing work, hauling and cleanup in a written quote. Approve the exact scope and price before confirming an available appointment.",
-    metaTitle: "Fence Removal Minnesota | Dakota Valley",
+    metaTitle: "Fence Removal in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Fence removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
+      "Fence removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
     services: [
       "Wood fence removal",
       "Chain-link fence removal",
@@ -390,12 +390,12 @@ export const services = {
   'shed-removal': {
     name: 'Shed removal',
     icon: 'Warehouse',
-    headline: "Shed removal and demolition across Minnesota",
+    headline: "Shed removal and demolition across the Twin Cities",
     intro:
       "Request outdoor shed removal with photos of the structure, contents, foundation and access. The crew reviews acceptance and confirms dismantling, debris hauling, cleanup and any foundation work in a written quote. Approve the scope and price before confirming an available appointment.",
-    metaTitle: "Shed Removal Minnesota | Dakota Valley",
+    metaTitle: "Shed Removal in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Shed removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
+      "Shed removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
     services: [
       "Wood shed dismantling + haul",
       "Metal shed (Tuff Shed etc.) breakdown",
@@ -417,9 +417,9 @@ export const services = {
     headline: "Paid single-item pickup — get a written photo quote",
     intro:
       "Need one bulky item gone? Send photos of the sofa, dresser, appliance or other item for a written quote. Eligible curbside, driveway and accessible-garage pickups have an $85 minimum, not a fixed price for every item. Your pickup window is confirmed with the crew.",
-    metaTitle: "Single-Item Pickup Minnesota | Dakota Valley",
+    metaTitle: "Single-Item Pickup in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Single-item pickup in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
+      "Single-item pickup in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.",
     services: [
       "Single sofa or sectional",
       "Single refrigerator",
@@ -441,9 +441,9 @@ export const services = {
     headline: "Outdoor project requests and pre-staged renovation debris",
     intro:
       "Outdoor light-demolition requests and pre-staged renovation debris are reviewed from photos. Accepted project scope, access, hauling and disposal are confirmed in writing before booking. No interior demolition or inside-home carry-out is offered.",
-    metaTitle: "Outdoor Demolition Minnesota | Dakota Valley",
+    metaTitle: "Outdoor Demolition in the Twin Cities | Dakota Valley",
     metaDescription:
-      "Light demolition requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
+      "Light demolition requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.",
     services: ["Outdoor shed requests, subject to written scope approval","Outdoor fence requests, subject to written scope approval","Outdoor deck requests, subject to written scope approval","Pre-staged bathroom renovation debris","Pre-staged kitchen cabinets and counters","Outdoor hot-tub requests, subject to written scope approval"],
     process: [
   "Send photos of the full outdoor project and access, or describe the requested rental.",

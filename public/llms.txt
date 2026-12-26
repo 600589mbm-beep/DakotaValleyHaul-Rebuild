@@ -45,100 +45,86 @@ Customers request paid pickup. This website does not offer a public drop-off sit
 
 ## Services
 
-- [Junk pickup](https://dakotavalleyjunkremovalservice.com/services/junk-pickup/): Junk pickup in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Furniture removal](https://dakotavalleyjunkremovalservice.com/services/furniture-removal/): Furniture removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Appliance recycling](https://dakotavalleyjunkremovalservice.com/services/appliance-recycling/): Appliance recycling in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Garage cleanout](https://dakotavalleyjunkremovalservice.com/services/garage-cleanout/): Garage cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Yard and storm debris](https://dakotavalleyjunkremovalservice.com/services/yard-debris/): Paid yard waste removal in Minnesota. Brush, branches and staged storm debris reviewed from photos. Approve your written quote before confirming pickup.
-- [Dumpster and trailer rental](https://dakotavalleyjunkremovalservice.com/services/dumpster-rental/): Dumpster and trailer rental requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
-- [Mattress removal](https://dakotavalleyjunkremovalservice.com/services/mattress-removal/): Paid mattress disposal in Minnesota. Stage mattresses and box springs curbside or in a garage. Get a written photo quote before confirming pickup.
-- [Hot tub removal](https://dakotavalleyjunkremovalservice.com/services/hot-tub-removal/): Hot tub removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
-- [Scrap metal removal](https://dakotavalleyjunkremovalservice.com/services/scrap-metal-removal/): Scrap metal removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Electronics removal](https://dakotavalleyjunkremovalservice.com/services/electronics-removal/): Electronics removal in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Hoarder cleanout](https://dakotavalleyjunkremovalservice.com/services/hoarder-cleanout/): Hoarder cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Estate cleanout](https://dakotavalleyjunkremovalservice.com/services/estate-cleanout/): Estate cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Attic cleanout](https://dakotavalleyjunkremovalservice.com/services/attic-cleanout/): Attic cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Basement cleanout](https://dakotavalleyjunkremovalservice.com/services/basement-cleanout/): Basement cleanout in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Fence removal](https://dakotavalleyjunkremovalservice.com/services/fence-removal/): Fence removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
-- [Shed removal](https://dakotavalleyjunkremovalservice.com/services/shed-removal/): Shed removal requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
-- [Single-item pickup](https://dakotavalleyjunkremovalservice.com/services/single-item-pickup/): Single-item pickup in Minnesota. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
-- [Light demolition](https://dakotavalleyjunkremovalservice.com/services/demolition/): Light demolition requests in Minnesota. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
+- [Junk pickup](https://dakotavalleyjunkremovalservice.com/services/junk-pickup/): Junk pickup in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Furniture removal](https://dakotavalleyjunkremovalservice.com/services/furniture-removal/): Furniture removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Appliance recycling](https://dakotavalleyjunkremovalservice.com/services/appliance-recycling/): Appliance recycling in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Garage cleanout](https://dakotavalleyjunkremovalservice.com/services/garage-cleanout/): Garage cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Yard and storm debris](https://dakotavalleyjunkremovalservice.com/services/yard-debris/): Paid yard waste removal in the Twin Cities. Brush, branches and staged storm debris reviewed from photos. Approve your written quote before confirming pickup.
+- [Dumpster and trailer rental](https://dakotavalleyjunkremovalservice.com/services/dumpster-rental/): Dumpster and trailer rental requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
+- [Mattress removal](https://dakotavalleyjunkremovalservice.com/services/mattress-removal/): Paid mattress disposal in the Twin Cities. Stage mattresses and box springs curbside or in a garage. Get a written photo quote before confirming pickup.
+- [Hot tub removal](https://dakotavalleyjunkremovalservice.com/services/hot-tub-removal/): Hot tub removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
+- [Scrap metal removal](https://dakotavalleyjunkremovalservice.com/services/scrap-metal-removal/): Scrap metal removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Electronics removal](https://dakotavalleyjunkremovalservice.com/services/electronics-removal/): Electronics removal in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Hoarder cleanout](https://dakotavalleyjunkremovalservice.com/services/hoarder-cleanout/): Hoarder cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Estate cleanout](https://dakotavalleyjunkremovalservice.com/services/estate-cleanout/): Estate cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Attic cleanout](https://dakotavalleyjunkremovalservice.com/services/attic-cleanout/): Attic cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Basement cleanout](https://dakotavalleyjunkremovalservice.com/services/basement-cleanout/): Basement cleanout in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Fence removal](https://dakotavalleyjunkremovalservice.com/services/fence-removal/): Fence removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
+- [Shed removal](https://dakotavalleyjunkremovalservice.com/services/shed-removal/): Shed removal requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
+- [Single-item pickup](https://dakotavalleyjunkremovalservice.com/services/single-item-pickup/): Single-item pickup in the Twin Cities. Text photos for a written quote and confirmed pickup window. Curbside or garage staging; no inside-home pickup.
+- [Light demolition](https://dakotavalleyjunkremovalservice.com/services/demolition/): Light demolition requests in the Twin Cities. Send project and access photos. Scope, price and scheduling require written confirmation; no interior work.
 
 ## Cities
 
-- [Apple Valley](https://dakotavalleyjunkremovalservice.com/cities/apple-valley/)
-- [Albert Lea](https://dakotavalleyjunkremovalservice.com/cities/albert-lea/)
-- [Alexandria](https://dakotavalleyjunkremovalservice.com/cities/alexandria-mn/)
-- [Austin](https://dakotavalleyjunkremovalservice.com/cities/austin-mn/)
-- [Bemidji](https://dakotavalleyjunkremovalservice.com/cities/bemidji/)
-- [Bloomington](https://dakotavalleyjunkremovalservice.com/cities/bloomington/)
-- [Brainerd](https://dakotavalleyjunkremovalservice.com/cities/brainerd/)
-- [Burnsville](https://dakotavalleyjunkremovalservice.com/cities/burnsville/)
-- [Duluth](https://dakotavalleyjunkremovalservice.com/cities/duluth/)
 - [Eagan](https://dakotavalleyjunkremovalservice.com/cities/eagan/)
-- [Eden Prairie](https://dakotavalleyjunkremovalservice.com/cities/eden-prairie/)
-- [Edina](https://dakotavalleyjunkremovalservice.com/cities/edina/)
-- [Faribault](https://dakotavalleyjunkremovalservice.com/cities/faribault/)
-- [Farmington](https://dakotavalleyjunkremovalservice.com/cities/farmington/)
-- [Fergus Falls](https://dakotavalleyjunkremovalservice.com/cities/fergus-falls/)
-- [Hastings](https://dakotavalleyjunkremovalservice.com/cities/hastings/)
-- [Hopkins](https://dakotavalleyjunkremovalservice.com/cities/hopkins/)
-- [Hutchinson](https://dakotavalleyjunkremovalservice.com/cities/hutchinson-mn/)
+- [Burnsville](https://dakotavalleyjunkremovalservice.com/cities/burnsville/)
+- [Apple Valley](https://dakotavalleyjunkremovalservice.com/cities/apple-valley/)
+- [Rosemount](https://dakotavalleyjunkremovalservice.com/cities/rosemount/)
+- [Bloomington](https://dakotavalleyjunkremovalservice.com/cities/bloomington/)
+- [Savage](https://dakotavalleyjunkremovalservice.com/cities/savage/)
+- [Richfield](https://dakotavalleyjunkremovalservice.com/cities/richfield/)
+- [Mendota Heights](https://dakotavalleyjunkremovalservice.com/cities/mendota-heights/)
 - [Inver Grove Heights](https://dakotavalleyjunkremovalservice.com/cities/inver-grove-heights/)
 - [Lakeville](https://dakotavalleyjunkremovalservice.com/cities/lakeville/)
-- [Mankato](https://dakotavalleyjunkremovalservice.com/cities/mankato/)
-- [Maple Grove](https://dakotavalleyjunkremovalservice.com/cities/maple-grove/)
-- [Maplewood](https://dakotavalleyjunkremovalservice.com/cities/maplewood/)
-- [Marshall](https://dakotavalleyjunkremovalservice.com/cities/marshall-mn/)
-- [Minneapolis](https://dakotavalleyjunkremovalservice.com/cities/minneapolis/)
-- [Minnetonka](https://dakotavalleyjunkremovalservice.com/cities/minnetonka/)
-- [Moorhead](https://dakotavalleyjunkremovalservice.com/cities/moorhead/)
-- [New Ulm](https://dakotavalleyjunkremovalservice.com/cities/new-ulm-mn/)
-- [Northfield](https://dakotavalleyjunkremovalservice.com/cities/northfield/)
-- [Owatonna](https://dakotavalleyjunkremovalservice.com/cities/owatonna/)
-- [Plymouth](https://dakotavalleyjunkremovalservice.com/cities/plymouth/)
-- [Red Wing](https://dakotavalleyjunkremovalservice.com/cities/red-wing/)
-- [Richfield](https://dakotavalleyjunkremovalservice.com/cities/richfield/)
-- [Rochester](https://dakotavalleyjunkremovalservice.com/cities/rochester/)
-- [Rosemount](https://dakotavalleyjunkremovalservice.com/cities/rosemount/)
-- [Roseville](https://dakotavalleyjunkremovalservice.com/cities/roseville/)
-- [Shoreview](https://dakotavalleyjunkremovalservice.com/cities/shoreview/)
-- [St. Cloud](https://dakotavalleyjunkremovalservice.com/cities/st-cloud/)
-- [St. Louis Park](https://dakotavalleyjunkremovalservice.com/cities/st-louis-park/)
-- [St. Paul](https://dakotavalleyjunkremovalservice.com/cities/st-paul/)
-- [White Bear Lake](https://dakotavalleyjunkremovalservice.com/cities/white-bear-lake/)
-- [Willmar](https://dakotavalleyjunkremovalservice.com/cities/willmar/)
-- [Winona](https://dakotavalleyjunkremovalservice.com/cities/winona/)
-- [Woodbury](https://dakotavalleyjunkremovalservice.com/cities/woodbury/)
-- [Brooklyn Park](https://dakotavalleyjunkremovalservice.com/cities/brooklyn-park/)
-- [Blaine](https://dakotavalleyjunkremovalservice.com/cities/blaine/)
-- [Coon Rapids](https://dakotavalleyjunkremovalservice.com/cities/coon-rapids/)
-- [Shakopee](https://dakotavalleyjunkremovalservice.com/cities/shakopee/)
-- [Cottage Grove](https://dakotavalleyjunkremovalservice.com/cities/cottage-grove/)
-- [Andover](https://dakotavalleyjunkremovalservice.com/cities/andover/)
-- [Savage](https://dakotavalleyjunkremovalservice.com/cities/savage/)
+- [Edina](https://dakotavalleyjunkremovalservice.com/cities/edina/)
+- [West St. Paul](https://dakotavalleyjunkremovalservice.com/cities/west-st-paul/)
+- [South St. Paul](https://dakotavalleyjunkremovalservice.com/cities/south-st-paul/)
+- [Farmington](https://dakotavalleyjunkremovalservice.com/cities/farmington/)
 - [Prior Lake](https://dakotavalleyjunkremovalservice.com/cities/prior-lake/)
-- [Chaska](https://dakotavalleyjunkremovalservice.com/cities/chaska/)
-- [Oakdale](https://dakotavalleyjunkremovalservice.com/cities/oakdale/)
+- [St. Paul](https://dakotavalleyjunkremovalservice.com/cities/st-paul/)
+- [Cottage Grove](https://dakotavalleyjunkremovalservice.com/cities/cottage-grove/)
+- [Minneapolis](https://dakotavalleyjunkremovalservice.com/cities/minneapolis/)
+- [Hopkins](https://dakotavalleyjunkremovalservice.com/cities/hopkins/)
+- [St. Louis Park](https://dakotavalleyjunkremovalservice.com/cities/st-louis-park/)
+- [Eden Prairie](https://dakotavalleyjunkremovalservice.com/cities/eden-prairie/)
+- [Maplewood](https://dakotavalleyjunkremovalservice.com/cities/maplewood/)
+- [Roseville](https://dakotavalleyjunkremovalservice.com/cities/roseville/)
+- [Woodbury](https://dakotavalleyjunkremovalservice.com/cities/woodbury/)
+- [Minnetonka](https://dakotavalleyjunkremovalservice.com/cities/minnetonka/)
+- [Shakopee](https://dakotavalleyjunkremovalservice.com/cities/shakopee/)
 - [Chanhassen](https://dakotavalleyjunkremovalservice.com/cities/chanhassen/)
-- [Elk River](https://dakotavalleyjunkremovalservice.com/cities/elk-river/)
-- [Champlin](https://dakotavalleyjunkremovalservice.com/cities/champlin/)
+- [Oakdale](https://dakotavalleyjunkremovalservice.com/cities/oakdale/)
+- [Hastings](https://dakotavalleyjunkremovalservice.com/cities/hastings/)
+- [Chaska](https://dakotavalleyjunkremovalservice.com/cities/chaska/)
+- [Plymouth](https://dakotavalleyjunkremovalservice.com/cities/plymouth/)
+- [Shoreview](https://dakotavalleyjunkremovalservice.com/cities/shoreview/)
+- [Brooklyn Park](https://dakotavalleyjunkremovalservice.com/cities/brooklyn-park/)
+- [White Bear Lake](https://dakotavalleyjunkremovalservice.com/cities/white-bear-lake/)
+- [Northfield](https://dakotavalleyjunkremovalservice.com/cities/northfield/)
+- [Maple Grove](https://dakotavalleyjunkremovalservice.com/cities/maple-grove/)
+- [Coon Rapids](https://dakotavalleyjunkremovalservice.com/cities/coon-rapids/)
+- [Blaine](https://dakotavalleyjunkremovalservice.com/cities/blaine/)
 - [Lino Lakes](https://dakotavalleyjunkremovalservice.com/cities/lino-lakes/)
-- [Forest Lake](https://dakotavalleyjunkremovalservice.com/cities/forest-lake/)
 - [Stillwater](https://dakotavalleyjunkremovalservice.com/cities/stillwater/)
+- [Champlin](https://dakotavalleyjunkremovalservice.com/cities/champlin/)
 - [Anoka](https://dakotavalleyjunkremovalservice.com/cities/anoka/)
+- [Andover](https://dakotavalleyjunkremovalservice.com/cities/andover/)
+- [Faribault](https://dakotavalleyjunkremovalservice.com/cities/faribault/)
+- [Forest Lake](https://dakotavalleyjunkremovalservice.com/cities/forest-lake/)
+- [Red Wing](https://dakotavalleyjunkremovalservice.com/cities/red-wing/)
+- [Elk River](https://dakotavalleyjunkremovalservice.com/cities/elk-river/)
+- [Owatonna](https://dakotavalleyjunkremovalservice.com/cities/owatonna/)
+- [Hutchinson](https://dakotavalleyjunkremovalservice.com/cities/hutchinson-mn/)
+- [Mankato](https://dakotavalleyjunkremovalservice.com/cities/mankato/)
 
 ## Counties
 
+- [Dakota County](https://dakotavalleyjunkremovalservice.com/counties/dakota-county/)
+- [Scott County](https://dakotavalleyjunkremovalservice.com/counties/scott-county/)
 - [Hennepin County](https://dakotavalleyjunkremovalservice.com/counties/hennepin-county/)
 - [Ramsey County](https://dakotavalleyjunkremovalservice.com/counties/ramsey-county/)
-- [Dakota County](https://dakotavalleyjunkremovalservice.com/counties/dakota-county/)
-- [Anoka County](https://dakotavalleyjunkremovalservice.com/counties/anoka-county/)
 - [Washington County](https://dakotavalleyjunkremovalservice.com/counties/washington-county/)
-- [Scott County](https://dakotavalleyjunkremovalservice.com/counties/scott-county/)
 - [Carver County](https://dakotavalleyjunkremovalservice.com/counties/carver-county/)
-- [Olmsted County](https://dakotavalleyjunkremovalservice.com/counties/olmsted-county/)
-- [St. Louis County](https://dakotavalleyjunkremovalservice.com/counties/st-louis-county/)
-- [Stearns County](https://dakotavalleyjunkremovalservice.com/counties/stearns-county/)
+- [Anoka County](https://dakotavalleyjunkremovalservice.com/counties/anoka-county/)
 - [Wright County](https://dakotavalleyjunkremovalservice.com/counties/wright-county/)
 - [Sherburne County](https://dakotavalleyjunkremovalservice.com/counties/sherburne-county/)

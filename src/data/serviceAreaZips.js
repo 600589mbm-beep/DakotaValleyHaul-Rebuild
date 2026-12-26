@@ -69,6 +69,9 @@ const zipLists = {
   'forest-lake': ['55025'],
   stillwater: ['55082', '55083'],
   anoka: ['55303'],
+  'west-st-paul': ['55118'],
+  'south-st-paul': ['55075'],
+  'mendota-heights': ['55118', '55120'],
 };
 
 // The source URL follows the city article title, including the three Saint/St.

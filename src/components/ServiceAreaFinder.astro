@@ -1,6 +1,6 @@
 ---
-import { cities } from '../data/cities.js';
-import { counties } from '../data/counties.js';
+import { cities, localCitySlugs } from '../data/cities.js';
+import { counties, localCountySlugs } from '../data/counties.js';
 import { serviceAreaZips } from '../data/serviceAreaZips.js';
 
 interface Props {
@@ -17,7 +17,7 @@ const {
   expanded = false,
 } = Astro.props;
 const featuredCitySlugs = ['eagan', 'apple-valley', 'burnsville', 'lakeville', 'rosemount', 'inver-grove-heights', 'minneapolis', 'st-paul', 'bloomington', 'edina', 'maple-grove', 'woodbury'];
-const cityEntries = Object.entries(cities).sort(([, a], [, b]) => a.name.localeCompare(b.name));
+const cityEntries = localCitySlugs.map((slug) => [slug, cities[slug]]).sort(([, a], [, b]) => a.name.localeCompare(b.name));
 const inputId = `${id}-search-input`;
 const listId = `${id}-cities-list`;
 const helpId = `${id}-search-help`;
@@ -46,7 +46,7 @@ const statusId = `${id}-filter-announce`;
     {featuredCitySlugs.map((slug) => cities[slug] && (
       <a href={`/cities/${slug}/`} class="areas-pill" data-track="city_click" data-astro-prefetch>{cities[slug].name}</a>
     ))}
-    <button type="button" class="areas-pill areas-pill-allmn" id={`${id}-allmn-button`} aria-controls={listId} data-area-reset>All Minnesota</button>
+    <button type="button" class="areas-pill areas-pill-allmn" id={`${id}-allmn-button`} aria-controls={listId} data-area-reset>All cities</button>
   </div>
 
   <p class="areas-result-count" id={statusId} role="status" aria-live="polite" aria-atomic="true" data-area-status>Browse all {cityEntries.length} Minnesota cities.</p>
@@ -65,8 +65,8 @@ const statusId = `${id}-filter-announce`;
 
   <p class="areas-coverage-note">Search includes common ZIP codes for the cities below. A ZIP match helps you find a city page; pickup availability is confirmed with your quote.</p>
   <div class="areas-featured areas-counties" role="group" aria-label="Browse by county">
-    {Object.entries(counties).map(([slug, county]) => (
-      <a href={`/counties/${slug}/`} class="areas-pill" data-track="county_click">{county.name}</a>
+    {localCountySlugs.map((slug) => (
+      <a href={`/counties/${slug}/`} class="areas-pill" data-track="county_click">{counties[slug].name}</a>
     ))}
   </div>
 </section>

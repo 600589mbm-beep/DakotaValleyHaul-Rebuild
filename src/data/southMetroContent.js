@@ -1,6 +1,8 @@
 // Editorial content for the six South Metro city hubs.
 // Scenarios below describe how to prepare a pickup, not completed jobs or local demand statistics.
 export const southMetroCities = ['eagan', 'apple-valley', 'burnsville', 'inver-grove-heights', 'farmington', 'lakeville'];
+// Close neighbors linked beside the six hubs above.
+export const nearbyCities = ['rosemount', 'savage', 'prior-lake', 'mendota-heights', 'west-st-paul', 'south-st-paul', 'hastings'];
 
 export const southMetroContent = {
   eagan: {

@@ -1,8 +1,9 @@
 ---
+import { quoteSms } from '../lib/text-quote.js';
 import { Icon } from 'astro-icon/components';
 
 interface Props { smsLink?: string; }
-const { smsLink = 'sms:+19522325107' } = Astro.props;
+const { smsLink = quoteSms(Astro.url.pathname) } = Astro.props;
 const links = [
   { href: '/services/', label: 'Services' },
   { href: '/pricing/', label: 'Pricing' },
