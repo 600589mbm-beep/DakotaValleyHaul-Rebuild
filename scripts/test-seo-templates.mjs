@@ -199,3 +199,20 @@ for (const slug of southMetroCities) {
   }
 }
 console.log('South Metro city hubs: crawlable city, service, guide and county links; honest job provenance; reciprocal guide links.');
+
+// City + service pages show only the records filed under that service.
+let recordPages = 0;
+for (const citySlug of Object.keys(cities)) {
+  for (const serviceSlug of Object.keys(services).filter((slug) => slug !== 'junk-pickup')) {
+    const route = `/cities/${citySlug}/${serviceSlug}/`;
+    const html = await page(route);
+    const expected = (localJobRecords[citySlug] || []).filter((job) => job.service === serviceSlug);
+    const shown = html.match(/<section[^>]*data-local-job-records[\s\S]*?<\/section>/)?.[0];
+    if (!expected.length) { assert.equal(shown, undefined, `${route}: no records for this service`); continue; }
+    recordPages++;
+    assert.equal(shown.match(/<article/g).length, expected.length, `${route}: record count`);
+    for (const job of expected) assert.ok(shown.includes(job.title) && shown.includes(job.status), `${route}: record and its documented status`);
+  }
+  assert.match(await page(`/cities/${citySlug}/`), /srcset="[^"]+\.webp \d+w/, `${citySlug}: resized job photos`);
+}
+console.log(`City service records: ${recordPages} pages show their matching dated records.`);

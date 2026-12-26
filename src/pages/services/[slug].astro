@@ -11,6 +11,7 @@ import { businessNode } from '../../data/schemaBusiness.js';
 import { cities } from '../../data/cities.js';
 import { southMetroCities } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
+import { photoSrcset } from '../../lib/photo-srcset.js';
 import { serviceAngles, faqSchema } from '../../data/comboContent.js';
 
 export function getStaticPaths() {
@@ -27,6 +28,7 @@ const canonical = `https://dakotavalleyjunkremovalservice.com/services/${slug}/`
 const ctaSms = `${smsLink}?&body=${encodeURIComponent(`${service.name} request.\nPlease send photos and item details.`)}`;
 const popularCities = [...southMetroCities.map(key => [key, cities[key]]), ...Object.entries(cities).filter(([key]) => !southMetroCities.includes(key))].slice(0, 12);
 const heroPhoto = pickPhotos(slug, 1)[0];
+const heroSrcset = await photoSrcset(heroPhoto, [480, 800, 1200, 1600]);
 const isSpecialty = isSpecialtyService(slug);
 
 // Per-service FAQ — statewide phrasing. Answers are sourced from booking.js
@@ -127,6 +129,8 @@ const schema = {
     <figure class="city-hero-image">
       <img
         src={heroPhoto.src}
+        srcset={heroSrcset}
+        sizes="(max-width: 1212px) calc(100vw - 32px), 1180px"
         width={heroPhoto.width}
         height={heroPhoto.height}
         alt={describePhoto(heroPhoto)}

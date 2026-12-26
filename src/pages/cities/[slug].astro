@@ -10,6 +10,7 @@ import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { services, cityServicePath } from '../../data/services.js';
 import { southMetroContent, southMetroCities, localJobRecords } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
+import { photoSrcset } from '../../lib/photo-srcset.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { cityFaqs, comboLocalNotes, faqSchema } from '../../data/comboContent.js';
 import { cityDisposal } from '../../data/cityDisposal.js';
@@ -25,6 +26,8 @@ const { city, slug } = Astro.props;
 const cityPhotos = pickPhotos(slug, 3);
 const heroPhoto = cityPhotos[0];
 const galleryPhotos = cityPhotos.slice(1);
+const heroSrcset = await photoSrcset(heroPhoto, [480, 800, 1200, 1600]);
+const gallerySrcsets = await Promise.all(galleryPhotos.map((photo) => photoSrcset(photo, [400, 760])));
 const phoneDisplay = '(952) 232-5107';
 const smsLink = 'sms:+19522325107';
 const email = 'info@dakotavalleyjunkremovalservice.com';
@@ -103,6 +106,8 @@ const schema = {
     <figure class="city-hero-image">
       <img
         src={heroPhoto.src}
+        srcset={heroSrcset}
+        sizes="(max-width: 1212px) calc(100vw - 32px), 1180px"
         width={heroPhoto.width}
         height={heroPhoto.height}
         alt={describePhoto(heroPhoto)}
@@ -235,11 +240,13 @@ const schema = {
       </div>
       <p class="section-copy" data-photo-provenance>These photos come from Dakota Valley Junk Removal’s job collection. {local && 'Individual job locations and dates were not supplied.'} For service in {city.name}, send photos of your own items for a written quote.</p>
       <div class="city-gallery-grid">
-        {galleryPhotos.map((p) => (
+        {galleryPhotos.map((p, i) => (
           <figure>
             <a href={p.src} aria-label={`View full photo: ${describePhoto(p)}`}>
               <img
                 src={p.src}
+                srcset={gallerySrcsets[i]}
+                sizes="(max-width: 560px) calc(100vw - 32px), 380px"
                 width={p.width}
                 height={p.height}
                 alt={describePhoto(p)}
