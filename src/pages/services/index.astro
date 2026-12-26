@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { quoteSms } from '../../lib/text-quote.js';
 import { services } from '../../data/services.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { businessNode, BUSINESS_ID, SITE } from '../../data/schemaBusiness.js';
@@ -130,7 +131,7 @@ const schema = {
     </section>
     <SiteFooter />
     <div class="mobile-cta" aria-label="Quick actions">
-      <a class="button primary" href="sms:+19522325107">Text Photos</a>
+      <a class="button primary" href={quoteSms(Astro.url.pathname)}>Text Photos</a>
       <a class="button secondary" href="/quote/">Get a Quote</a>
     </div>
   </main>

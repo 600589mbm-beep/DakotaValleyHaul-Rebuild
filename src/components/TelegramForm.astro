@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { WORKER_URL } from '../data/booking.js';
+import { quoteSms } from '../lib/text-quote.js';
 import PickupCalendar from './PickupCalendar.astro';
 ---
 <form class="tg-form" id="tg-form" data-worker-url={WORKER_URL} action={WORKER_URL} method="post" enctype="multipart/form-data" aria-label="Get a Quote">
@@ -64,9 +65,9 @@ import PickupCalendar from './PickupCalendar.astro';
 
   <p class="tg-form-fallback">
     <Icon name="lucide:message-square-text" size={14} />
-    <span>Prefer text? Send photos directly to <a href="sms:+19522325107">(952) 232-5107</a>.</span>
+    <span>Prefer text? Send photos directly to <a href={quoteSms(Astro.url.pathname)}>(952) 232-5107</a>.</span>
   </p>
-  <noscript><p>For photo previews and inline help, enable JavaScript. You can also text your details and photos to <a href="sms:+19522325107">(952) 232-5107</a>.</p></noscript>
+  <noscript><p>For photo previews and inline help, enable JavaScript. You can also text your details and photos to <a href={quoteSms(Astro.url.pathname)}>(952) 232-5107</a>.</p></noscript>
 </form>
 
 <style>

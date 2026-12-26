@@ -5,6 +5,7 @@ import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { quoteSms } from '../../lib/text-quote.js';
 import TrustBar from '../../components/TrustBar.astro';
 import { cities, getCitySlugs } from '../../data/cities.js';
 import { tiers, PRICE_FLOOR } from '../../data/pricing.js';
@@ -23,8 +24,7 @@ const phoneDisplay = '(952) 232-5107';
 const agg = reviewsData.aggregate || { ratingValue: 5.0, reviewCount: 0 };
 const verified = reviewsData.source === 'verified-third-party' || reviewsData.source === 'google';
 
-const smsBody = encodeURIComponent(`Hi Dakota Valley — I'd like a junk removal quote in ${city.name}, MN. Here are photos and item details:`);
-const citySms = `sms:+19522325107?&body=${smsBody}`;
+const citySms = quoteSms(Astro.url.pathname);
 const county = city.county || 'your county';
 const q = quoteContent(city, slug);
 

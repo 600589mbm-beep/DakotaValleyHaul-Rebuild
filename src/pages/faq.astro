@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import { questionSms, quoteSms } from '../lib/text-quote.js';
 import { businessNode, BUSINESS_ID, SITE } from '../data/schemaBusiness.js';
 import { PRICE_FLOOR_DETAIL, QUOTE_POLICY, SCHEDULING_POLICY, COVERAGE_POLICY, NO_INSIDE_PICKUP, PICKUP_REQUIREMENTS, UNATTENDED_POLICY, SPECIALTY_POLICY } from '../data/servicePolicy.js';
 
@@ -101,12 +102,12 @@ const schema = {
       </div>
       <div class="hero-actions">
         <a class="button primary" href="/quote/">Get a Quote</a>
-        <a class="button secondary" href="sms:+19522325107">Text a question</a>
+        <a class="button secondary" href={questionSms}>Text a question</a>
       </div>
     </section>
     <SiteFooter />
     <div class="mobile-cta" aria-label="Quick actions">
-      <a class="button primary" href="sms:+19522325107">Text Photos</a>
+      <a class="button primary" href={quoteSms(Astro.url.pathname)}>Text Photos</a>
       <a class="button secondary" href="/quote/">Get a Quote</a>
     </div>
   </main>

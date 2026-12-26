@@ -1,7 +1,8 @@
 ---
+import { quoteSms } from '../lib/text-quote.js';
 import { Icon } from 'astro-icon/components';
 
-const smsLink = 'sms:+19522325107';
+const smsLink = quoteSms(Astro.url.pathname);
 const quoteFactors = [
   { label: 'How much there is', detail: 'Photos help us see the true volume instead of guessing from a phone description.' },
   { label: 'Weight and material', detail: 'Dense debris and specialty items can carry different disposal requirements.' },

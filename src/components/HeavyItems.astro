@@ -1,6 +1,7 @@
 ---
 // "Heavy / awkward items we still take" — the moat. Competitors duck these;
 // owning them wins high-intent searches.
+import { quoteSms } from '../lib/text-quote.js';
 import { Icon } from 'astro-icon/components';
 const items = [
   { name: 'Hot tubs', icon: 'lucide:bath', note: 'Drained, cut down, hauled' },
@@ -10,7 +11,7 @@ const items = [
   { name: 'Riding mowers', icon: 'lucide:tractor', note: 'Fluids handled right' },
   { name: 'Swing sets & trampolines', icon: 'lucide:trees', note: 'Backyard teardown' },
 ];
-const smsLink = 'sms:+19522325107';
+const smsLink = quoteSms(Astro.url.pathname);
 ---
 <section class="section heavy" aria-label="Heavy and awkward items we take">
   <div class="section-head"><div>
