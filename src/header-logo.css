@@ -13,7 +13,7 @@
   background-image: url('/dakota-valley-logo.svg');
   background-repeat: no-repeat;
   background-position: center;
-  background-size: calc(100% - 24px) auto;
+  background-size: auto calc(100% - 4px);
   box-shadow: 0 10px 26px rgba(0, 22, 52, 0.24);
   transition: transform 160ms ease, box-shadow 160ms ease;
 }

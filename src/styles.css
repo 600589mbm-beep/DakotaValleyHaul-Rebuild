@@ -872,11 +872,13 @@ details p { color: var(--muted); line-height: 1.65; margin: 0; padding: 0 20px 2
   white-space: nowrap;
 }
 .price-floor svg { color: var(--blue); }
+.hero-actions .price-floor,
 .city-cta .price-floor {
   background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.28);
 }
+.hero-actions .price-floor svg,
 .city-cta .price-floor svg { color: #ffffff; }
 
 /* ─── TelegramForm (booking form) ───────────────────────── */
