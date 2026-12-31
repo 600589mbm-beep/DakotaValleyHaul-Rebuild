@@ -31,7 +31,7 @@ jobs:
       - name: Install test dependencies
         run: npm ci
       - name: Test Worker and attribution
-        run: node --test src/lib/lead-attribution.test.js worker/lead-tracking.test.js
+        run: node --test src/lib/lead-attribution.test.js worker/lead-tracking.test.js worker/jsm-request.test.js
       - name: Prepare private lead reporting
         run: node scripts/configure-lead-tracking.mjs prepare
         env:
