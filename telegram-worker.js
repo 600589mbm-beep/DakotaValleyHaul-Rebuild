@@ -4,6 +4,7 @@
 import { cleanAttribution, ID_PATTERN } from './src/lib/lead-attribution.js';
 import { closedHoliday, pickupRequestLabel, pickupSelectionError } from './src/lib/pickup-schedule.js';
 import { MAX_PHOTOS, MAX_PHOTO_BYTES, MAX_PHOTOS_BYTES, quotePhotoFormat, readQuoteForm } from './worker/quote-upload.js';
+import { handleJsmRequest, handleJsmStart, oldFormClosed, oldFormPage } from './worker/jsm-request.js';
 import { handleTelegramWebhook, leadButtons, readLead, recordVisit, saveLead, trackingEnabled } from './worker/lead-tracking.js';
 
 const inFlightQuotes = new Set();
@@ -274,7 +275,10 @@ async function sendTelegramText(apiBase, env, text) {
 }
 
 async function handleJsmForm(request, env, apiBase) {
+  if (await oldFormClosed(env)) return oldFormPage();
   const formData = await request.formData();
+  // The new form only posts here when its script could not run. Point the visitor to a way that works.
+  if (formData.has('first_name')) return oldFormPage();
 
   // Quietly accept honeypot submissions so bots do not learn how the filter works.
   if (clean(formData.get('_gotcha'))) return Response.redirect(JSM_THANK_YOU_URL, 303);
@@ -294,7 +298,7 @@ async function handleJsmForm(request, env, apiBase) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path === '/telegram-webhook') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
@@ -307,6 +311,13 @@ export default {
 
     const token = clean(env.TELEGRAM_BOT_TOKEN);
     const chatId = clean(env.TELEGRAM_CHAT_ID);
+
+    // JSM Commercial Services request form. It has its own checks and never reaches the code below.
+    if (token && chatId) {
+      const jsmEnv = { ...env, TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chatId };
+      if (path === '/jsm/start' && request.method === 'GET') return handleJsmStart(request, jsmEnv);
+      if (path === '/jsm/request' && request.method === 'POST') return handleJsmRequest(request, jsmEnv, ctx);
+    }
 
     if (request.method === 'GET') {
       return json(request, {
