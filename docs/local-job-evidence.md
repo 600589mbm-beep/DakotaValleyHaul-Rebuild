@@ -15,3 +15,5 @@ Before publishing a completed case study, confirm with a completed-job record or
 - If using an existing gallery image, explicitly match the exact photo to the completed job; the filename alone is not evidence.
 
 Keep original records in a private, access-controlled business record, not this repository. Publish only the approved non-identifying account and a link to the matching local service when verified. Keep the placeholder city testimonials disabled.
+
+January 2027: the Eagan hub includes a completed, city-confirmed snow-thrower and bicycle pickup in its separate recent-work section. The business-provided loaded-truck photo is matched to the job, stripped of metadata, and described as after loading, not as proof of an empty garage or disposal. Do not substitute a navigation screenshot or publish a customer-supplied before photo without explicit permission.

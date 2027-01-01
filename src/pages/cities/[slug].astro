@@ -11,6 +11,7 @@ import { businessNode, BUSINESS_ID } from '../../data/schemaBusiness.js';
 import { services, cityServicePath } from '../../data/services.js';
 import { southMetroContent, southMetroCities, localJobRecords } from '../../data/southMetroContent.js';
 import { pickPhotos, describePhoto } from '../../data/photos.js';
+import { verifiedCityJobs } from '../../data/verifiedCityJobs.js';
 import { iconForService } from '../../data/serviceIcons.js';
 import { cityFaqs, comboLocalNotes, faqSchema } from '../../data/comboContent.js';
 import { cityDisposal } from '../../data/cityDisposal.js';
@@ -37,6 +38,7 @@ const specificServices = Object.entries(services).filter(([key]) => key !== 'jun
 const local = southMetroContent[slug];
 const featuredServices = local ? local.services.map(key => [key, services[key]]) : specificServices.slice(0, 6);
 const jobRecords = localJobRecords[slug] || [];
+const verifiedJobs = verifiedCityJobs[slug] || [];
 const mixedLoadNote = comboLocalNotes(city, services['junk-pickup'], slug, 'junk-pickup');
 
 const schema = {
@@ -191,6 +193,34 @@ const schema = {
           <li><a href={localDisposal.guideUrl}>{localDisposal.guideLabel}</a></li>
         </ul>
         <p class="section-copy">Need pickup instead? <a href={quoteForm}>Get a written quote for staged items in {city.name}.</a></p>
+      </section>
+    )}
+
+    {verifiedJobs.length > 0 && (
+      <section class="section" aria-labelledby="verified-city-jobs" data-verified-city-jobs>
+        <div class="section-head"><div>
+          <p class="section-kicker">Real local pickup</p>
+          <h2 id="verified-city-jobs">Recent junk removal in {city.name}, MN</h2>
+        </div></div>
+        {verifiedJobs.map(job => (
+          <article class="verified-job" id={job.id}>
+            <p class="section-kicker">{job.month} · Completed pickup</p>
+            <h3>{job.title}</h3>
+            <p>{job.summary}</p>
+            <div class="verified-job-photos">
+              {job.photos.map(photo => (
+                <figure>
+                  <a href={photo.src} aria-label={`View full photo: ${describePhoto(photo)}`}>
+                    <img src={photo.src} width={photo.width} height={photo.height} alt={describePhoto(photo)} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p><strong>Planning a similar pickup?</strong> {job.takeaway}</p>
+            <p><a href={`/cities/${slug}/scrap-metal-removal/`}>Scrap metal pickup in {city.name}</a> · <a href={`/quote/${slug}/`}>Prepare your {city.name} photo quote</a></p>
+          </article>
+        ))}
       </section>
     )}
 
@@ -355,6 +385,16 @@ const schema = {
 </Layout>
 
 <style>
+  .verified-job { border: 1px solid var(--border, #d9e2e7); border-radius: 14px; padding: clamp(16px, 3vw, 28px); }
+  .verified-job h3 { margin: 8px 0 12px; }
+  .verified-job p { line-height: 1.6; }
+  .verified-job-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; max-width: 900px; margin: 16px 0; }
+  .verified-job-photos figure { margin: 0; overflow: hidden; border-radius: 10px; border: 1px solid var(--border, #d9e2e7); }
+  .verified-job-photos a { display: block; }
+  .verified-job-photos a:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+  .verified-job-photos img { display: block; width: 100%; height: auto; max-height: 440px; object-fit: contain; background: #eef2f4; }
+  .verified-job-photos figcaption { padding: 12px 16px; font-size: 15px; line-height: 1.5; }
+
   .city-gallery-grid a { display: block; }
   .city-gallery-grid a:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
   .city-gallery-grid img { height: auto; aspect-ratio: 4 / 3; object-fit: cover; }

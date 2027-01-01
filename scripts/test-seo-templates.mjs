@@ -5,6 +5,7 @@ import { counties, isLocalCounty, localCountySlugs } from '../src/data/counties.
 import { services, isSpecialtyService } from '../src/data/services.js';
 import { businessNode, BUSINESS_ID, SITE } from '../src/data/schemaBusiness.js';
 import { photos, homepagePhotos, pickPhotos, describePhoto } from '../src/data/photos.js';
+import { verifiedCityJobs, verifiedPhotosForCity } from '../src/data/verifiedCityJobs.js';
 
 const page = (route) => readFile(`dist${route}index.html`, 'utf8');
 function graph(html) {
@@ -27,7 +28,7 @@ function checkIllustrations(html, route) {
 }
 const decode = (text) => text.replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attribute = (tag, name) => decode(tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] || '');
-const photoRegistry = new Map(photos.map((photo) => [photo.src, photo]));
+const photoRegistry = new Map([...photos, ...Object.keys(verifiedCityJobs).flatMap(verifiedPhotosForCity)].map((photo) => [photo.src, photo]));
 const pageSitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 const sitemapPages = new Set([...pageSitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]));
 const imageSitemap = await readFile('dist/image-sitemap.xml', 'utf8');
@@ -121,7 +122,20 @@ for (const [citySlug, city] of Object.entries(cities)) {
   assert.match(html, /data-authentic-photos/, `${route}: gallery shows authentic job photos`);
   assert.match(html, /data-photo-provenance/, `${route}: photo collection source is disclosed without assigning a capture location`);
   assert.doesNotMatch(html, /data-illustration-disclosure|Pickup illustrations|Real loads, real curbs\./, `${route}: no stale gallery claims`);
-  checkPhotos(html, route, pickPhotos(citySlug, 3), local);
+  const [hero, ...gallery] = pickPhotos(citySlug, 3);
+  checkPhotos(html, route, [hero, ...verifiedPhotosForCity(citySlug), ...gallery], local);
+  if (citySlug === 'eagan') {
+    assert.match(html, /data-verified-city-jobs/);
+    assert.match(html, /Tractor snow thrower and bicycle removal in Eagan/);
+    assert.match(html, /January 2027/);
+    assert.match(html, /After loading/);
+    assert.match(html, /not a photograph of the cleared garage/);
+    for (const photo of verifiedPhotosForCity(citySlug)) {
+      assert.ok((await readFile(`dist${photo.src}`)).length > 0, `${photo.src} exists`);
+    }
+  } else {
+    assert.doesNotMatch(html, /data-verified-city-jobs|eagan-snow-thrower-loaded-jan-2027/);
+  }
   checkIllustrations(html, route);
   count++;
 

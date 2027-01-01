@@ -14,6 +14,8 @@ const { localCitySlugs } = await import(pathToFileURL(join(root, 'src/data/citie
 const { services } = await import(pathToFileURL(join(root, 'src/data/services.js')));
 const { homepagePhotos, pickPhotos, describePhoto } = await import(pathToFileURL(join(root, 'src/data/photos.js')));
 
+const { verifiedPhotosForCity } = await import(pathToFileURL(join(root, 'src/data/verifiedCityJobs.js')));
+
 const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const entries = [];
@@ -29,7 +31,8 @@ for (const slug of Object.keys(services)) {
 
 // City pages
 for (const slug of localCitySlugs) {
-  const ps = pickPhotos(slug, 3);
+  const [hero, ...gallery] = pickPhotos(slug, 3);
+  const ps = [hero, ...verifiedPhotosForCity(slug), ...gallery];
   entries.push({ loc: `${SITE}/cities/${slug}/`, images: ps.map((p) => ({ url: `${SITE}${p.src}`, title: describePhoto(p) })) });
 }
 
