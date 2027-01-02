@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import garagePhoto from '../assets/job-photos/garage-mixed-items.jpg';
 import SiteNav from '../components/SiteNav.astro';
 import ServiceAreaFinder from '../components/ServiceAreaFinder.astro';
 import { COVERAGE_POLICY, QUOTE_POLICY, SCHEDULING_POLICY, UNATTENDED_POLICY } from '../data/servicePolicy.js';
@@ -142,14 +144,24 @@ const homepageSchema = {
 
       <div class="dv-hero-grid">
         <div class="dv-hero-copy">
-          <span class="dv-eyebrow"><span class="dv-dot"></span> Eagan · Apple Valley · Burnsville · Twin Cities</span>
+          <span class="dv-eyebrow"><span class="dv-dot"></span><span>Eagan · Apple Valley · Burnsville<span class="dv-region"> · Twin Cities</span></span></span>
           <h1 class="dv-h1">Twin Cities Junk Removal <span class="amber dv-h1-detail">— Text Photos for a Written Price</span></h1>
           <p class="dv-sub"><strong>Text photos and get the total in writing before you book.</strong> Curbside, driveway and accessible-garage pickup only. No inside-home pickup.</p>
 
           <div class="dv-actions">
             <a class="dv-btn dv-btn-amber" href={smsLink} data-track="sms_click"><Icon name="lucide:camera" size={19} /> Text photos for a quote</a>
             <a class="dv-btn dv-btn-ghost" href="#quote">Get a Web Quote</a>
+          </div>
+
+          <div class="dv-quote-info">
             <span class="dv-price-flag"><Icon name="lucide:tag" size={14} /> Pickup minimum <strong>$85</strong></span>
+            {verified && (
+              <a class="dv-reviews" href="#reviews" data-track="reviews_click">
+                <span class="dv-stars" aria-hidden="true">★</span>
+                <strong>{agg.ratingValue.toFixed(1)}/5</strong>
+                <span>{agg.reviewCount} Google {agg.reviewCount === 1 ? 'review' : 'reviews'}</span>
+              </a>
+            )}
           </div>
 
           <div class="dv-trust">
@@ -159,28 +171,16 @@ const homepageSchema = {
           </div>
         </div>
 
-        <div class="dv-phone" role="img" aria-label="Text exchange showing a customer sending a junk photo and Dakota Valley confirming that the exact quote will be sent in writing before booking. The pickup minimum is $85.">
+        <div class="dv-phone" role="img" aria-label="Text exchange showing a customer sending a photo of a mattress and TVs in a garage and Dakota Valley confirming that the exact quote will be sent in writing before booking. The pickup minimum is $85.">
           <span class="dv-notch" aria-hidden="true"></span>
           <div class="dv-thread">
             <div class="dv-thread-head">
               <span class="dv-av"><Icon name="lucide:truck" size={18} /></span>
               <span class="dv-who">Dakota Valley Junk<small>Example quote conversation</small></span>
             </div>
-            <div class="dv-bubble dv-in">Can you take this couch and the boxes next to it in Eagan? 🛋️<span class="dv-t">2:14 PM</span></div>
+            <div class="dv-bubble dv-in">Can you pick up this mattress and the TVs from my garage?<span class="dv-t">2:14 PM</span></div>
             <div class="dv-photo" aria-hidden="true">
-              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
-                <rect width="200" height="120" fill="#2b2018"/>
-                <rect x="0" y="86" width="200" height="34" fill="#3a2c20"/>
-                <rect x="22" y="48" width="92" height="40" rx="7" fill="#7d5a3c"/>
-                <rect x="22" y="40" width="92" height="16" rx="7" fill="#946b48"/>
-                <rect x="30" y="56" width="34" height="28" rx="4" fill="#5e4129"/>
-                <rect x="72" y="56" width="34" height="28" rx="4" fill="#5e4129"/>
-                <rect x="120" y="58" width="40" height="30" fill="#b59a6a" stroke="#8a7044" stroke-width="2"/>
-                <rect x="124" y="62" width="40" height="30" fill="#c7ab78" stroke="#8a7044" stroke-width="2"/>
-                <line x1="124" y1="77" x2="164" y2="77" stroke="#8a7044" stroke-width="2"/>
-                <rect x="158" y="44" width="34" height="44" fill="#9c8050" stroke="#75603a" stroke-width="2"/>
-                <circle cx="178" cy="22" r="13" fill="#f0a92e" opacity=".22"/>
-              </svg>
+              <Image src={garagePhoto} width={400} format="webp" alt="" loading="eager" decoding="async" />
             </div>
             <div class="dv-bubble dv-out dv-r1"><span class="dv-quote">Yes. Pickup minimum is <span class="q">$85</span>. I’ll send the exact total in writing from these photos.</span><br>Which day works best?<span class="dv-t">2:31 PM</span></div>
             <div class="dv-bubble dv-in dv-r2">Would tomorrow morning work? Do I need to be home?<span class="dv-t">2:33 PM</span></div>
@@ -364,14 +364,35 @@ const homepageSchema = {
 
     <SiteFooter />
 
-    <div class="mobile-cta" aria-label="Quick actions">
+    <div class="mobile-cta" aria-label="Quick actions" hidden>
       <a class="button primary" href={smsLink} data-track="sms_click">Text</a>
       <a class="button secondary" href="#quote">Get a Quote</a>
     </div>
   </main>
 
+  <script>
+    // Keep the shortcuts out of the way while a quote action or the form is on screen.
+    const shortcuts = document.querySelector<HTMLElement>('.mobile-cta');
+    const intro = document.querySelector('.dv-hero-copy');
+    if (shortcuts && intro && 'IntersectionObserver' in window) {
+      const visible = new Set<Element>();
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        shortcuts.hidden = visible.size > 0 || intro.getBoundingClientRect().bottom > 0;
+      });
+      observer.observe(intro);
+      document.querySelectorAll('#quote, .site-footer-actions, .button[href^="/quote/"], .button[href="#quote"], .button[href^="sms:"]').forEach((target) => {
+        if (!shortcuts.contains(target)) observer.observe(target);
+      });
+    }
+  </script>
+
   <style is:global>
     /* Keep the fixed shortcuts off the customer's fields and submit controls. */
+    .mobile-cta[hidden],
     main:has(#quote form:focus-within) .mobile-cta { display: none; }
   </style>
 </Layout>
