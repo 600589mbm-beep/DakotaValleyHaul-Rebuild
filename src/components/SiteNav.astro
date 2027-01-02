@@ -17,7 +17,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
 ---
 <nav class="nav site-nav" aria-label="Primary navigation">
   <a class="brand" href="/" aria-label="Dakota Valley Junk Removal home">
-    <span>Dakota Valley Junk Removal</span>
+    <img src="/dakota-valley-logo.svg" width="350" height="98" alt="Dakota Valley Junk Removal" />
   </a>
   <div class="nav-links site-nav-desktop">
     {links.map(({ href, label }) => <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>)}
@@ -49,6 +49,26 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       if (event.matches) menu.open = false;
     });
   });
+
+  // The in-page actions work on their own, including without JavaScript.
+  const shortcuts = document.querySelector('.mobile-cta');
+  const hero = document.querySelector('main > .hero, main > .city-hero');
+  if (shortcuts && hero && 'IntersectionObserver' in window) {
+    const primary = hero.querySelector('.dv-actions, .hero-actions') || hero;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      const scrolledPast = primary.getBoundingClientRect().bottom <= 0;
+      shortcuts.classList.toggle('is-visible', scrolledPast && !visible.size);
+    });
+    observer.observe(primary);
+    document.querySelectorAll('#quote, .hero-actions, .site-footer-actions, .button[href^="/quote/"], .button[href^="sms:"]').forEach((element) => {
+      if (!shortcuts.contains(element)) observer.observe(element);
+    });
+  }
 </script>
 
 <style>
@@ -63,7 +83,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     .site-nav-desktop, .site-nav-contact { display: none; }
     .site-mobile-menu { display: block; flex-basis: 100%; }
     .site-mobile-menu summary {
-      position: absolute; top: 26px; right: 0; min-height: 44px; padding: 10px 12px;
+      position: absolute; top: 21px; right: 16px; min-height: 44px; padding: 10px 12px;
       display: flex; align-items: center; gap: 7px; list-style: none; cursor: pointer;
       border: 1px solid rgba(255,255,255,.6); border-radius: 8px; color: #fff;
       background: #0c2748; font-weight: 800; font-size: 15px;
@@ -75,6 +95,5 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     .site-mobile-links a:hover, .site-mobile-links a:focus-visible, .site-mobile-links a[aria-current="page"] { color: #0c2748; background: #edf4fb; }
     .site-mobile-links a[href="/quote/"] { background: #f4b22d; }
   }
-  @media (max-width: 760px) { .site-mobile-menu summary { top: 24px; } }
-  @media (max-width: 520px) { .site-mobile-menu summary { top: 21px; padding: 9px; gap: 5px; } }
+  @media (max-width: 520px) { .site-mobile-menu summary { top: 16px; padding: 9px; gap: 5px; } }
 </style>

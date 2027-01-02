@@ -10,6 +10,31 @@ const routeFile = (route) => resolve('dist', `.${route}`, 'index.html');
 const titles = new Set();
 const sitemap = await readFile('dist/sitemap-0.xml', 'utf8');
 
+for (const route of ['/', '/quote/']) {
+  const built = new JSDOM(await readFile(routeFile(route), 'utf8'));
+  const doc = built.window.document;
+  const form = doc.querySelector('#tg-form');
+  assert.equal(form.querySelector('input, select, textarea, button').id, 'tg-photos', route);
+  assert.ok(form.querySelector('.tg-form-submit ~ a[data-track="reviews_click"]'), route);
+  const logo = doc.querySelector('.brand img');
+  assert.equal(logo.getAttribute('src'), '/dakota-valley-logo.svg');
+  assert.equal(logo.width / logo.height, 350 / 98);
+  if (route === '/') {
+    const hero = doc.querySelector('.dv-hero-grid');
+    const job = hero.querySelector('figure img');
+    assert.match(job.getAttribute('src'), /^\/photos\/jobs\/eagan-snow-thrower-loaded-jan-2027\.webp$/);
+    assert.match(job.alt, /Eagan/);
+    await access(resolve('dist', '.' + job.getAttribute('src')));
+    assert.equal(hero.querySelectorAll('.dv-actions a').length, 2);
+    assert.match(hero.querySelector('.dv-actions ~ a[href="#reviews"]').textContent, /Google reviews?/);
+    assert.ok(doc.getElementById('reviews'));
+    assert.equal(doc.querySelector('.mobile-cta').classList.contains('is-visible'), false);
+  } else {
+    assert.equal(doc.querySelector('.mobile-cta'), null, 'No floating quote links over the form');
+  }
+  built.window.close();
+}
+
 for (const route of routes) {
   const dom = new JSDOM(await readFile(routeFile(route), 'utf8'), { url: `${site}${route}` });
   const doc = dom.window.document;
