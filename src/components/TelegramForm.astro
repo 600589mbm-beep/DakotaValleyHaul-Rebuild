@@ -2,25 +2,12 @@
 import { Icon } from 'astro-icon/components';
 import { WORKER_URL } from '../data/booking.js';
 import { quoteSms } from '../lib/text-quote.js';
-import { PICKUP_SCOPE } from '../data/servicePolicy.js';
 import PickupCalendar from './PickupCalendar.astro';
-import GoogleRating from './GoogleRating.astro';
 ---
 <form class="tg-form" id="tg-form" data-worker-url={WORKER_URL} action={WORKER_URL} method="post" enctype="multipart/form-data" aria-label="Get a Quote">
-  <div class="tg-form-stack tg-form-photos">
-    <label class="tg-step" for="tg-photos"><span class="tg-step-number">1</span> Add photos <em aria-hidden="true">*</em></label>
-    <p class="tg-photo-help" id="tg-photos-tip">Show the whole load and the path to the truck. You can add more photos one at a time.</p>
-    <input id="tg-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple required aria-describedby="tg-photos-tip tg-photos-help tg-photos-privacy tg-photos-count tg-photos-error" />
-    <span class="tg-field-error" id="tg-photos-error" hidden></span>
-    <p id="tg-photos-count" class="tg-photo-help" aria-live="polite" aria-atomic="true"></p>
-    <ul class="tg-photo-list" id="tg-photo-list" aria-label="Selected photos" hidden></ul>
-    <p id="tg-photos-notice" class="tg-photo-notice" role="status" aria-live="polite" aria-atomic="true"></p>
-    <p id="tg-photos-help" class="tg-photo-help">JPG, PNG, WebP or HEIC/HEIF. Up to <strong>6 photos, 10 MB each, 25 MB total.</strong></p>
-    <p id="tg-photos-privacy" class="tg-photo-help">Photos are used solely to calculate your written quote and are not shared publicly. <a href="/privacy/">Privacy policy</a></p>
-  </div>
+  <p class="tg-form-lede">Send your details and photos for a written quote. Curbside, driveway and accessible-garage pickup only; no inside-home pickup. <strong>You approve the total price before confirming a pickup window.</strong> This request does not reserve an appointment.</p>
+  <p class="tg-required-note">Fields marked * are required. Pickup date and window are optional.</p>
 
-  <h3 class="tg-step"><span class="tg-step-number">2</span> Pickup details</h3>
-  <p class="tg-required-note">Fields marked * are required.</p>
   <div class="tg-form-row">
     <label>
       <span>Name <em aria-hidden="true">*</em></span>
@@ -46,26 +33,36 @@ import GoogleRating from './GoogleRating.astro';
     <span class="tg-field-error" id="tg-city-error" hidden></span>
   </label>
 
+  <div class="tg-form-stack tg-form-photos">
+    <label for="tg-photos">
+      <span>Photos <em aria-hidden="true">*</em> <small>(2–3 angles help us see the size and amount)</small></span>
+      <input id="tg-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple required aria-describedby="tg-photos-help tg-photos-privacy tg-photos-count tg-photos-error" />
+    </label>
+    <p id="tg-photos-help" class="tg-photo-help">JPG, PNG, WebP or HEIC/HEIF. Up to <strong>6 photos, 10 MB each, 25 MB total.</strong> You can add photos in more than one selection.</p>
+    <p id="tg-photos-privacy" class="tg-photo-help">Photos are used solely to calculate your written quote and are not shared publicly. <a href="/privacy/">Privacy policy</a></p>
+    <span class="tg-field-error" id="tg-photos-error" hidden></span>
+    <p id="tg-photos-count" class="tg-photo-help" aria-live="polite" aria-atomic="true">No photos selected.</p>
+    <ul class="tg-photo-list" id="tg-photo-list" aria-label="Selected photos" hidden></ul>
+    <p id="tg-photos-notice" class="tg-photo-notice" role="status" aria-live="polite" aria-atomic="true"></p>
+  </div>
+
   <label class="tg-form-stack">
     <span>What needs to go? <em aria-hidden="true">*</em></span>
     <textarea id="tg-details" name="details" rows="3" required maxlength="2000" placeholder="e.g., One sofa and two mattresses in the garage." aria-describedby="tg-details-error"></textarea>
     <span class="tg-field-error" id="tg-details-error" hidden></span>
   </label>
 
-  <p class="tg-form-lede">{PICKUP_SCOPE}</p>
   <PickupCalendar />
 
   {/* Honeypot */}
   <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px" />
 
-  <p class="tg-form-lede">This request does not reserve an appointment. <strong>You approve the written price before booking.</strong></p>
   <button type="submit" class="button primary tg-form-submit">
     <Icon name="lucide:send" size={18} /> <span class="tg-submit-label">Request my written quote</span>
   </button>
 
   <p class="tg-form-status" id="tg-form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
 
-  <GoogleRating inForm />
   <p class="tg-form-fallback">
     <Icon name="lucide:message-square-text" size={14} />
     <span>Prefer text? Send photos directly to <a href={quoteSms(Astro.url.pathname)}>(952) 232-5107</a>.</span>
@@ -75,25 +72,15 @@ import GoogleRating from './GoogleRating.astro';
 
 <style>
   .tg-form { min-width: 0; }
-  .tg-form label { margin: 0; }
   .tg-form-row > label { min-width: 0; }
   .tg-form input, .tg-form textarea { min-width: 0; max-width: 100%; font-size: 16px; }
   .tg-required-note, .tg-photo-help { margin: 0; color: var(--muted, #56616f); font-size: 13px; line-height: 1.5; }
-  .tg-form .tg-step { display: flex; flex-direction: row; align-items: center; gap: 9px; margin: 0; font-size: 18px; font-weight: 800; color: var(--dv-pine-900); }
-  .tg-step-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--dv-amber); font-size: 14px; }
-  .tg-form-photos { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; padding: clamp(12px, 3vw, 18px); border-radius: 14px; border: 1px solid #c6d9f3; background: var(--soft); }
-  .tg-form-photos a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
-  .tg-form-photos input[type="file"] { width: 100%; padding: 0; overflow: hidden; border: 0; background: transparent; }
-  .tg-form-photos input::file-selector-button { min-height: 48px; padding: 10px 16px; border: 0; border-radius: 9px; font: inherit; font-weight: 800; color: white; background: var(--blue); cursor: pointer; }
-  .tg-form-photos input:hover::file-selector-button { background: var(--dv-pine-700); }
-  /* Enhanced selections accumulate in the preview list. The native fallback keeps its filename visible. */
-  .tg-form[data-enhanced] input::file-selector-button { width: 100%; margin: 0; }
-  .tg-form-photos #tg-photos-count { font-weight: 700; color: var(--dv-pine-700); }
+  .tg-form-photos { display: flex; flex-direction: column; gap: 6px; }
   .tg-field-error { color: #a21919; font-size: 13px; font-weight: 700; line-height: 1.45; }
   .tg-field-error[hidden] { display: none; }
   .tg-form [aria-invalid="true"] { border: 2px solid #b81f1f; background: #fff8f8; }
   .tg-photo-notice { margin: 0; color: #9a3412; font-size: 13px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
-  .tg-photo-notice:empty, #tg-photos-count:empty { display: none; }
+  .tg-photo-notice:empty { display: none; }
   .tg-photo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0; margin: 4px 0; list-style: none; }
   .tg-photo-list[hidden] { display: none; }
   .tg-photo-list :global(.tg-photo-card) { min-width: 0; padding: 8px; border: 1px solid var(--line, #dce1e7); border-radius: 10px; background: #fff; }

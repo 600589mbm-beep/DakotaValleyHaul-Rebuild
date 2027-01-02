@@ -42,22 +42,15 @@ function fixture(t, query = '') {
   return { window, document: window.document, form, field, fill, file, select, submit, requests, revoked, events };
 }
 
-test('photos come first in the form and validation follows the visible field order', async (t) => {
+test('built form blocks blank fields and malformed phones before any request, focusing the first error', async (t) => {
   const f = fixture(t);
-  assert.equal(f.form.querySelector('input, select, textarea, button'), f.field('photos'));
-  assert.equal(f.field('photos').required, true);
-  assert.equal(f.field('photos').multiple, true);
-  await f.submit();
-  assert.equal(f.requests.length, 0);
-  assert.equal(f.document.activeElement, f.field('photos'));
-  assert.match(f.document.getElementById('tg-photos-error').textContent, /Add at least one photo/);
-  assert.equal(f.form.querySelectorAll('[aria-invalid="true"]').length, 6);
-  assert.match(f.document.getElementById('tg-name-error').textContent, /Enter your name/);
-  f.select([f.file('sofa.jpg')]);
   await f.submit();
   assert.equal(f.requests.length, 0);
   assert.equal(f.document.activeElement, f.field('name'));
+  assert.equal(f.form.querySelectorAll('[aria-invalid="true"]').length, 6);
+  assert.match(f.document.getElementById('tg-name-error').textContent, /Enter your name/);
   f.fill();
+  f.select([f.file('sofa.jpg')]);
   f.field('phone').value = '952';
   await f.submit();
   assert.equal(f.requests.length, 0);
@@ -162,7 +155,7 @@ test('starting a separate quote after partial delivery clears the prior form and
   assert.equal(f.field('name').value, '');
   assert.equal(f.field('details').value, '');
   assert.equal(f.form.querySelectorAll('.tg-photo-card').length, 0);
-  assert.equal(f.document.activeElement, f.field('photos'));
+  assert.equal(f.document.activeElement, f.field('name'));
   assert.match(f.document.getElementById('tg-form-status').textContent, /separate pickup request/);
   f.fill();
   f.select([f.file('new-chair.jpg')]);

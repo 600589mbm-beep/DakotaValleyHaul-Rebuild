@@ -1,7 +1,7 @@
 ---
 import SiteNav from '../components/SiteNav.astro';
 import ServiceAreaFinder from '../components/ServiceAreaFinder.astro';
-import { COVERAGE_POLICY, PICKUP_MINIMUM, PICKUP_SCOPE, QUOTE_POLICY, SCHEDULING_POLICY, UNATTENDED_POLICY } from '../data/servicePolicy.js';
+import { COVERAGE_POLICY, QUOTE_POLICY, SCHEDULING_POLICY, UNATTENDED_POLICY } from '../data/servicePolicy.js';
 import { Icon } from 'astro-icon/components';
 import Layout from '../layouts/Layout.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -19,16 +19,17 @@ import { counties } from '../data/counties.js';
 import { guides } from '../data/allGuides.js';
 import { nearbyCities, southMetroCities } from '../data/southMetroContent.js';
 import { iconForService, startingPriceForService } from '../data/serviceIcons.js';
-import GoogleRating from '../components/GoogleRating.astro';
-import { verifiedCityJobs } from '../data/verifiedCityJobs.js';
+import { PRICE_FLOOR_DETAIL } from '../data/pricing.js';
+import reviewsData from '../data/reviews.json';
 import { businessNode, SAME_AS } from '../data/schemaBusiness.js';
 
 const phoneDisplay = '(952) 232-5107';
 const smsLink = quoteSms(Astro.url.pathname);
+const email = 'info@dakotavalleyjunkremovalservice.com';
 const site = 'https://dakotavalleyjunkremovalservice.com';
 
-const eaganPickup = verifiedCityJobs.eagan.find(job => job.id === 'eagan-snow-thrower-january-2027')!;
-const pickupPhoto = eaganPickup.photos[0];
+const agg = reviewsData.aggregate;
+const verified = ['verified-third-party', 'google'].includes(reviewsData.source) && agg?.reviewCount > 0;
 const topServices = Object.entries(services).slice(0, 6);
 const restServices = Object.entries(services).slice(6);
 
@@ -93,7 +94,7 @@ const homepageSchema = {
       '@id': `${site}/#organization`,
       name: 'Dakota Valley Junk Removal',
       url: site,
-      logo: `${site}/dakota-valley-logo.svg`,
+      logo: `${site}/favicon.svg`,
       sameAs: SAME_AS,
     },
     {
@@ -141,24 +142,53 @@ const homepageSchema = {
 
       <div class="dv-hero-grid">
         <div class="dv-hero-copy">
-          <p class="dv-eyebrow">Eagan <span>·</span> Apple Valley <span>·</span> Burnsville</p>
-          <h1 class="dv-h1">Twin Cities <span>Junk Removal</span></h1>
-          <p class="dv-sub"><strong>Get a written price before you book.</strong> {PICKUP_SCOPE}</p>
+          <span class="dv-eyebrow"><span class="dv-dot"></span> Eagan · Apple Valley · Burnsville · Twin Cities</span>
+          <h1 class="dv-h1">Twin Cities Junk Removal <span class="amber dv-h1-detail">— Text Photos for a Written Price</span></h1>
+          <p class="dv-sub"><strong>Text photos and get the total in writing before you book.</strong> Curbside, driveway and accessible-garage pickup only. No inside-home pickup.</p>
+
           <div class="dv-actions">
-            <a class="dv-btn dv-btn-amber" href={smsLink} data-track="sms_click"><Icon name="lucide:message-square-text" size={20} /> Text photos for a quote</a>
-            <a class="dv-btn dv-btn-ghost" href="#quote"><Icon name="lucide:upload" size={20} /> Upload photos</a>
+            <a class="dv-btn dv-btn-amber" href={smsLink} data-track="sms_click"><Icon name="lucide:camera" size={19} /> Text photos for a quote</a>
+            <a class="dv-btn dv-btn-ghost" href="#quote">Get a Web Quote</a>
+            <span class="dv-price-flag"><Icon name="lucide:tag" size={14} /> Pickup minimum <strong>$85</strong></span>
           </div>
-          <p class="dv-price-flag"><strong>${PICKUP_MINIMUM} minimum</strong> Your total depends on the job.</p>
-          <GoogleRating />
+
+          <div class="dv-trust">
+            <span><Icon name="lucide:badge-check" size={16} /> Written quote before booking</span>
+            <span><Icon name="lucide:shield-check" size={16} /> Licensed &amp; insured</span>
+            <span><Icon name="lucide:recycle" size={16} /> Donation-first disposal</span>
+          </div>
         </div>
-        <figure class="dv-job">
-          <img src={pickupPhoto.src} width={pickupPhoto.width} height={pickupPhoto.height}
-            alt={pickupPhoto.desc} fetchpriority="high" loading="eager" />
-          <figcaption>
-            <span><Icon name="lucide:map-pin" size={16} /> Eagan, MN · {eaganPickup.month}</span>
-            Snow thrower attachment loaded after a garage pickup
-          </figcaption>
-        </figure>
+
+        <div class="dv-phone" role="img" aria-label="Text exchange showing a customer sending a junk photo and Dakota Valley confirming that the exact quote will be sent in writing before booking. The pickup minimum is $85.">
+          <span class="dv-notch" aria-hidden="true"></span>
+          <div class="dv-thread">
+            <div class="dv-thread-head">
+              <span class="dv-av"><Icon name="lucide:truck" size={18} /></span>
+              <span class="dv-who">Dakota Valley Junk<small>Example quote conversation</small></span>
+            </div>
+            <div class="dv-bubble dv-in">Can you take this couch and the boxes next to it in Eagan? 🛋️<span class="dv-t">2:14 PM</span></div>
+            <div class="dv-photo" aria-hidden="true">
+              <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="120" fill="#2b2018"/>
+                <rect x="0" y="86" width="200" height="34" fill="#3a2c20"/>
+                <rect x="22" y="48" width="92" height="40" rx="7" fill="#7d5a3c"/>
+                <rect x="22" y="40" width="92" height="16" rx="7" fill="#946b48"/>
+                <rect x="30" y="56" width="34" height="28" rx="4" fill="#5e4129"/>
+                <rect x="72" y="56" width="34" height="28" rx="4" fill="#5e4129"/>
+                <rect x="120" y="58" width="40" height="30" fill="#b59a6a" stroke="#8a7044" stroke-width="2"/>
+                <rect x="124" y="62" width="40" height="30" fill="#c7ab78" stroke="#8a7044" stroke-width="2"/>
+                <line x1="124" y1="77" x2="164" y2="77" stroke="#8a7044" stroke-width="2"/>
+                <rect x="158" y="44" width="34" height="44" fill="#9c8050" stroke="#75603a" stroke-width="2"/>
+                <circle cx="178" cy="22" r="13" fill="#f0a92e" opacity=".22"/>
+              </svg>
+            </div>
+            <div class="dv-bubble dv-out dv-r1"><span class="dv-quote">Yes. Pickup minimum is <span class="q">$85</span>. I’ll send the exact total in writing from these photos.</span><br>Which day works best?<span class="dv-t">2:31 PM</span></div>
+            <div class="dv-bubble dv-in dv-r2">Would tomorrow morning work? Do I need to be home?<span class="dv-t">2:33 PM</span></div>
+            <div class="dv-bubble dv-out dv-r3">We’ll confirm an available window. You can be away if we agree on safe curbside or garage access first ✅<span class="dv-t">2:34 PM</span></div>
+            <div class="dv-typing" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <span class="dv-phone-tag">photo → written quote</span>
+        </div>
       </div>
     </section>
 
@@ -169,7 +199,7 @@ const homepageSchema = {
       </div>
     </div>
 
-    <div class="band-wrap"><TrustBar /></div>
+    <div class="band-wrap"><TrustBar aggregate={agg} verified={verified} /></div>
 
     <section class="band metrics" aria-label="Key service facts">
       <div><strong>$85</strong><span>Pickup minimum</span></div>
@@ -213,11 +243,13 @@ const homepageSchema = {
     <section class="section booking" id="quote" tabindex="-1">
       <div class="booking-grid">
         <div class="booking-intro">
-          <h2 id="pricing">Get a written pickup quote</h2>
-          <p>Eligible pickups have an <strong>${PICKUP_MINIMUM} minimum</strong>. {PICKUP_SCOPE}</p>
-          <p class="booking-contact">Questions? <a href={smsLink} data-track="sms_click">Text photos</a> or <a href="tel:+19522325107" data-track="phone_click">call {phoneDisplay}</a>.</p>
+          <p class="section-kicker" id="pricing">Get your quote</p>
+          <h2>Get a written price for your pickup</h2>
+          <p>{PRICE_FLOOR_DETAIL} <a href={smsLink} data-track="sms_click">Text photos</a> or <a href="tel:+19522325107" data-track="phone_click">call {phoneDisplay}</a> with questions.</p>
+          <TrustBar aggregate={agg} compact={true} verified={verified} />
         </div>
         <aside class="quote-card">
+          <p class="quote-step2-banner">Have your pickup address and a photo of the full load ready. You can choose a time later.</p>
           <TelegramForm />
         </aside>
       </div>
@@ -337,4 +369,9 @@ const homepageSchema = {
       <a class="button secondary" href="#quote">Get a Quote</a>
     </div>
   </main>
+
+  <style is:global>
+    /* Keep the fixed shortcuts off the customer's fields and submit controls. */
+    main:has(#quote form:focus-within) .mobile-cta { display: none; }
+  </style>
 </Layout>

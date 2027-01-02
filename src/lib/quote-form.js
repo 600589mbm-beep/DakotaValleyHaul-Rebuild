@@ -99,7 +99,7 @@ export function initQuoteForm(root = document) {
   let sending = false;
   let photos = [];
   let previewUrls = [];
-  const fieldNames = ['photos', 'name', 'phone', 'address', 'city', 'details'];
+  const fieldNames = ['name', 'phone', 'address', 'city', 'photos', 'details'];
   const track = (event, parameters) => {
     // Analytics must never interrupt a customer's quote request.
     try { if (typeof view.dvTrack === 'function') view.dvTrack(event, parameters); } catch { /* optional analytics */ }
@@ -197,7 +197,7 @@ export function initQuoteForm(root = document) {
     started = false;
     updateStartAnother();
     setStatus('success', 'A new quote form is ready for a separate pickup request. Your earlier quote details were already received; text any missing photos for that request to (952) 232-5107.');
-    photoInput.focus();
+    field('name').focus();
   });
 
   form.addEventListener('input', () => {

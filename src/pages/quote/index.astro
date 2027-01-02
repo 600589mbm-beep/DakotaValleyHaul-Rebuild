@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import SiteNav from '../../components/SiteNav.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import { quoteSms } from '../../lib/text-quote.js';
 import TelegramForm from '../../components/TelegramForm.astro';
 import { businessNode, BUSINESS_ID, SITE } from '../../data/schemaBusiness.js';
 import { PICKUP_SCOPE, QUOTE_POLICY } from '../../data/servicePolicy.js';
@@ -42,13 +43,16 @@ const schema = {
       <div class="city-hero-content">
         <p class="breadcrumb"><a href="/">Home</a> <span aria-hidden="true"> / </span><span>Get a Quote</span></p>
         <h1>Get a written junk removal quote.</h1>
-        <p class="hero-copy"><strong>$85 minimum</strong> for eligible pickups. Send photos for your exact total.</p>
+        <p class="hero-copy">Send photos and pickup details below. Eligible pickups have an <strong>$85 minimum</strong>; your exact total depends on the items, volume, weight, access and disposal needs.</p>
         <p class="hero-copy" data-service-scope>{PICKUP_SCOPE}</p>
       </div>
     </section>
 
-    <section class="section quote-page" id="quote" tabindex="-1" aria-label="Photo quote form">
+    <section class="section quote-page" id="quote" tabindex="-1" aria-labelledby="quote-form-heading">
       <div class="quote-page-form">
+        <p class="section-kicker">Start with your photos</p>
+        <h2 id="quote-form-heading">Tell us what needs to go.</h2>
+        <p class="quote-intro">Submitting this form requests a price. <strong>You approve the written total before confirming a pickup appointment.</strong></p>
         <TelegramForm />
       </div>
       <aside class="quote-page-help" aria-labelledby="quote-next-heading">
@@ -72,14 +76,20 @@ const schema = {
       <p><a href="/services/">See removal services</a> · <a href="/service-areas/">Check your service area</a></p>
     </section>
     <SiteFooter />
+    <div class="mobile-cta" aria-label="Quick actions">
+      <a class="button primary" href={quoteSms(Astro.url.pathname)}>Text Photos</a>
+      <a class="button secondary" href="#quote">Get a Quote</a>
+    </div>
   </main>
 </Layout>
 <style>
-  .quote-hero .city-hero-content { padding: 24px 0 26px; }
+  .quote-hero .city-hero-content { padding-top: 32px; padding-bottom: 36px; }
   .quote-hero h1 { font-size: clamp(34px, 5vw, 54px); }
-  .quote-hero .hero-copy { max-width: 850px; margin-bottom: 4px; font-size: clamp(16px, 2vw, 18px); }
-  .quote-page { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 38px; align-items: start; scroll-margin-top: 24px; }
+  .quote-hero .hero-copy { max-width: 850px; }
+  .quote-page { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 38px; align-items: start; scroll-margin-top: 24px; }
   .quote-page-form { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow); }
+  .quote-page-form h2 { font-size: clamp(26px, 4vw, 36px); }
+  .quote-intro { color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
   .quote-page-help { padding: 14px 0; }
   .quote-page-help h2 { font-size: 28px; }
   .quote-page-help h3 { margin: 28px 0 8px; }
@@ -92,9 +102,6 @@ const schema = {
   .quote-page-help a, .quote-policy a { color: var(--blue); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 780px) {
     .quote-page { grid-template-columns: 1fr; gap: 22px; }
-    .quote-hero .city-hero-content { padding: 16px 0; }
-    .quote-hero h1 { margin-bottom: 12px; }
-    .quote-page { margin-top: 16px; }
-    .quote-page-form { padding: 14px; }
+    .quote-page-form { padding: 22px 18px; }
   }
 </style>
