@@ -1,15 +1,7 @@
 export const PICKUP_TIME_ZONE = 'America/Chicago';
 export const STRUCTURED_SCHEDULE_WEEKS = 3;
 // One-hour appointments must finish by the existing 9 PM closing time.
-export const WEEKLY_PICKUP_HOURS = Object.freeze({ 0: [8, 21], 1: null, 2: null, 3: [8, 21], 4: null, 5: [18, 21], 6: [8, 21] });
-
-export const CLOSED_HOLIDAYS = Object.freeze([
-  { name: "New Year's Day", month: 1, day: 1 },
-  { name: 'Independence Day', month: 7, day: 4 },
-  { name: 'Thanksgiving', month: 11, weekday: 4, occurrence: 4 },
-  { name: 'Christmas Eve', month: 12, day: 24 },
-  { name: 'Christmas Day', month: 12, day: 25 },
-]);
+export const PICKUP_HOURS = Object.freeze(Array.from({ length: 13 }, (_, i) => 8 + i));
 
 export const PICKUP_DAYPARTS = Object.freeze([
   { value: 'morning', label: 'Morning', start: 8, end: 12 },
@@ -38,29 +30,19 @@ export function structuredScheduleEnd(now = new Date()) {
   return day.toISOString().slice(0, 10);
 }
 
-export function closedHoliday(date) {
-  const day = dateObject(date);
-  if (!day) return null;
-  return CLOSED_HOLIDAYS.find(holiday =>
-    holiday.month === day.getUTCMonth() + 1 &&
-    (holiday.day
-      ? holiday.day === day.getUTCDate()
-      : holiday.weekday === day.getUTCDay() && holiday.occurrence === Math.ceil(day.getUTCDate() / 7))
-  )?.name || null;
+export function isOpenPickupDate(date, now = new Date()) {
+  return Boolean(dateObject(date) && date >= centralNow(now).date);
 }
 
 export function isFuturePreferenceDate(date, now = new Date()) {
-  return Boolean(dateObject(date) && !closedHoliday(date) && date >= structuredScheduleEnd(now));
+  return Boolean(dateObject(date) && date >= structuredScheduleEnd(now));
 }
 
 export function availablePickupSlots(date, now = new Date()) {
-  const day = dateObject(date);
-  const current = centralNow(now);
-  if (!day || date < current.date || closedHoliday(date)) return [];
+  if (!isOpenPickupDate(date, now)) return [];
   if (isFuturePreferenceDate(date, now)) return PICKUP_DAYPARTS;
-  const hours = WEEKLY_PICKUP_HOURS[day.getUTCDay()];
-  if (!hours) return [];
-  return Array.from({ length: hours[1] - hours[0] }, (_, index) => hours[0] + index)
+  const current = centralNow(now);
+  return PICKUP_HOURS
     .filter(hour => date !== current.date || hour * 60 > current.minutes)
     .map(hour => ({ value: `${String(hour).padStart(2, '0')}:00`, label: slotLabel(hour) }));
 }
@@ -70,9 +52,11 @@ function hourOf(value) {
 }
 
 export function pickupRequestLabel(date, time, now = new Date(), { compatible = false } = {}) {
-  if (!date || !time) return '';
+  if (!isOpenPickupDate(date, now)) return '';
   const slots = availablePickupSlots(date, now);
-  if (!slots.length) return '';
+  // Today's last start has passed. Accept a request without offering an elapsed time.
+  if (!slots.length) return time ? '' : 'Arrange by text (no one-hour windows left today)';
+  if (!time) return '';
   const future = isFuturePreferenceDate(date, now);
   const exact = slots.find(slot => slot.value === time);
   if (exact) return future ? `${exact.label} Central (pending route confirmation)` : exact.label;
@@ -93,12 +77,9 @@ export function pickupRequestLabel(date, time, now = new Date(), { compatible = 
 export function pickupSelectionError(date, time, now = new Date(), options) {
   if (!date && !time) return '';
   if (!date) return 'Choose a pickup date, or clear the time to arrange it by text.';
-  const holiday = closedHoliday(date);
-  if (holiday) return `Pickup is closed for ${holiday}. Choose another date.`;
-  const slots = availablePickupSlots(date, now);
-  if (!slots.length) return 'This date has no available hours. Choose an open date on the calendar.';
+  if (!isOpenPickupDate(date, now)) return 'Choose a pickup date that hasn’t passed.';
+  if (pickupRequestLabel(date, time, now, options)) return '';
   const future = isFuturePreferenceDate(date, now);
   if (!time) return future ? 'Choose a morning, afternoon, or evening preference.' : 'Choose an available one-hour pickup time.';
-  if (pickupRequestLabel(date, time, now, options)) return '';
   return future ? 'Choose a morning, afternoon, or evening preference.' : 'This hour is unavailable. Choose an available one-hour pickup time.';
 }

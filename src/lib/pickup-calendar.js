@@ -1,4 +1,4 @@
-import { availablePickupSlots, centralNow, closedHoliday, dateObject, isFuturePreferenceDate, pickupSelectionError } from './pickup-schedule.js';
+import { availablePickupSlots, centralNow, dateObject, isFuturePreferenceDate, pickupSelectionError } from './pickup-schedule.js';
 
 export function initPickupCalendar(form, now = () => new Date()) {
   const root = form.querySelector('[data-pickup-calendar]');
@@ -13,7 +13,9 @@ export function initPickupCalendar(form, now = () => new Date()) {
   const clear = root.querySelector('[data-pickup-clear]');
   const status = root.querySelector('[data-pickup-status]');
   const error = root.querySelector('#tg-pickup-error');
-  let month = centralNow(now()).date.slice(0, 7);
+  const view = document.defaultView;
+  let clock = centralNow(now());
+  let month = clock.date.slice(0, 7);
   const labelDate = value => dateObject(value).toLocaleDateString('en-US', { timeZone:'UTC', weekday:'long', month:'long', day:'numeric', year:'numeric' });
   function renderMonth() {
     const first = dateObject(`${month}-01`);
@@ -23,39 +25,58 @@ export function initPickupCalendar(form, now = () => new Date()) {
     const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
     for (let day = 1; day <= count; day++) {
       const value = `${month}-${String(day).padStart(2,'0')}`;
-      const current = now();
-      const slots = availablePickupSlots(value, current);
-      const holiday = closedHoliday(value);
-      const future = isFuturePreferenceDate(value, current);
+      const past = value < clock.date;
       const button = document.createElement('button');
-      button.type = 'button'; button.disabled = !slots.length; button.dataset.date = value;
-      button.setAttribute('aria-pressed', String(date.value === value));
-      const past = value < centralNow(current).date;
-      const state = past || holiday ? 'Closed' : future ? 'Request' : slots.length ? (slots[0].value === '18:00' ? '6 PM+' : 'Open') : 'Booked';
-      button.setAttribute('aria-label', `${labelDate(value)}: ${past ? 'unavailable, past date' : holiday ? `closed for ${holiday}` : future ? 'request a window, pending route confirmation' : slots.length ? `${slots.length} one-hour preferences` : 'no available hours'}`);
+      button.type = 'button';
+      button.disabled = past;
+      button.dataset.date = value;
+      button.setAttribute('aria-pressed', String(!past && date.value === value));
+      if (value === clock.date) button.setAttribute('aria-current', 'date');
+      button.setAttribute('aria-label', `${labelDate(value)}, ${past ? 'unavailable, past date' : 'open for pickup requests'}`);
       button.append(String(day));
-      const small = document.createElement('small'); small.textContent = state; button.append(small);
-      button.addEventListener('click', () => { date.value = value; date.dispatchEvent(new document.defaultView.Event('change', {bubbles:true})); });
+      const small = document.createElement('small');
+      small.textContent = past ? '✓' : 'Open';
+      button.append(small);
+      button.addEventListener('click', () => { date.value = value; date.dispatchEvent(new view.Event('change', {bubbles:true})); });
       days.append(button);
     }
   }
-  function refresh() {
+  function refresh({ followSelection = true } = {}) {
     const current = now();
-    date.min = centralNow(current).date;
+    clock = centralNow(current);
+    date.min = clock.date;
     const selected = time.value;
     const slots = availablePickupSlots(date.value, current);
-    const holiday = closedHoliday(date.value);
     const future = isFuturePreferenceDate(date.value, current);
-    time.replaceChildren(new document.defaultView.Option(date.value ? (future ? 'Choose a preferred window' : 'Choose a one-hour time') : 'Choose a date first', ''));
-    for (const slot of slots) time.add(new document.defaultView.Option(slot.label, slot.value));
+    const byText = date.value === clock.date && !slots.length;
+    const placeholder = byText ? 'Arrange by text' : !slots.length ? 'Choose an open date'
+      : future ? 'Choose a preferred window' : 'Choose a one-hour time';
+    time.replaceChildren(new view.Option(placeholder, ''));
+    for (const slot of slots) time.add(new view.Option(slot.label, slot.value));
     time.value = slots.some(slot => slot.value === selected) ? selected : '';
     time.disabled = !slots.length;
-    time.required = !!date.value;
+    time.required = !time.disabled;
     clear.hidden = !date.value && !time.value;
-    status.textContent = !date.value ? 'Choose a date to see its pickup preferences.' : holiday ? `Pickup is closed for ${holiday}. Choose another date.` : future ? `${labelDate(date.value)}: choose a requested window, pending route confirmation.` : slots.length ? `${labelDate(date.value)}: ${slots.length} one-hour preferences. The crew confirms the pickup after quote approval.` : 'No available hours on this date. Choose an open date on the calendar.';
-    if (dateObject(date.value)) month = date.value.slice(0,7);
+
+    if (!date.value) status.textContent = 'Choose a date to see pickup times.';
+    else if (byText) status.textContent = 'The last one-hour window for today has already started. Send your request and we’ll text you the next available time.';
+    else if (!slots.length) status.textContent = 'That date has passed. Choose today or a later date.';
+    else if (future) status.textContent = `Choose a window for ${labelDate(date.value)}, pending route confirmation.`;
+    else status.textContent = `Choose a one-hour window for ${labelDate(date.value)}.`;
+
+    if (followSelection && dateObject(date.value)) month = date.value.slice(0,7);
     error.hidden = true; date.removeAttribute('aria-invalid'); time.removeAttribute('aria-invalid');
     renderMonth();
+  }
+  // Keep a tab left open or restored from history in sync with Central Time.
+  function syncClock() {
+    if (form.hasAttribute('aria-busy')) return;
+    const current = centralNow(now());
+    const dayChanged = current.date !== clock.date;
+    const hourChanged = Math.floor(current.minutes / 60) !== Math.floor(clock.minutes / 60);
+    if (!dayChanged && !(hourChanged && date.value === current.date)) return;
+    if (dayChanged && month === clock.date.slice(0,7)) month = current.date.slice(0,7);
+    refresh({ followSelection: false });
   }
   function validate() {
     const message = pickupSelectionError(date.value, time.value, now());
@@ -64,14 +85,24 @@ export function initPickupCalendar(form, now = () => new Date()) {
     for (const input of [date,time]) { if (input === invalid) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid'); }
     return invalid;
   }
-  date.addEventListener('change', refresh);
+  date.addEventListener('change', () => refresh());
   time.addEventListener('change', () => {validate(); clear.hidden = !date.value && !time.value;});
   clear.addEventListener('click', () => {date.value = ''; time.value = ''; refresh(); date.focus();});
   function shiftMonth(offset) {
     const value = dateObject(`${month}-01`); value.setUTCMonth(value.getUTCMonth() + offset); month = value.toISOString().slice(0,7); renderMonth();
   }
   prev.addEventListener('click', () => shiftMonth(-1)); next.addEventListener('click', () => shiftMonth(1));
-  form.addEventListener('reset', () => {document.defaultView.setTimeout(refresh,0);});
+  form.addEventListener('reset', () => {view.setTimeout(refresh,0);});
+  view.addEventListener('pageshow', syncClock);
+  document.addEventListener('visibilitychange', syncClock);
+  // Central hour boundaries align with UTC hours, including daylight-saving changes.
+  function scheduleHourChange() {
+    view.setTimeout(() => {
+      syncClock();
+      scheduleHourChange();
+    }, 3_600_000 - (now().getTime() % 3_600_000));
+  }
+  scheduleHourChange();
   root.querySelector('[data-calendar-ui]').hidden = false;
   refresh();
   return { validate, refresh };

@@ -45,30 +45,35 @@ function fixture(t, options = {}) {
 
 test('Worker rejects unavailable calendar choices before sending a lead, including native forms', async t => {
   const f = fixture(t);
-  const nextWeekday = weekday => {
-    const date = dateObject(centralNow().date);
-    do {date.setUTCDate(date.getUTCDate()+1);} while(date.getUTCDay() !== weekday);
-    return date.toISOString().slice(0,10);
-  };
-  const monday = nextWeekday(1); const friday = nextWeekday(5);
+  const tomorrow = dateObject(centralNow().date);
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const date = tomorrow.toISOString().slice(0, 10);
   for (const schedule of [
-    {date:monday,pickupTime:'13:00'},
-    {date:friday,pickupTime:'17:00'},
-    {date:friday,pickupTime:'21:00'},
-    {date:friday,pickupTime:''},
-    {date:monday,pickupScheduleVersion:'1'},
-    {date:'2099-12-25',pickupTime:'evening'},
-    {date:'2099-12-25',preferredWindow:'evening'},
-    {date:'2099-12-24',pickupTime:'18:00'},
+    { date, pickupTime: '07:00' },
+    { date, pickupTime: '21:00' },
+    { date, pickupTime: '' },
+    { date, pickupScheduleVersion: '1' },
+    { date: '2000-12-25', pickupTime: 'evening' },
+    { date: '2000-12-24', preferredWindow: 'evening' },
+    { date: '2099-02-30', pickupTime: '18:00' },
   ]) {
     const response = await worker.fetch(f.quote(schedule),f.env);
     assert.equal(response.status,400); assert.equal((await response.json()).success,false);
   }
   assert.equal(f.calls.length,0);
-  const response = await worker.fetch(f.quote({date:'2099-10-09',pickupTime:'18:00',preferredWindow:'forged'}),f.env);
+  const response = await worker.fetch(f.quote({date:'2099-12-25',pickupTime:'18:00',preferredWindow:'forged'}),f.env);
   assert.equal(response.status,200);
   assert.match(JSON.parse(f.calls[0].body).text,/Evening Central \(pending route confirmation\)/);
   assert.doesNotMatch(JSON.parse(f.calls[0].body).text,/forged/);
+});
+
+test('Worker accepts an early afternoon request next Monday', async t => {
+  const f = fixture(t);
+  const monday = dateObject(centralNow().date);
+  do { monday.setUTCDate(monday.getUTCDate() + 1); } while (monday.getUTCDay() !== 1);
+  const response = await worker.fetch(f.quote({date: monday.toISOString().slice(0, 10), pickupTime: '13:00'}), f.env);
+  assert.equal(response.status, 200);
+  assert.match(JSON.parse(f.calls[0].body).text, /1 PM–2 PM Central/);
 });
 
 test('Worker accepts weekday and morning preferences beyond the structured window',async t => {

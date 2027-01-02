@@ -13,38 +13,62 @@ function fixture(t) {
   const change = name=>field(name).dispatchEvent(new dom.window.Event('change',{bubbles:true}));
   return {window:dom.window,form,field,change};
 }
-test('calendar blocks booked weekdays, updates hourly choices, clears stale times and handles months', t => {
+test('calendar checks off past dates and opens every other day across months', t => {
   const f = fixture(t);
   const calendar = initPickupCalendar(f.form,()=>new Date('2026-10-04T15:00:00Z'));
-  for (const date of ['2026-10-05','2026-10-06','2026-10-08']) assert.equal(f.form.querySelector(`[data-date="${date}"]`).disabled,true);
-  assert.equal(f.form.querySelector('[data-date="2026-10-03"] small').textContent,'Closed');
+  const checkMonth = count => {
+    const buttons = f.form.querySelectorAll('[data-calendar-days] button');
+    assert.equal(buttons.length,count);
+    for (const button of buttons) {
+      const past = button.dataset.date < '2026-10-04';
+      assert.equal(button.disabled,past,button.dataset.date);
+      assert.equal(button.querySelector('small').textContent,past ? '✓' : 'Open');
+      if (past) assert.match(button.getAttribute('aria-label'),/past date/i);
+    }
+  };
+  checkMonth(31);
   f.form.querySelector('[data-month-prev]').click();
   assert.match(f.form.querySelector('[data-month-title]').textContent,/September 2026/);
-  for (const button of f.form.querySelectorAll('[data-calendar-days] button')) {assert.equal(button.disabled,true);assert.equal(button.querySelector('small').textContent,'Closed');}
+  checkMonth(30);
   f.form.querySelector('[data-month-next]').click();
-  assert.equal(f.form.querySelector('[data-date="2026-10-26"]').disabled,false);
   f.form.querySelector('[data-date="2026-10-30"]').click();
   assert.equal(f.field('pickupTime').options.length,4);
-  assert.equal(f.form.querySelector('[data-date="2026-10-30"] small').textContent,'Request');
   assert.match(f.form.querySelector('[data-pickup-status]').textContent,/pending route confirmation/);
-  f.form.querySelector('[data-date="2026-10-07"]').click();
-  assert.equal(f.field('date').value,'2026-10-07');
+  f.field('pickupTime').value='afternoon'; assert.equal(calendar.validate(),null);
+  f.form.querySelector('[data-date="2026-10-05"]').click();
+  assert.equal(f.field('date').value,'2026-10-05');
   assert.equal(f.field('pickupTime').options.length,14);
-  f.field('pickupTime').value='13:00'; assert.equal(calendar.validate(),null);
-  f.form.querySelector('[data-date="2026-10-09"]').click();
-  assert.equal(f.field('pickupTime').value,''); assert.equal(f.field('pickupTime').options.length,4);
+  assert.equal(f.field('pickupTime').value,'');
   assert.equal(calendar.validate(),f.field('pickupTime'));
-  f.field('pickupTime').value='18:00'; assert.equal(calendar.validate(),null);
-  f.field('date').value='2026-10-08'; f.change('date');
+  f.field('pickupTime').value='13:00'; assert.equal(calendar.validate(),null);
+  f.field('date').value='2026-10-03'; f.change('date');
   assert.equal(f.field('pickupTime').disabled,true); assert.equal(calendar.validate(),f.field('date'));
   f.form.querySelector('[data-month-next]').click();
   assert.match(f.form.querySelector('[data-month-title]').textContent,/November 2026/);
-  assert.equal(f.form.querySelectorAll('[data-calendar-days] button').length,30);
-  const thanksgiving=f.form.querySelector('[data-date="2026-11-26"]');
-  assert.equal(thanksgiving.disabled,true);
-  assert.match(thanksgiving.getAttribute('aria-label'),/closed for Thanksgiving/);
+  checkMonth(30);
   f.form.querySelector('[data-pickup-clear]').click(); assert.equal(calendar.validate(),null);
   assert.equal(f.field('date').value,''); assert.equal(f.field('pickupTime').value,'');
+});
+test('today stays open by text after the last start and expires at Central midnight', t => {
+  const f = fixture(t);
+  let now = new Date('2026-10-05T04:59:00Z');
+  const calendar = initPickupCalendar(f.form,()=>now);
+  const sunday = () => f.form.querySelector('[data-date="2026-10-04"]');
+  assert.equal(sunday().querySelector('small').textContent,'Open');
+  sunday().click();
+  assert.equal(f.field('date').value,'2026-10-04');
+  assert.equal(f.field('pickupTime').disabled,true);
+  assert.equal(f.field('pickupTime').value,'');
+  assert.match(f.field('pickupTime').textContent + f.form.querySelector('[data-pickup-status]').textContent,/text/i);
+  assert.equal(calendar.validate(),null);
+  now = new Date('2026-10-05T05:00:00Z');
+  f.window.dispatchEvent(new f.window.Event('pageshow'));
+  assert.equal(f.field('date').min,'2026-10-05');
+  assert.equal(sunday().disabled,true);
+  assert.equal(calendar.validate(), f.field('date'));
+  assert.equal(sunday().querySelector('small').textContent,'✓');
+  f.form.querySelector('[data-date="2026-10-05"]').click();
+  assert.equal(f.field('pickupTime').options.length,14);
 });
 test('a future daypart is submitted with details and unavailable days cannot send', async t => {
   const f = fixture(t);
