@@ -33,7 +33,7 @@ const destinations = [
 
   <div class="impact-chart">
     {destinations.map((d) => (
-      <div class="impact-row" style="grid-template-columns: 110px 1fr">
+      <div class="impact-row">
         <span class="impact-row-label" style={`color:${d.color}`}>{d.label}</span>
         <p style="margin:0;color:var(--muted);line-height:1.6">{d.desc}</p>
       </div>

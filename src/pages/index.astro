@@ -364,35 +364,9 @@ const homepageSchema = {
 
     <SiteFooter />
 
-    <div class="mobile-cta" aria-label="Quick actions" hidden>
+    <div class="mobile-cta" aria-label="Quick actions">
       <a class="button primary" href={smsLink} data-track="sms_click">Text</a>
       <a class="button secondary" href="#quote">Get a Quote</a>
     </div>
   </main>
-
-  <script>
-    // Keep the shortcuts out of the way while a quote action or the form is on screen.
-    const shortcuts = document.querySelector<HTMLElement>('.mobile-cta');
-    const intro = document.querySelector('.dv-hero-copy');
-    if (shortcuts && intro && 'IntersectionObserver' in window) {
-      const visible = new Set<Element>();
-      const observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        }
-        shortcuts.hidden = visible.size > 0 || intro.getBoundingClientRect().bottom > 0;
-      });
-      observer.observe(intro);
-      document.querySelectorAll('#quote, .site-footer-actions, .button[href^="/quote/"], .button[href="#quote"], .button[href^="sms:"]').forEach((target) => {
-        if (!shortcuts.contains(target)) observer.observe(target);
-      });
-    }
-  </script>
-
-  <style is:global>
-    /* Keep the fixed shortcuts off the customer's fields and submit controls. */
-    .mobile-cta[hidden],
-    main:has(#quote form:focus-within) .mobile-cta { display: none; }
-  </style>
 </Layout>

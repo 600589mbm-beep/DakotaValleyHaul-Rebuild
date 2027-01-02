@@ -49,6 +49,24 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       if (event.matches) menu.open = false;
     });
   });
+
+  // Keep the shortcuts out of the way while a quote action or the form is on screen.
+  const shortcuts = document.querySelector<HTMLElement>('.mobile-cta');
+  const intro = document.querySelector('.dv-hero-copy, .city-hero-content, .hero-content');
+  if (shortcuts && intro && 'IntersectionObserver' in window) {
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      shortcuts.classList.toggle('is-visible', !visible.size && intro.getBoundingClientRect().bottom <= 0);
+    });
+    observer.observe(intro);
+    document.querySelectorAll('#quote, .hero-actions, .site-footer-actions, .button[href^="/quote/"], .button[href="#quote"], .button[href^="sms:"]').forEach((target) => {
+      if (!shortcuts.contains(target)) observer.observe(target);
+    });
+  }
 </script>
 
 <style>
@@ -63,7 +81,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     .site-nav-desktop, .site-nav-contact { display: none; }
     .site-mobile-menu { display: block; flex-basis: 100%; }
     .site-mobile-menu summary {
-      position: absolute; top: 26px; right: 0; min-height: 44px; padding: 10px 12px;
+      position: absolute; top: 29px; right: 0; min-height: 44px; padding: 10px 12px;
       display: flex; align-items: center; gap: 7px; list-style: none; cursor: pointer;
       border: 1px solid rgba(255,255,255,.6); border-radius: 8px; color: #fff;
       background: #0c2748; font-weight: 800; font-size: 15px;
@@ -75,6 +93,6 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     .site-mobile-links a:hover, .site-mobile-links a:focus-visible, .site-mobile-links a[aria-current="page"] { color: #0c2748; background: #edf4fb; }
     .site-mobile-links a[href="/quote/"] { background: #f4b22d; }
   }
-  @media (max-width: 760px) { .site-mobile-menu summary { top: 24px; } }
+  @media (max-width: 760px) { .site-mobile-menu summary { top: 25px; } }
   @media (max-width: 520px) { .site-mobile-menu summary { top: 21px; padding: 9px; gap: 5px; } }
 </style>
